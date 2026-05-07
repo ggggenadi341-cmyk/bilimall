@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 11: Жасанды интеллект білім беруде — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#8B1a1a;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:73%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 11 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 11</span>
+    </div>
+    <div class="lec-num-badge">🤖 Лекция 11</div>
+    <h1 class="lec-title">Жасанды интеллект білім беруде</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 65 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Жоғары деңгей</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Жасанды интеллект (ЖИ / AI) технологиялары білім беруді революциялық өзгерістер алдына қойды. ChatGPT, Gemini, Claude, Copilot — бұл құралдар педагогтер мен оқушылардың жұмыс жасау тәсілін мүлде өзгертуде. ЖИ-ды дұрыс пайдалана білу — бүгінгі педагогтің маңызды цифрлық құзыреті.</p>
+<div class="info-box"><span class="info-box-icon">🤖</span><div><strong>AI білімде статистика:</strong> 2024 жылғы зерттеу бойынша педагогтердің 67%-ы AI инструменттерін пайдаланады. ChatGPT іске қосылғаннан кейінгі алғашқы 5 күнде 1 миллион пайдаланушы жинады — тарихтағы ең жылдам өсу.</div></div>
+<h3>AI білім беруде: мүмкіндіктер</h3>
+<p><strong>Контент жасау:</strong> Сабақ жоспарлары, тест сұрақтары, тапсырмалар, рубрикалар, жарнама мәтіндері генерациялау. Педагог уақытын едәуір үнемдейді — зерттеулер бойынша педагогтер апта сайын 5-7 сағатты рутиндік жұмысқа жұмсайды, AI бұл уақытты 80%-ға азайтады.</p>
+<p><strong>Персонализация:</strong> AI оқушының жауаптарын талдап, оған жеке бейімделген мазмұн ұсына алады. Knewton, Carnegie Learning осы бағытта жұмыс жасайды. «Адаптивті оқыту» — әр оқушыға жеке траектория.</p>
+<p><strong>Оқушы қолдауы:</strong> 24/7 жұмыс жасайтын AI-тьютор. ChatGPT-ті сұрақтарға жауап алуға, тақырыпты терең түсінуге пайдалануға болады. «Резиденттік» тьютор ретінде жұмыс жасайды.</p>
+<p><strong>Бағалау:</strong> Эссені бағалауда AI алдын ала кері байланыс бере алады. Grammarly Education, Turnitin AI Feedback — осы бағыттың мысалдары. Педагог уақытын үнемдеп, сапалы кері байланыс беруге мүмкіндік туады.</p>
+<h3>ChatGPT: педагог арналған толық нұсқаулық</h3>
+<p>ChatGPT — OpenAI компаниясы жасаған Large Language Model (LLM) негізіндегі чат-боты. 2022 жылы іске қосылып, тарихтағы ең жылдам өсіп жатқан бағдарлама болды. Педагог ChatGPT-ті мынадай мақсатта қолдана алады: сабақ жоспары жасау, тест сұрақтарын генерациялау, дифференцияланған тапсырмалар жасау, кері байланыс мәтіндері, хат-хабар, буклет, презентация нобайы.</p>
+<h3>Prompt Engineering — AI-мен тиімді сұхбат</h3>
+<p>Prompt Engineering — AI-мен тиімді сұхбат жасау өнері. Нашар prompt — нашар нәтиже. Жақсы prompt жасаудың <strong>CARES формуласы:</strong></p>
+<div class="concepts-grid">
+  <div class="concept-chip">C — Context: «Мен 9-сынып биология мұғалімімін»</div>
+  <div class="concept-chip">A — Action: «Жасай сабақ жоспары»</div>
+  <div class="concept-chip">R — Result: «Bloom-ның 5 деңгейін қамтитын»</div>
+  <div class="concept-chip">E — Examples: «Мысалы, осы форматта: [үлгі]»</div>
+  <div class="concept-chip">S — Style: «Кесте форматында, қазақ тілінде»</div>
+</div>
+<p>Нашар prompt мысалы: «Мен биология мұғалімімін, сабақ жоспары керек». Жақсы prompt мысалы: «Мен 9-сынып биология мұғалімімін. «ДНК репликациясы» тақырыбына 45 минуттық сабақ жоспарын жасаңыз. Bloom таксономиясының кемінде 3 деңгейін қолданыңыз. Оқушылар: орта деңгей, 15 оқушы. Кесте форматында, қазақ тілінде.»</p>
+<h3>AI-дың шектеулері мен тәуекелдері</h3>
+<p><strong>«Галлюцинация»</strong> — AI жоқ мәліметті «ойдан шығарады». Мысалы, жоқ кітапты, болмаған зерттеуді «ойлап табады». Деректерді тексермей сенбеу маңызды — AI-ның шығарғанын әрқашан верификациялаңыз.</p>
+<p><strong>Плагиат мәселесі:</strong> Оқушылар AI жазған текстті өздерінікі деп ұсынуы мүмкін. Педагог стратегиясы: AI-ды процеске қосу (тек нәтижені емес), рефлексия тапсырмалары, ауызша қорғау, Turnitin AI Detection қолдану.</p>
+<p><strong>Деректер приваттілігі:</strong> Оқушы деректерін AI-ға кіргізбеңіз. FERPA, GDPR заңдары бойынша жеке ақпарат AI серверлеріне жіберілмеуі керек.</p>
+<div class="warning-box"><span class="info-box-icon">💭</span><div><strong>AI педагогті алмастырмайды:</strong> AI рутиндік жұмысты автоматтандырып, педагогке нақты адамдық контактқа, эмоционалдық қолдауға, шығармашылыққа уақыт береді. «AI + педагог» тандемі болашақтың ең тиімді үлгісі.</div></div>
+
+<h3>AI деректер сауаттылығы — педагог үшін</h3>
+<p>AI жүйелерін тиімді пайдалану үшін деректер сауаттылығы (data literacy) маңызды. Негізгі түсініктер: <strong>Training Data</strong> — AI-ды «оқытқан» деректер жинағы. ChatGPT мәтін деректері негізінде оқытылған. <strong>Bias (Ауытқу)</strong> — Training data-да болған теңсіздік AI-дың жауаптарына да ауысуы мүмкін. <strong>Knowledge Cutoff</strong> — ChatGPT белгілі бір күннен кейінгі оқиғаларды білмейді.</p>
+<p>AI-дың «галлюцинациясын» тексеру әдістері: бірнеше AI арқылы тексеру (cross-check); ресми дереккөздерден (gov.kz, WHO, зерттеу журналдары) верификациялау; Google Scholar арқылы деректерді растау. «AI доғалы» деп соқыр сенудің алдын алу — педагогтің медиасауаттылық жауапкершілігі.</p>
+<h3>Білім беруде AI этикасы</h3>
+<p>UNESCO 2021 жылы «AI in Education» ұсынымдарын жариялады. Негізгі принциптер: адам бақылауы (human oversight), мөлдірлік (transparency), жауапкершілік (accountability), теңдік (equity). ЖИ-дың білім беруде дамуы тек техникалық емес — этикалық мәселелерді де қамтиды. «AI педагогі» жасау мүмкін болса да, адами байланыс, эмпатия, нақты тәлімгерлік — оны алмастыра алмайды.</p>
+
+<h3>AI инструменттерінің педагог жұмысына нақты әсері</h3>
+<p>AI педагогтің жұмысының қай бөлігін автоматтандыруға болады? Рутиндік жұмыстар: сабақ жоспары нобайлары (ChatGPT), тест сұрақтарын генерациялау (Quizgecko, Quizlet AI), транскрипция (Otter.ai, Whisper), аударма (DeepL), редакция (Grammarly), пошта жазу (Gmail Smart Compose). Жоғары деңгей жұмыстар (AI алмастыра алмайды): оқушымен жеке қарым-қатынас, эмоционалды қолдау, мотивациялау, нақты жағдайға сай бейімдеу, мәдени контекстті ескеру, этикалық шешім қабылдау.</p>
+<p>Нақты уақытты үнемдеу статистикасы: педагогтер ChatGPT-ті апталық жұмысқа енгізгеннен кейін орта есеппен 3-5 сағат үнемдейді деп хабарлайды. Бұл уақытты оқушылармен жеке жұмысқа, шығармашылыққа, кәсіби дамуға жіберуге болады.</p>
+
+<h3>Prompt Engineering — AI-мен тиімді сөйлесу</h3>
+<p><strong>Prompt Engineering</strong> — AI-дан сапалы нәтиже алу үшін нұсқауларды (prompt) дұрыс жазу өнері. Педагогтер ChatGPT, Claude, Gemini сияқты AI-дан максималды пайда алу үшін промпт жазу дағдысын меңгеруі тиіс.</p>
+<p><strong>Тиімді промпт элементтері:</strong> Рөл (Role) — «Сен тәжірибелі педагог-методист ретінде жұмыс жаса»; Контекст (Context) — «Мен 9-сынып математикасын оқытамын»; Нақты тапсырма (Specific Task) — «ADDIE моделі бойынша 45 минуттық сабақ жоспарын жаз»; Формат (Format) — «Кесте форматында, қазақ тілінде, Word-қа дайын»; Шектеулер (Constraints) — «500 сөзден аспасын, академиялық стиль».</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🎭 Рөл — «педагог ретінде»</div>
+  <div class="concept-chip">📋 Контекст — жағдайды түсіндіру</div>
+  <div class="concept-chip">🎯 Нақтылық — нені жасау керек</div>
+  <div class="concept-chip">📐 Формат — қалай ұсыну</div>
+</div>
+<h3>AI инструменттерінің экожүйесі педагогтер үшін</h3>
+<p><strong>Мазмұн жасауға арналған AI:</strong> ChatGPT (OpenAI) — жалпы мақсатты, сабақ жоспарлары, тест сұрақтары; Claude (Anthropic) — ұзын, нюанстық мәтіндер; Gemini (Google) — Google Workspace интеграциясы; Copilot (Microsoft) — Word, PowerPoint, Teams интеграциясы.</p>
+<p><strong>Бейне жасауға арналған AI:</strong> Synthesia — AI аватары бейнеде сөйлейді, 140+ тіл; Lumen5 — мәтінді бейнеге айналдыру; HeyGen — жеке аватар жасау; D-ID — фотосуретті «тірілту» (talking photo).</p>
+<p><strong>Бағалауға арналған AI:</strong> Khanmigo (Khan Academy) — оқушыларға тьютор ретінде; Grammarly Education — жазба жұмысқа кері байланыс; MagicSchoolAI — педагогтерге арналған 40+ AI инструменті; Curipod — AI негізінде интерактивті сабақ жасаушы.</p>
+<h3>AI-ды оқу процесінде этикалық пайдалану</h3>
+<p>AI-дың кеңінен енгізілуі академиялық адалдық мәселесін туындатты. Педагогтердің алдында тұрған сұрақ: «AI-ны тыйыңыз бе, әлде пайдалана отырып жұмыс жасауды үйретіңіз бе?» Заманауи педагогикалық тенденция — AI-ды жоғары деңгей когнитивтік дағдылармен (сыни ойлау, шығармашылық, мета-когниция) байланыстыра отырып пайдалануды үйрету.</p>
+<p>AI-мен жұмыс жасаудың этикалық шеңбері (UNESCO, 2023 ұсынымдары): AI нәтижелерін сыни бағалау; AI пайдалануды ашықтандыру; AI-ды адам жауапкершілігінің орнына қою емес; AI-ды инклюзивтілікті арттыруда пайдалану. «AI оқушының орнына жазба жазуы академиялық плагиат» — ал «AI-дың кері байланысын пайдалану» — заңды. Бұл шекараны нақтылау педагогтің міндеті.</p>
+<div class="warning-box"><span class="info-box-icon">⚡</span><div><strong>AI «hallucination» (галлюцинация):</strong> AI кейде дұрыс сияқты, бірақ жалған ақпарат «ойлап шығарады». Педагог AI нәтижелерін критикалық бағалауы, деректерді тексеруі міндетті. AI — білгіш, бірақ 100% сенімді емес.</div></div>
+<h3>Адаптивті оқыту жүйелері (Intelligent Tutoring Systems)</h3>
+<p><strong>ITS (Intelligent Tutoring Systems)</strong> — оқушының жауаптарын нақты уақытта талдап, жеке-дара бейімделетін AI жүйелері. Carnegie Learning's MATHia — математикада ITS-тің кеңінен таралған мысалы. Жүйе оқушының қай жерде қатесе жасайтынын анықтап, нақты сол бөлікке бағытталған тапсырмалар ұсынады.</p>
+<p>Адаптивті оқыту алгоритмдері: <strong>Item Response Theory (IRT)</strong> — тест сұрақтарының қиындық деңгейін өлшейтін математикалық модель; <strong>Knowledge Space Theory</strong> — оқушының білімін «карта» ретінде бейнелеп, келесі оңтайлы кезеңді анықтайды; <strong>Bayesian Knowledge Tracing</strong> — оқушының «білімін» ықтималдық ретінде модельдейді. Knewton (Pearson), Smart Sparrow, Area9 Lyceum — адаптивті оқыту платформалары.</p>
+<h3>AI-ды сабақта практикалық пайдалану: 10 нақты тәсіл</h3>
+<p>1) <strong>Bloom таксономиясы бойынша сұрақтар генерациялау</strong> — «Осы тақырып бойынша 6 деңгейде 2 сұрақтан жаз»; 2) <strong>Дифференцияланған тапсырмалар</strong> — бір тапсырманы 3 деңгейде жаз (базалық, орташа, жоғары); 3) <strong>Рубрика жасау</strong> — бағалау критерийлерін AI-мен жаса; 4) <strong>Кері байланыс мәтіндері</strong> — типтік жауаптарға кері байланыс үлгілері; 5) <strong>Кейс-стади сценарийлері</strong> — нақты өмір жағдаяттары; 6) <strong>Ролдік ойын сценарийлері</strong>; 7) <strong>Mnemonic devices</strong> — есте сақтауға арналған техникалар; 8) <strong>Мәтінді оңайлату</strong> — академиялық мәтінді қарапайым тілге аудару; 9) <strong>Аударма</strong> — материалды қазақ/орыс тіліне аудару; 10) <strong>Хатдарлама жазу</strong> — ата-аналарға, бала-ларға хат.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">21</div>
+            <h3 class="seminar-title">Семинар 21: ChatGPT арқылы сабақ жоспары</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">ChatGPT немесе басқа AI құралын пайдаланып, толық сабақ жоспары жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>ChatGPT (chat.openai.com) немесе Gemini-де аккаунт ашыңыз</li><li>CARES форматында нақты prompt жазыңыз</li><li>Генерацияланған сабақ жоспарын редакциялап, жақсартыңыз</li><li>AI-дың «галлюцинация» жасаған жерлерін анықтап, түзетіңіз</li><li>AI арқылы жасалған жоспарды адам-жасаған жоспармен салыстырыңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-11-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. ChatGPT қай компания жасаған?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-11-0-0-0">
+                  <input type="radio" name="q-11-0-0" value="0">Google
+                </label><label class="quiz-option" id="opt-11-0-0-1">
+                  <input type="radio" name="q-11-0-0" value="1">OpenAI
+                </label><label class="quiz-option" id="opt-11-0-0-2">
+                  <input type="radio" name="q-11-0-0" value="2">Microsoft
+                </label><label class="quiz-option" id="opt-11-0-0-3">
+                  <input type="radio" name="q-11-0-0" value="3">Anthropic
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. AI «галлюцинациясы» дегеніміз не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-11-0-1-0">
+                  <input type="radio" name="q-11-0-1" value="0">AI-дың жылдамдығы
+                </label><label class="quiz-option" id="opt-11-0-1-1">
+                  <input type="radio" name="q-11-0-1" value="1">AI жоқ мәліметті ойдан шығаруы
+                </label><label class="quiz-option" id="opt-11-0-1-2">
+                  <input type="radio" name="q-11-0-1" value="2">AI-дың тіл ауыстыруы
+                </label><label class="quiz-option" id="opt-11-0-1-3">
+                  <input type="radio" name="q-11-0-1" value="3">AI-дың тым ұзын жауап беруі
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Prompt Engineering дегеніміз не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-11-0-2-0">
+                  <input type="radio" name="q-11-0-2" value="0">AI жасау ғылымы
+                </label><label class="quiz-option" id="opt-11-0-2-1">
+                  <input type="radio" name="q-11-0-2" value="1">AI-мен тиімді сұхбат жасау өнері
+                </label><label class="quiz-option" id="opt-11-0-2-2">
+                  <input type="radio" name="q-11-0-2" value="2">AI кодын жазу
+                </label><label class="quiz-option" id="opt-11-0-2-3">
+                  <input type="radio" name="q-11-0-2" value="3">AI деректерін жинау
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(11,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-11-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">22</div>
+            <h3 class="seminar-title">Семинар 22: AI құралдарын салыстыру</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Білім беруде қолданылатын 4 AI құралын толық салыстырыңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>ChatGPT, Gemini, Claude, Copilot — 4 AI-ды таңдаңыз</li><li>Бағалау критерийлерін анықтаңыз: тіл қолдауы, тегін нұсқа, білім беру мүмкіндіктері</li><li>Бірдей тапсырма беріп, жауаптарын салыстырыңыз</li><li>Салыстырмалы кесте жасаңыз</li><li>Білім беру үшін ең тиімді AI-ды негіздей таңдаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-11-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Google Gemini бұрын қалай аталды?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-11-1-0-0">
+                  <input type="radio" name="q-11-1-0" value="0">Google AI
+                </label><label class="quiz-option" id="opt-11-1-0-1">
+                  <input type="radio" name="q-11-1-0" value="1">Google Bard
+                </label><label class="quiz-option" id="opt-11-1-0-2">
+                  <input type="radio" name="q-11-1-0" value="2">Google Brain
+                </label><label class="quiz-option" id="opt-11-1-0-3">
+                  <input type="radio" name="q-11-1-0" value="3">Google LLM
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Knewton платформасы AI-ды не үшін қолданады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-11-1-1-0">
+                  <input type="radio" name="q-11-1-1" value="0">Тест автоматтандыру
+                </label><label class="quiz-option" id="opt-11-1-1-1">
+                  <input type="radio" name="q-11-1-1" value="1">Персонализацияланған оқыту жолы жасау
+                </label><label class="quiz-option" id="opt-11-1-1-2">
+                  <input type="radio" name="q-11-1-1" value="2">Тек бейне контент
+                </label><label class="quiz-option" id="opt-11-1-1-3">
+                  <input type="radio" name="q-11-1-1" value="3">Тек плагиат тексеру
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. AI-ды білім беруде пайдаланудағы деректер приваттілігіне қатысты не ескеру керек?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-11-1-2-0">
+                  <input type="radio" name="q-11-1-2" value="0">Еш мәселе жоқ
+                </label><label class="quiz-option" id="opt-11-1-2-1">
+                  <input type="radio" name="q-11-1-2" value="1">Оқушы деректерін AI-ға кіргізбеу керек
+                </label><label class="quiz-option" id="opt-11-1-2-2">
+                  <input type="radio" name="q-11-1-2" value="2">Барлық деректерді бөлісуге болады
+                </label><label class="quiz-option" id="opt-11-1-2-3">
+                  <input type="radio" name="q-11-1-2" value="3">Тек жас оқушылар үшін ескерту керек
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(11,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-11-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture10.html" class="lec-nav-btn">← Лекция 10</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">11 / 15 аяқталды</div>
+    </div>
+    <a href="lecture12.html" class="lec-nav-btn primary">Лекция 12 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 21, "title": "ChatGPT арқылы сабақ жоспары", "desc": "ChatGPT немесе басқа AI құралын пайдаланып, толық сабақ жоспары жасаңыз.", "steps": ["ChatGPT (chat.openai.com) немесе Gemini-де аккаунт ашыңыз", "CARES форматында нақты prompt жазыңыз", "Генерацияланған сабақ жоспарын редакциялап, жақсартыңыз", "AI-дың «галлюцинация» жасаған жерлерін анықтап, түзетіңіз", "AI арқылы жасалған жоспарды адам-жасаған жоспармен салыстырыңыз"], "quiz": [{"q": "ChatGPT қай компания жасаған?", "opts": ["Google", "OpenAI", "Microsoft", "Anthropic"], "ans": 1}, {"q": "AI «галлюцинациясы» дегеніміз не?", "opts": ["AI-дың жылдамдығы", "AI жоқ мәліметті ойдан шығаруы", "AI-дың тіл ауыстыруы", "AI-дың тым ұзын жауап беруі"], "ans": 1}, {"q": "Prompt Engineering дегеніміз не?", "opts": ["AI жасау ғылымы", "AI-мен тиімді сұхбат жасау өнері", "AI кодын жазу", "AI деректерін жинау"], "ans": 1}]}, {"sem_num": 22, "title": "AI құралдарын салыстыру", "desc": "Білім беруде қолданылатын 4 AI құралын толық салыстырыңыз.", "steps": ["ChatGPT, Gemini, Claude, Copilot — 4 AI-ды таңдаңыз", "Бағалау критерийлерін анықтаңыз: тіл қолдауы, тегін нұсқа, білім беру мүмкіндіктері", "Бірдей тапсырма беріп, жауаптарын салыстырыңыз", "Салыстырмалы кесте жасаңыз", "Білім беру үшін ең тиімді AI-ды негіздей таңдаңыз"], "quiz": [{"q": "Google Gemini бұрын қалай аталды?", "opts": ["Google AI", "Google Bard", "Google Brain", "Google LLM"], "ans": 1}, {"q": "Knewton платформасы AI-ды не үшін қолданады?", "opts": ["Тест автоматтандыру", "Персонализацияланған оқыту жолы жасау", "Тек бейне контент", "Тек плагиат тексеру"], "ans": 1}, {"q": "AI-ды білім беруде пайдаланудағы деректер приваттілігіне қатысты не ескеру керек?", "opts": ["Еш мәселе жоқ", "Оқушы деректерін AI-ға кіргізбеу керек", "Барлық деректерді бөлісуге болады", "Тек жас оқушылар үшін ескерту керек"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

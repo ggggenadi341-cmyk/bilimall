@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 2: Цифрлық трансформация және білім беру — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF6F1; --cream-dark: #F0E8DC; --milk: #FDF9F5;
+  --brown-deep: #3D2B1F; --brown-mid: #6B4226; --brown-warm: #8B5E3C;
+  --brown-light: #C4956A; --brown-pale: #DEB896; --brown-dust: #E8D5C0;
+  --gold: #B8860B; --text-dark: #2C1810; --text-mid: #5C3D2E; --text-soft: #8B6651;
+  --white: #FFFFFF; --shadow: rgba(61,43,31,0.12);
+  --tag-color: #4a7c59;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+
+/* PROGRESS */
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+
+/* NAV */
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}
+.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}
+.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+
+/* HERO */
+.lec-hero{
+  background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);
+  padding:100px 2rem 4rem; position:relative; overflow:hidden;
+}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.lec-hero-orb-1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:orbF 8s ease-in-out infinite}
+.lec-hero-orb-2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:orbF 10s ease-in-out infinite reverse}
+@keyframes orbF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}
+.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);
+  color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:1.2rem;
+  animation:fadeUp 0.6s 0.3s forwards;opacity:0;transform:translateY(10px);
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.lec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:900;
+  color:var(--cream);line-height:1.15;margin-bottom:1.2rem;
+  animation:fadeUp 0.6s 0.5s forwards;opacity:0;transform:translateY(15px);
+}
+.lec-meta-row{
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;
+  animation:fadeUp 0.6s 0.7s forwards;opacity:0;transform:translateY(15px);
+}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{
+  background:var(--tag-color);color:var(--white);
+  padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600;
+}
+
+/* TABLE OF CONTENTS */
+.toc-sidebar{
+  position:fixed;right:2rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:0.5rem;z-index:50;
+}
+.toc-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--brown-dust);
+  cursor:pointer;transition:all 0.3s;border:2px solid transparent;
+}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+
+/* MAIN CONTENT */
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}
+.lec-body h3{
+  font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);
+  margin:2.5rem 0 1rem;padding-bottom:0.5rem;
+  border-bottom:2px solid var(--brown-dust);
+}
+.lec-body strong{color:var(--brown-deep)}
+.lec-body em{color:var(--brown-warm)}
+.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}
+.lec-body ul li{margin-bottom:0.6rem}
+
+/* INFO BOXES */
+.info-box{
+  background:linear-gradient(135deg,var(--cream),var(--cream-dark));
+  border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);
+  border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}
+.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{
+  background:linear-gradient(135deg,#fff9f0,#fff3e0);
+  border:1px solid #f0c980;border-left:4px solid var(--gold);
+  border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+
+/* KEY CONCEPTS */
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{
+  background:var(--cream-dark);border:1px solid var(--brown-dust);
+  border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;
+  font-size:0.85rem;color:var(--brown-deep);font-weight:500;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+
+/* SECTION DIVIDER */
+.section-divider{
+  border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0;
+}
+
+/* SEMINARS */
+.seminars-section{
+  background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem;
+}
+.seminars-title{
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;
+  color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem;
+}
+.seminar-card{
+  background:var(--white);border:1px solid var(--brown-dust);
+  border-radius:16px;padding:2rem;margin-bottom:1.5rem;
+  box-shadow:0 2px 8px var(--shadow);
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);
+}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}
+.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}
+.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}
+.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+
+/* QUIZ */
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}
+.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{
+  display:flex;align-items:center;gap:0.8rem;background:var(--white);
+  border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;
+  cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid);
+}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}
+.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{
+  background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;
+  border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;
+  transition:background 0.2s,transform 0.2s;margin-top:0.8rem;
+}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none;animation:fadeUp 0.3s forwards}
+.quiz-result.show{display:block}
+.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}
+.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+
+/* NAVIGATION BOTTOM */
+.lec-nav{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  max-width:900px;margin:3rem auto 0;padding:2rem;
+  background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;
+  box-shadow:0 2px 12px var(--shadow);
+}
+.lec-nav-btn{
+  display:flex;align-items:center;gap:0.7rem;
+  background:var(--cream-dark);border:1px solid var(--brown-dust);
+  padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;
+  color:var(--brown-deep);font-weight:600;font-size:0.9rem;
+  transition:all 0.2s;
+}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}
+.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:13%}
+
+/* FOOTER */
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}
+.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* BACK TO TOP */
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}
+#backToTop:hover{background:var(--brown-mid)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .toc-sidebar{display:none}
+  .lec-nav{flex-direction:column;gap:0.8rem}
+}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 2 / 15</span>
+  </div>
+</nav>
+
+<!-- SIDEBAR TOC -->
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" data-section="0" title="Лекция мазмұны" onclick="scrollToSection(0)"></div>
+  <div class="toc-dot" data-section="1" title="Семинар 1" onclick="scrollToSection(1)"></div>
+  <div class="toc-dot" data-section="2" title="Семинар 2" onclick="scrollToSection(2)"></div>
+</div>
+
+<!-- HERO -->
+<header class="lec-hero">
+  <div class="lec-hero-orb lec-hero-orb-1"></div>
+  <div class="lec-hero-orb lec-hero-orb-2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a>
+      <span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a>
+      <span>›</span>
+      <span>Лекция 2</span>
+    </div>
+    <div class="lec-num-badge">🔄 Лекция 2</div>
+    <h1 class="lec-title">Цифрлық трансформация және білім беру</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 50 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Негіздер</span>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="lec-main" id="section-0">
+
+  <!-- LECTURE BODY -->
+  <article class="lec-body fade-up">
+    
+      <p>Цифрлық трансформация — бұл технологияны ұйымның барлық салаларына ендіру арқылы іскерлік үдерістерді, мәдениетті және тұтынушы тәжірибесін түбегейлі өзгерту процесі. Білім беру саласындағы цифрлық трансформация оқу-тәрбие үдерісін, мектеп басқаруын, педагогтер мен оқушылардың өзара байланысын жаңа сатыға шығарады.</p>
+      <div class="info-box"><span class="info-box-icon">🔑</span><div><strong>Негізгі ұғым:</strong> Цифрлық трансформация — тек технология пайдалану емес, жұмыс жасау тәсілін, мәдениетін, стратегиясын түбегейлі өзгерту.</div></div>
+      <h3>Цифрлық трансформацияның негізгі кезеңдері</h3>
+      <p><strong>1-кезең: Цифрландыру (Digitization)</strong> — аналогтық материалдарды цифрлық форматқа ауыстыру. Мысалы, қағаз оқулықтарды PDF-ке айналдыру, дәрісхана журналдарын электрондық жүйеге көшіру.</p>
+      <p><strong>2-кезең: Цифрлік (Digitalization)</strong> — цифрлық технологияларды пайдалана отырып бизнес-процестерді жетілдіру. Мысалы, LMS арқылы тапсырмалар беру және тексеру.</p>
+      <p><strong>3-кезең: Цифрлық трансформация (Digital Transformation)</strong> — мекеменің жұмыс жасау тәсілін, мәдениетін, стратегиясын түбегейлі өзгерту. Нәтижелер маңыздырақ, ал үдерістер икемді болады.</p>
+      <div class="concepts-grid">
+        <div class="concept-chip">📄 Digitization — аналогтан цифрға</div>
+        <div class="concept-chip">⚙️ Digitalization — процесті жетілдіру</div>
+        <div class="concept-chip">🚀 Digital Transformation — стратегиялық өзгеріс</div>
+      </div>
+      <h3>Дәстүрлі оқытумен салыстыру</h3>
+      <p>Дәстүрлі оқыту моделі мыңдаған жыл бойы қалыптасқан: мұғалім — білімнің жалғыз қайнар көзі, сынып бөлмесі — оқытудың орны, сабақ кестесі — уақыт шеңбері. Бұл модельдің күші мынада: жанды байланыс, топтық оқыту, тәрбиелік компонент.</p>
+      <p>Цифрлық оқытуда мұғалімнің рөлі өзгереді: ол <em>«данышпан сахнада» (sage on the stage)</em> орнына <em>«нұсқаушы жанта» (guide on the side)</em> болады. Оқушы оқу траекториясын өзі анықтай алады.</p>
+      <h3>Гибридті оқыту моделі</h3>
+      <p>Қазіргі заманғы ең тиімді тәсіл — гибридті модель (blended learning). Онда дәстүрлі бет-бетпе сабақтар мен онлайн оқыту элементтері ұштастырылады. Зерттеулер гибридті модельдің оқу нәтижелерін 20-30% жақсарта алатынын көрсетеді.</p>
+      <div class="warning-box"><span class="info-box-icon">📊</span><div><strong>«Flipped Classroom» моделі:</strong> Оқушы үйде лекцияны онлайн қарайды, сыныпта практика жасайды. Бұл модель оқушының белсенділігін едәуір арттырады.</div></div>
+      <h3>Трансформация кедергілері</h3>
+      <p>Техникалық кедергілер: жабдықтардың тапшылығы, интернет болмауы. Адами кедергілер: педагогтердің жаңалыққа қарсылығы, оқыту деңгейінің жеткіліксіздігі. Жүйелік кедергілер: нормативтік база, бағалау жүйесінің икемсіздігі.</p>
+    
+  
+<h3>Цифрлық трансформацияның үлгілері</h3>
+<p>Дүние жүзінде білім беруді цифрлық трансформациялаудың нақты үлгілері бар. Финляндия — білім беру жүйесінің цифрлық трансформациясында ең озық мемлекет. Мектептерде кодтау пәні міндетті, оқушылар 7 жастан бастап программалауды үйренеді. Эстония — «е-Estonia» бренді арқылы мемлекеттік цифрлық қызметтерді барлық салаға енгізген. Оқушылардың 100%-ы сандық идентификатормен оқиды.</p>
+<p>Қазақстанда цифрлық трансформация бағдарламалары: «Цифрлық Қазақстан» мемлекеттік бағдарламасы (2017-2022), «Білімді Қазақстан» жобасы. Bilimland, NIS платформалары — жергілікті цифрлық оқыту инфрақұрылымын дамытудың мысалы. Мектептерде интерактивті тақталар, планшеттер кеңінен енгізілді.</p>
+<h3>Цифрлық дивиденд пен цифрлық алшақтық</h3>
+<p><strong>Цифрлық дивиденд</strong> — цифрлық технологиялар берген экономикалық және әлеуметтік пайда. Цифрлық сауаттылық арқылы жаңа мүмкіндіктерге қол жеткізу. <strong>Цифрлық алшақтық (Digital Divide)</strong> — технологияға қолжетімділік теңсіздігі. Ауыл мен қала арасындағы интернет сапасы айырмасы, тұрмыс жағдайы, жас — бұл факторлар цифрлық алшақтықты тудырады.</p>
+<p>Цифрлық алшақтықты жою — педагогтің де жауапкершілігі. Офлайн режимде жұмыс жасайтын материалдар (PDF, скачать опциясы), мобильді-оңтайлы форматтар, арзан немесе тегін құралдарды таңдау — цифрлық алшақтықты азайтудың практикалық жолдары.</p>
+<h3>Цифрлық педагогтің рөлі өзгеруде</h3>
+<p>Дәстүрлі педагог — «білімнің жалғыз қайнар көзі». Заманауи педагог — навигатор, фасилитатор, ментор. Оқушы ақпаратты Google-дан, YouTube-тан өзі таба алады. Педагогтің рөлі — оқушыға ақпаратты <em>жүйелеуге, сыни тұрғыдан бағалауға, іс жүзінде пайдалануға</em> үйрету. Цифрлық педагог — «sage on the stage» (сахнадағы данышпан) емес, «guide on the side» (жандағы жетекші).</p>
+<p>Цифрлық педагогтің үш негізгі дағдысы: <strong>Техникалық</strong> — цифрлық инструменттерді пайдалану; <strong>Педагогикалық</strong> — технологияны оқыту мақсатымен байланыстыру; <strong>Мазмұндық</strong> — пән бойынша терең білім. Бұл үш дағдының тоғысы — <em>TPACK (Technological Pedagogical Content Knowledge)</em> моделі, Мишра мен Колердің 2006 жылғы теориясы.</p>
+
+<h3>Цифрлық технологиялар мен оқушы мотивациясы</h3>
+<p>Цифрлық ортада оқушының ішкі мотивациясын сақтау — педагогтің маңызды міндеті. Эдвард Дэсі мен Ричард Райянның Өзін-өзі анықтау теориясы (Self-Determination Theory) бойынша адамның үш негізгі психологиялық қажеттілігі бар: <strong>Құзыреттілік</strong> — «Мен мұны жасай аламын»; <strong>Автономия</strong> — «Мен таңдаймын»; <strong>Байланыс</strong> — «Мен топқа жатамын». Цифрлық білім беру осы үш қажеттілікті қанағаттандырса — оқушы ынталы болады. Personalized learning, taңдау беру, ынтымақтастық тапсырмалар — осының практикалық іске асырылуы.</p>
+<p>Цифрлық технологиялардың оқушы мотивациясына кері әсері де бар: «фомо» (FOMO — Fear of Missing Out), шамадан тыс ақпарат ағыны, әлеуметтік медиа салыстыруы. Педагог «digital wellness» (цифрлық денсаулық) мәдениетін қалыптастыруда рөл атқара алады: экран алдындағы уақытты саналы бақылау, цифрлық детокс, назарды бір жерге шоғырландыру дағдылары.</p>
+
+<h3>Цифрлық трансформацияның теориялық негіздері</h3>
+<p>Цифрлық трансформация — болашақ ғана емес, қазіргі шындық. McKinsey Global Institute-тің зерттеуі бойынша COVID-19 пандемиясы 5-10 жылдық цифрлық трансформацияны 2 жылда жеделдетті. Білім беру секторы да осы өзгерістерден тыс қалмады — дүние жүзінде 1,6 миллиард оқушы бір мезгілде онлайн оқытуға ауысты.</p>
+<p><strong>Disruptive Innovation теориясы</strong> (Clayton Christensen, 1997) — жаңа технологиялар бар нарықты «бұзатын» қалай болатынын түсіндіреді. Онлайн білім беру — дәстүрлі университет нарығын бұзушы инновация ретінде. Coursera, Udemy, edX — «іскер» жоғары білімнің баламасын ұсынды. «Credential creep» — диплом бар да жеткіліксіз, сертификаттар, microcredentials қажет болды.</p>
+<div class="info-box"><span class="info-box-icon">🌍</span><div><strong>Қазақстандағы цифрлық трансформация:</strong> «Цифрлық Қазақстан» бағдарламасы (2017-2022) шеңберінде мектептерде интерактивті тақталар, e-learning платформалары ендірілді. «Білімдік Мектеп» порталы, NIS-тің Kundelik журналы — осы трансформацияның нақты мысалдары.</div></div>
+<h3>Педагогикалық парадигманың өзгеруі</h3>
+<p>Дәстүрлі «педагог-орталықты» (teacher-centered) оқытудан «оқушы-орталықты» (student-centered) оқытуға ауысу — цифрлық трансформацияның педагогикалық мәні. Блум таксономиясының жоғары деңгейлері — талдау, бағалау, жасау — дәстүрлі сабақта уақыт жетіспей жиі тасталады. <strong>Flipped Classroom (Аударылған сынып)</strong> — лекция үйде (видео арқылы), тапсырма сыныпта — осы мәселені шешеді.</p>
+<p>Flipped Classroom жасаудың практикалық кезеңдері: педагог лекциясын 5-10 минуттық бейнелерге бөледі; оқушылар үйде бейне қарайды; сынып уақыты — тереңдетілген талқылауға, жобаларға, мәселелер шешуге жұмсалады. Зерттеулер flipped classroom-ның тест нәтижелерін орташа 18%-ға арттыратынын дәлелдейді (Hattie, 2009).</p>
+<h3>Цифрлық трансформацияның 4 деңгейі</h3>
+<p><strong>1-деңгей — Цифрландыру (Digitization):</strong> Қағаз материалдарды цифрлыққа аудару. Pdf, Word форматтарына сканерлеу. Ең төменгі деңгей — мазмұн өзгермейді, тек формат ауысады.</p>
+<p><strong>2-деңгей — Автоматтандыру (Automation):</strong> Рутиндік жұмысты технологиямен автоматтандыру. Тестті автоматты тексеру, баллдарды Google Sheets-те есептеу, еске салу хаттарын жіберу. Педагогтің уақытын үнемдейді.</p>
+<p><strong>3-деңгей — Инновация (Innovation):</strong> Технологиялар жаңа оқыту тәсілдерін жасайды. MOOC, хайбридті оқыту, адаптивті платформалар — тек технология болмаса мүмкін емес форматтар.</p>
+<p><strong>4-деңгей — Трансформация (Transformation):</strong> Оқыту жүйесінің түбегейлі өзгеруі. Дәреже (degree) жүйесінен microcredential жүйесіне ауысу; оқытудың жұмыс процесіне «кіруі» (workplace learning); мектептің «қабырғасыздануы». Бұл деңгейдегі трансформация технологияны да, педагогиканы да, ұйымдастырушылық мәдениетті де өзгертеді.</p>
+<h3>Хайбридті оқыту модельдері</h3>
+<p>Хайбридті оқыту (Hybrid Learning / Blended Learning) — жүз бе тіс жолмен, онлайн оқытуды арнайы педагогикалық жоспар бойынша біріктіру. Бұл «жай онлайн контент қосу» емес — оқыту архитектурасын қайта жобалау.</p>
+<p>Негізгі хайбридті модельдер: <strong>Rotation Model</strong> — оқушылар онлайн, топтық жұмыс, педагогпен кездесу станциялары арасында айналып жүреді. <strong>Flex Model</strong> — оқушы онлайн курстан негізгі мазмұнды алады, педагог тек қажет болғанда ғана қолдайды. <strong>Enriched Virtual</strong> — онлайн негізгі, бет-пен-бет кездесулер опциялды. НБИТ (ISTE, 2019) — хайбридті оқыту стандарттары Қазақстан білім беру жүйесіне де бейімделе бастады.</p>
+<div class="warning-box"><span class="info-box-icon">⚡</span><div><strong>Digital divide (Цифрлық айырмашылық):</strong> Қала мен ауыл, бай мен кедей оқушылар арасындағы цифрлық ресурстарға қолжетімділіктегі айырмашылық. Цифрлық трансформация жоспарлауда бұл мәселені алдын ала ескеру — инклюзивті цифрлық педагогиканың негізі.</div></div>
+<h3>Цифрлық трансформацияда педагогтің рөлі</h3>
+<p>Цифрлық трансформация педагогтің рөлін жоймайды — өзгертеді. Педагог «білім берушіден» «оқу архитекторына» (learning architect), «тьюторға», «коучқа» айналады. Технология фактілерді жеткізеді; педагог — сыни ойлауды, шығармашылықты, адамдық байланысты дамытады.</p>
+<p>Болашақтың педагогына қажетті дағдылар (Future Work Skills 2025, IFTF): когнитивтік жүктемені басқару; синтетикалық ойлау (дисциплина аралас); транс-медиа сауаттылығы; виртуалды ынтымақтастық; адаптивтілік. Бұл дағдыларды педагог тек жеке меңгеріп қана қоймауы — оқушыларға да дамытуы тиіс.</p>
+
+</article>
+
+  <hr class="section-divider">
+
+  <!-- SEMINARS -->
+  <section class="seminars-section fade-up" id="seminars-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    <div id="section-1">
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">3</div>
+            <h3 class="seminar-title">Семинар 3: Дәстүрлі және онлайн оқытуды салыстыру</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Дәстүрлі оқыту мен онлайн оқытудың 10 критерий бойынша толық салыстырмалы талдауын жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>10 критерий тізімін жасаңыз (уақыт, шығын, тиімділік, байланыс және т.б.)</li><li>Әр критерий бойынша балл жүйесін (1-5) анықтаңыз</li><li>Нақты зерттеу деректеріне сілтемелер жасаңыз</li><li>Диаграмма немесе кесте форматында нәтижені визуалдаңыз</li><li>Қай жаста, қай пәнде қай формат тиімді — қорытынды жасаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-2-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. «Flipped Classroom» моделінде не болады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-2-0-0-0">
+                  <input type="radio" name="q-2-0-0" value="0">Оқушылар үйде сынып жұмысын жасайды
+                </label><label class="quiz-option" id="opt-2-0-0-1">
+                  <input type="radio" name="q-2-0-0" value="1">Оқушылар үйде лекцияны оқиды/қарайды, сыныпта практика жасайды
+                </label><label class="quiz-option" id="opt-2-0-0-2">
+                  <input type="radio" name="q-2-0-0" value="2">Мұғалім үйге барып сабақ береді
+                </label><label class="quiz-option" id="opt-2-0-0-3">
+                  <input type="radio" name="q-2-0-0" value="3">Барлық сабақ онлайн өтеді
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Гибридті оқыту (blended learning) дегеніміз не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-2-0-1-0">
+                  <input type="radio" name="q-2-0-1" value="0">Тек онлайн оқыту
+                </label><label class="quiz-option" id="opt-2-0-1-1">
+                  <input type="radio" name="q-2-0-1" value="1">Дәстүрлі және онлайн оқытудың тіркесімі
+                </label><label class="quiz-option" id="opt-2-0-1-2">
+                  <input type="radio" name="q-2-0-1" value="2">Тек бейне сабақтар
+                </label><label class="quiz-option" id="opt-2-0-1-3">
+                  <input type="radio" name="q-2-0-1" value="3">Тек мобильді оқыту
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Цифрлық трансформацияның бірінші кезеңі қалай аталады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-2-0-2-0">
+                  <input type="radio" name="q-2-0-2" value="0">Цифрлық (Digitalization)
+                </label><label class="quiz-option" id="opt-2-0-2-1">
+                  <input type="radio" name="q-2-0-2" value="1">Трансформация
+                </label><label class="quiz-option" id="opt-2-0-2-2">
+                  <input type="radio" name="q-2-0-2" value="2">Цифрландыру (Digitization)
+                </label><label class="quiz-option" id="opt-2-0-2-3">
+                  <input type="radio" name="q-2-0-2" value="3">Автоматизация
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(2,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-2-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">4</div>
+            <h3 class="seminar-title">Семинар 4: Онлайн сабақ моделін құру</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Өз пәніңіз бойынша бір тақырыпта толық онлайн сабақ жоспарын жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Пән мен тақырыпты таңдаңыз</li><li>Оқу мақсаттарын SMART форматында жазыңыз (5-7 мақсат)</li><li>Сабақтың 3 бөлімін сипаттаңыз: кіріспе (10 мин), негізгі бөлім (25 мин), қорытынды (10 мин)</li><li>Қандай цифрлық құралдар қолданасыз — тізімдеңіз</li><li>Бағалау критерийлерін анықтаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-2-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. SMART мақсатының «M» әрпі нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-2-1-0-0">
+                  <input type="radio" name="q-2-1-0" value="0">Маңызды (Meaningful)
+                </label><label class="quiz-option" id="opt-2-1-0-1">
+                  <input type="radio" name="q-2-1-0" value="1">Өлшенетін (Measurable)
+                </label><label class="quiz-option" id="opt-2-1-0-2">
+                  <input type="radio" name="q-2-1-0" value="2">Мотивациялық (Motivational)
+                </label><label class="quiz-option" id="opt-2-1-0-3">
+                  <input type="radio" name="q-2-1-0" value="3">Мультимедиалық (Multimedia)
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Онлайн сабақ жоспарының міндетті компоненті қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-2-1-1-0">
+                  <input type="radio" name="q-2-1-1" value="0">Тек тест
+                </label><label class="quiz-option" id="opt-2-1-1-1">
+                  <input type="radio" name="q-2-1-1" value="1">Оқу мақсаттары, мазмұн, бағалау
+                </label><label class="quiz-option" id="opt-2-1-1-2">
+                  <input type="radio" name="q-2-1-1" value="2">Тек бейне
+                </label><label class="quiz-option" id="opt-2-1-1-3">
+                  <input type="radio" name="q-2-1-1" value="3">Тек тапсырма
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Онлайн сабақта оқушы белсенділігін қалай арттыруға болады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-2-1-2-0">
+                  <input type="radio" name="q-2-1-2" value="0">Тек лекция оқу
+                </label><label class="quiz-option" id="opt-2-1-2-1">
+                  <input type="radio" name="q-2-1-2" value="1">Интерактивті тапсырмалар, сауалнамалар, топтық жұмыс
+                </label><label class="quiz-option" id="opt-2-1-2-2">
+                  <input type="radio" name="q-2-1-2" value="2">Тек жазбаша тест
+                </label><label class="quiz-option" id="opt-2-1-2-3">
+                  <input type="radio" name="q-2-1-2" value="3">Оқушыны пассивті тыңдаушы ретінде ұстау
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(2,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-2-1"></div>
+          </div>
+        </div></div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="lec-nav fade-up">
+    <a href="lecture1.html" class="lec-nav-btn">← Лекция 1</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">2 / 15 аяқталды</div>
+    </div>
+    <a href="lecture3.html" class="lec-nav-btn primary">Лекция 3 →</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// READ PROGRESS
+window.addEventListener('scroll',()=>{
+  const scrolled=window.scrollY, total=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(scrolled/total*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',scrolled>300);
+  // TOC
+  const dots=document.querySelectorAll('.toc-dot');
+  dots.forEach(d=>d.classList.remove('active'));
+  if(scrolled<300) dots[0]?.classList.add('active');
+  else if(scrolled<document.getElementById('seminars-section')?.offsetTop-200) dots[0]?.classList.add('active');
+  else dots[1]?.classList.add('active');
+});
+
+function scrollToSection(i){
+  if(i===0) window.scrollTo({top:0,behavior:'smooth'});
+  else document.getElementById('seminars-section')?.scrollIntoView({behavior:'smooth'});
+}
+
+// QUIZ CHECK
+const quizData = [{"title": "Дәстүрлі және онлайн оқытуды салыстыру", "desc": "Дәстүрлі оқыту мен онлайн оқытудың 10 критерий бойынша толық салыстырмалы талдауын жасаңыз.", "steps": ["10 критерий тізімін жасаңыз (уақыт, шығын, тиімділік, байланыс және т.б.)", "Әр критерий бойынша балл жүйесін (1-5) анықтаңыз", "Нақты зерттеу деректеріне сілтемелер жасаңыз", "Диаграмма немесе кесте форматында нәтижені визуалдаңыз", "Қай жаста, қай пәнде қай формат тиімді — қорытынды жасаңыз"], "quiz": [{"q": "«Flipped Classroom» моделінде не болады?", "opts": ["Оқушылар үйде сынып жұмысын жасайды", "Оқушылар үйде лекцияны оқиды/қарайды, сыныпта практика жасайды", "Мұғалім үйге барып сабақ береді", "Барлық сабақ онлайн өтеді"], "ans": 1}, {"q": "Гибридті оқыту (blended learning) дегеніміз не?", "opts": ["Тек онлайн оқыту", "Дәстүрлі және онлайн оқытудың тіркесімі", "Тек бейне сабақтар", "Тек мобильді оқыту"], "ans": 1}, {"q": "Цифрлық трансформацияның бірінші кезеңі қалай аталады?", "opts": ["Цифрлық (Digitalization)", "Трансформация", "Цифрландыру (Digitization)", "Автоматизация"], "ans": 2}], "sem_num": 3}, {"title": "Онлайн сабақ моделін құру", "desc": "Өз пәніңіз бойынша бір тақырыпта толық онлайн сабақ жоспарын жасаңыз.", "steps": ["Пән мен тақырыпты таңдаңыз", "Оқу мақсаттарын SMART форматында жазыңыз (5-7 мақсат)", "Сабақтың 3 бөлімін сипаттаңыз: кіріспе (10 мин), негізгі бөлім (25 мин), қорытынды (10 мин)", "Қандай цифрлық құралдар қолданасыз — тізімдеңіз", "Бағалау критерийлерін анықтаңыз"], "quiz": [{"q": "SMART мақсатының «M» әрпі нені білдіреді?", "opts": ["Маңызды (Meaningful)", "Өлшенетін (Measurable)", "Мотивациялық (Motivational)", "Мультимедиалық (Multimedia)"], "ans": 1}, {"q": "Онлайн сабақ жоспарының міндетті компоненті қандай?", "opts": ["Тек тест", "Оқу мақсаттары, мазмұн, бағалау", "Тек бейне", "Тек тапсырма"], "ans": 1}, {"q": "Онлайн сабақта оқушы белсенділігін қалай арттыруға болады?", "opts": ["Тек лекция оқу", "Интерактивті тапсырмалар, сауалнамалар, топтық жұмыс", "Тек жазбаша тест", "Оқушыны пассивті тыңдаушы ретінде ұстау"], "ans": 1}], "sem_num": 4}];
+function checkQuiz(lecIdx, semIdx) {
+  const task = quizData[semIdx];
+  let correct=0;
+  task.quiz.forEach((q,qi)=>{
+    const selected=document.querySelector(`input[name="q-${lecIdx}-${semIdx}-${qi}"]:checked`);
+    const allOpts=document.querySelectorAll(`[id^="opt-${lecIdx}-${semIdx}-${qi}-"]`);
+    allOpts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(selected){
+      const val=parseInt(selected.value);
+      document.getElementById(`opt-${lecIdx}-${semIdx}-${qi}-${val}`).classList.add(val===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${lecIdx}-${semIdx}-${qi}-${q.ans}`).classList.add('correct');
+      if(val===q.ans) correct++;
+    } else {
+      document.getElementById(`opt-${lecIdx}-${semIdx}-${qi}-${q.ans}`).classList.add('correct');
+    }
+  });
+  const resultEl=document.getElementById(`result-${lecIdx}-${semIdx}`);
+  const total=task.quiz.length, pct=Math.round(correct/total*100);
+  resultEl.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  resultEl.textContent=pct>=67?`✅ Нәтиже: ${correct}/${total} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${correct}/${total} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+
+// SCROLL ANIMATIONS
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

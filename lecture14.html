@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 14: Цифрлық контент сапасын бағалау — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#8B1a1a;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:93%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 14 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 14</span>
+    </div>
+    <div class="lec-num-badge">🔍 Лекция 14</div>
+    <h1 class="lec-title">Цифрлық контент сапасын бағалау</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 55 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Жоғары деңгей</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Сапалы цифрлық контент жасау — бір бастама, бірақ оны үнемі бағалап, жетілдіріп отыру — кәсіпқой педагогтің міндеті. Контент аудиті мен UX/UI талдауы сапа кепілдігінің негізгі инструменттері болып табылады.</p>
+<div class="info-box"><span class="info-box-icon">🔍</span><div><strong>Неліктен аудит қажет?</strong> Ескірген ақпарат, сынған сілтемелер, нашар UX — оқушыны кетіретін факторлар. Зерттеулер бойынша нашар UX салдарынан курсты 68% оқушы алғашқы 3 минутта тастайды.</div></div>
+<h3>Контент сапасын бағалаудың критерийлері</h3>
+<p><strong>Дәлдік (Accuracy):</strong> Ақпарат дұрыс және өзекті ме? Соңғы жаңарту күні бар ма? Дереккөздерге сілтемелер жасалған ба? Ескірген статистика немесе жоқ платформаға сілтеме — сенімділікті жояды.</p>
+<p><strong>Толықтық (Completeness):</strong> Тақырып толық қамтылған ба? Маңызды ақпарат тасталмаған ба? «Scope creep» — тым көп тақырыпты бір жерге тығу да мәселе.</p>
+<p><strong>Анықтық (Clarity):</strong> Мазмұн оқушыға түсінікті ме? Терминология бекітілген бе? Күрделі ұғымдар түсіндірілген бе? «Readability score» (Flesch-Kincaid) — мәтін оқылу деңгейін өлшейтін стандарт.</p>
+<p><strong>Ілгектелу (Engagement):</strong> Контент оқушының зейінін ұстай ма? Интерактивтілік деңгейі қандай? Тек мәтін ме, әлде видео, сурет, тапсырмалар да бар ма?</p>
+<p><strong>Қолжетімділік (Accessibility):</strong> Мүмкіндігі шектеулі тұлғалар үшін контент қолжетімді ме? WCAG стандарты орындалған ба?</p>
+<h3>Контент аудиті — кезең-кезең нұсқаулық</h3>
+<p>Контент аудиті — бар материалдарды жүйелі түрде тексеру процесі. Аудит кезеңдері:</p>
+<div class="concepts-grid">
+  <div class="concept-chip">📋 1. Инвентаризация — барлығын тізімдеу</div>
+  <div class="concept-chip">⭐ 2. Бағалау — критерий бойынша</div>
+  <div class="concept-chip">🔀 3. KUDC шешімі — Keep/Update/Delete/Create</div>
+  <div class="concept-chip">✅ 4. Іске асыру — жоспар орындау</div>
+</div>
+<p><strong>Инвентаризация:</strong> Барлық материалдарды spreadsheet-ке тізімдеу: URL, тақырып, тип, соңғы жаңарту, автор. Content inventory — аудиттің негізі.</p>
+<p><strong>KUDC матрицасы:</strong> Keep (сақтау — жақсы мазмұн), Update (жаңарту — ескірген), Delete (жою — артық немесе қате), Create (жасау — жетіспейтін). Бұл матрица аудит нәтижесін нақты іс-қимыл жоспарына айналдырады.</p>
+<h3>UX (User Experience) негіздері</h3>
+<p>UX — пайдаланушының өніммен немесе жүйемен өзара іс-қимылы кезіндегі жалпы тәжірибесі. UX жақсы болса — оқушы курсты аяқтайды; нашар болса — бастан тастайды. Дон Норман «The Design of Everyday Things» кітабында UX принциптерін сипаттады.</p>
+<p>UX-тің маңызды аспектілері: <strong>Навигация</strong> — пайдаланушы қайда барарын тез таба алады ма? <strong>Жүктелу жылдамдығы</strong> — баяу сайт оқушыны кетіреді (Google бойынша 3 секундтан кеш жүктелген сайтты пайдаланушылардың 53%-ы тастайды). <strong>Консистенттілік</strong> — барлық беттерде бірдей стиль.</p>
+<h3>UI (User Interface) дизайны — заңдылықтар</h3>
+<p><strong>Hick's Law:</strong> Таңдаулар аз болса, шешім тезірек қабылданады. Мәзірде 7-ден артық пункт болмасын. «Paradox of choice» — тым көп таңдау адамды шатастырады.</p>
+<p><strong>Fitts's Law:</strong> Нысан үлкен болса және жақын болса, оны басу оңайырақ. Мобильді дизайнда батырма өлшемі маңызды.</p>
+<p><strong>Miller's Law:</strong> Адам бір мезгілде <strong>7±2 элементті</strong> есте сақтай алады. Мәзір, тізім, контент блоктары — осы шегінде болсын.</p>
+<div class="warning-box"><span class="info-box-icon">♿</span><div><strong>WCAG — Accessibility стандарты:</strong> Perceivable (қабылданатын) + Operable (жұмыс жасайтын) + Understandable (түсінікті) + Robust (берік). Нақты ережелер: суреттерге alt-мәтін, бейнелерге субтитр, жеткілікті түс контрасты (4.5:1), пернетақта навигациясы.</div></div>
+<h3>Сапаны үздіксіз жетілдіру — Kaizen тәсілі</h3>
+<p>Жапон «Kaizen» философиясы — «үздіксіз жетілдіру». Цифрлық контентте Kaizen принципі: деректерді жинаңыз (аналитика), талдаңыз (аудит), шағын өзгерістер енгізіңіз (A/B тестілеу), нәтижені өлшеңіз, қайталаңыз. Үлкен бір рет өзгерту орнына — кішкентай жиі жетілдіру.</p>
+
+<h3>A/B тестілеу — мазмұнды эксперименталды жақсарту</h3>
+<p>A/B тестілеу — екі нұсқаны параллель сынап, қайсысының тиімдірек екенін деректер арқылы анықтау. Білім беруде A/B тестілеу: «Ашық сұрақ (A) vs. Жабық тест (B) — қайсысы тереңірек оқытады?»; «Бейне-лекция (A) vs. Мәтін-лекция (B) — аяқтау пайызы қандай?». Netflix, Duolingo, Amazon — A/B тестілеуді агрессивті пайдаланатын компаниялар.</p>
+<p>A/B тест жасаудың кезеңдері: гипотеза жазыңыз («B нұсқасы A-дан жақсы нәтиже береді, өйткені...»); екі топты рандомды бөліңіз; жеткілікті уақыт жинаңыз (кемінде 2 апта); деректерді талдаңыз; статистикалық мәнділікті тексеріңіз (p < 0.05).</p>
+<h3>Қолжетімді (Accessible) контент жасау</h3>
+<p>WCAG 2.1 стандартының нақты техникалық талаптары: <strong>Суреттерге alt-мәтін</strong> — экран оқырлары (screen readers) NVDA, JAWS бұны дауыстайды. <strong>Бейнелерге субтитр</strong> — YouTube автоматты субтитрі 80-90% дұрыс, бірақ өңдеу ұсынылады. <strong>Форма элементтеріне label</strong> — «Email» деп жазылған жерде input алдына label тегі болуы керек. <strong>Tab навигациясы</strong> — пернетақтамен сайтты толық пайдалануға болатынын тексеріңіз. WebAIM, WAVE — тегін онлайн accessibility тексеру инструменттері.</p>
+
+<h3>Контент локализациясы мен мәдени бейімдеу</h3>
+<p>Глобалды контентті жергілікті аудиторияға бейімдеу — <strong>локализация</strong> деп аталады. Тек аудару жеткіліксіз — мәдени контекст, мысалдар, суреттер де бейімделуі тиіс. Мысалы, АҚШ-та жасалған оқу материалындағы мысалдар Қазақстан оқушысына жат болуы мүмкін. Локализацияның деңгейлері: аудару (translation) → локализация (localization) → транскреация (transcreation — мәдени шығармашылық бейімдеу).</p>
+<p>Мультилингвал контент жасауда: DeepL, Google Translate — алдын ала аударма үшін жақсы, бірақ адам редакциясы міндетті. Субтитр аудару (SRT файл форматы) — YouTube, Vimeo-дағы бейне контентті аударуда пайдаланылады. Canva-да мәтінді тілге бейімдеу оңай — бар мазмұнды аударып, жаңа нұсқаны экспорттауға болады.</p>
+
+<h3>UX/UI принциптері білімдік платформаларда</h3>
+<p><strong>UX (User Experience)</strong> — пайдаланушының платформамен өзара әрекеттесу тәжірибесі. <strong>UI (User Interface)</strong> — интерфейстің визуалды дизайны. Білімдік платформаларда нашар UX — оқушының «шашыраңқы» болуына, уақыт жоғалтуына, мотивация төмендеуіне әкеледі.</p>
+<p>UX-тың 5 компоненті (Garrett, 2002): <strong>Стратегия</strong> — пайдаланушы мақсаттары мен бизнес мақсаттары; <strong>Ауқым</strong> — контент пен функционалдың ауқымы; <strong>Құрылым</strong> — ақпарат архитектурасы; <strong>Скелет</strong> — интерфейс дизайны, навигация; <strong>Беткі</strong> — визуалды дизайн. Білімдік платформада жиі кездесетін UX қателіктер: терең навигация (5+ клик қажет); туснамалар жоқ; мобильді оңтайландыру жоқ; мүмкіндігі шектеулі тұлғаларға арналған функциялар жоқ.</p>
+<h3>Веб-контент қолжетімділігі (WCAG)</h3>
+<p><strong>WCAG (Web Content Accessibility Guidelines)</strong> — веб-мазмұнды мүмкіндігі шектеулі тұлғалар үшін қолжетімді ету стандарты. WCAG 2.1-де 4 принцип: <strong>Қабылданымды (Perceivable)</strong> — контент барлық сезім мүшелеріне жетуі тиіс; <strong>Жұмысқа қабілетті (Operable)</strong> — интерфейсті басқаруға болуы тиіс; <strong>Түсінікті (Understandable)</strong> — мазмұн мен интерфейс қарапайым болуы тиіс; <strong>Тұрақты (Robust)</strong> — мүмкіндіктердің кең ауқымда жұмыс жасауы тиіс.</p>
+<p>WCAG практикалық ережелері білімдік контентте: <strong>Суреттерге alt мәтін</strong> — нашар көретіндер үшін; <strong>Бейнеде субтитр</strong> — есту мүмкіндігі шектеулілер үшін; <strong>Контраст коэффициенті 4.5:1</strong> — мәтін мен фон арасында; <strong>Пернетақта навигациясы</strong> — тышқан пайдаланбай толық жұмыс; <strong>Сілтеме мәтіні «мұнда» емес</strong> — «PDF оқу нұсқаулығы» деп нақты жаз. WAVE (wave.webaim.org) — веб-сайттың қолжетімділігін тегін тексеретін онлайн инструмент.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">👁️ Alt мәтін — суреттер</div>
+  <div class="concept-chip">🔤 Субтитр — бейне</div>
+  <div class="concept-chip">🎨 Контраст 4.5:1</div>
+  <div class="concept-chip">⌨️ Пернетақта навигация</div>
+</div>
+<h3>Контент аудиті — кезең-кезең нұсқаулық</h3>
+<p>Контент аудиті — бар материалдарды жүйелі тексеру процесі. <strong>1-кезең: Инвентаризация</strong> — барлық контент тізімін жасаңыз (URL, тақырып, мазмұн түрі, соңғы жаңарту күні, жауапты педагог). Google Sheets-та жүргізіледі. <strong>2-кезең: Сапаны бағалау</strong> — әр мазмұнды 1-5 шкалада бағалаңыз (дәлдік, толықтық, анықтық, ілгектелу, қолжетімділік). <strong>3-кезең: Контент матрицасы</strong> — «Сақтау / Жаңарту / Жою / Жасау» бағандары. <strong>4-кезең: Приоритизация</strong> — жоғары трафикті, маңызды мазмұнды алдымен жаңарту. <strong>5-кезең: Іс-шаралар жоспары</strong> — кім, не жасайды, қашан бітіреді.</p>
+<h3>Оқушы кері байланысын жинау технологиясы</h3>
+<p>Контентті жетілдірудің ең сенімді дереккөзі — оқушының кері байланысы. Жинау форматтары: <strong>Net Promoter Score (NPS)</strong> — «Бұл курсты достарыңызға ұсынасыз ба? (0-10)»; <strong>CSAT (Customer Satisfaction Score)</strong> — «Сіз курстан канша риза болдыңыз?»; <strong>CES (Customer Effort Score)</strong> — «Мазмұнды түсіну қаншалықты оңай болды?»; <strong>Ашық сұрақтар</strong> — «Не жақсы? Не жетіспеді? Не қоссаңыз болар еді?»</p>
+<p>Кері байланысты жинаудың ең жақсы уақыты: сабақ соңы (exit poll); модуль аяқталғаннан кейін (немесе бір апта өткен соң — рефлексия тереңірек); курс аяқталғанда; 3 айдан кейін — «Курсты іс жүзінде пайдаландыңыз ба?». Google Forms, Typeform, SurveyMonkey — жиі қолданылатын сауалнама платформалары. Typeform-ның интерактивті форматы жоғары completion rate береді.</p>
+<h3>A/B тестілеу — контент нұсқаларын салыстыру</h3>
+<p><strong>A/B тестілеу</strong> — оқу контентінің екі нұсқасын бір мезгілде оқушыларға ұсынып, қайсысы тиімдірек екенін деректер арқылы анықтау. Мысалы: сабақ тақырыбының екі нұсқасы, бейненің екі форматы, немесе тапсырманың екі нұсқасы.</p>
+<p>Қарапайым A/B тестілеу қадамдары: 1) гипотеза анықтаңыз — «Қысқа тақырып аяқтауды арттырады»; 2) екі нұсқа жасаңыз; 3) оқушыларды кездейсоқ екі топқа бөліңіз; 4) бір айдан кейін аяқтау пайызы, тест нәтижелері, қанағаттанушылықты салыстырыңыз; 5) нақты нәтижені таңдаңыз. Google Optimize (тоқтатылды), Optimizely, VWO — A/B тестілеу платформалары. Кіші аудиторияда (100-дан аз оқушы) A/B тестілеу статистикалық маңыздылыққа жету үшін ұзақ уақыт қажет.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">27</div>
+            <h3 class="seminar-title">Семинар 27: Контент аудит жасау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Бір курстың немесе оқу сайтының контент аудитін жүргізіңіз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Аудиттелетін курс немесе сайтты таңдаңыз</li><li>Google Sheets-те инвентаризация кестесін жасаңыз</li><li>RULER критерийлері бойынша (1-5 балл) бағалаңыз</li><li>KUDC матрицасымен шешімдер қабылдаңыз</li><li>Аудит нәтижесінде іс-қимыл жоспарын жазыңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-14-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. KUDC матрицасы контент аудитінде нені анықтайды?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-14-0-0-0">
+                  <input type="radio" name="q-14-0-0" value="0">Контент авторын
+                </label><label class="quiz-option" id="opt-14-0-0-1">
+                  <input type="radio" name="q-14-0-0" value="1">Материалмен не істейтінді: сақтау, жаңарту, жою, жасау
+                </label><label class="quiz-option" id="opt-14-0-0-2">
+                  <input type="radio" name="q-14-0-0" value="2">Контент бағасын
+                </label><label class="quiz-option" id="opt-14-0-0-3">
+                  <input type="radio" name="q-14-0-0" value="3">Оқушы санын
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. WCAG стандартының толық аты не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-14-0-1-0">
+                  <input type="radio" name="q-14-0-1" value="0">Web Content Access Guidelines
+                </label><label class="quiz-option" id="opt-14-0-1-1">
+                  <input type="radio" name="q-14-0-1" value="1">Web Content Accessibility Guidelines
+                </label><label class="quiz-option" id="opt-14-0-1-2">
+                  <input type="radio" name="q-14-0-1" value="2">World Computer Access Guide
+                </label><label class="quiz-option" id="opt-14-0-1-3">
+                  <input type="radio" name="q-14-0-1" value="3">Web Class Achievement Goals
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. UX-тің «Navigation» аспектісі нені тексереді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-14-0-2-0">
+                  <input type="radio" name="q-14-0-2" value="0">Бетті жүктеу жылдамдығын
+                </label><label class="quiz-option" id="opt-14-0-2-1">
+                  <input type="radio" name="q-14-0-2" value="1">Пайдаланушы қайда барарын тез таба алатынын
+                </label><label class="quiz-option" id="opt-14-0-2-2">
+                  <input type="radio" name="q-14-0-2" value="2">Батырма өлшемін
+                </label><label class="quiz-option" id="opt-14-0-2-3">
+                  <input type="radio" name="q-14-0-2" value="3">Дыбыс сапасын
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(14,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-14-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">28</div>
+            <h3 class="seminar-title">Семинар 28: UX/UI талдау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Бір білім беру платформасының UX/UI-ін жан-жақты талдаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Талданатын платформаны таңдаңыз (Moodle, Google Classroom, Coursera)</li><li>UX аудит чек-листі жасаңыз (кемінде 15 критерий)</li><li>WCAG 4 принципі бойынша қолжетімділікті тексеріңіз</li><li>Скриншоттармен проблемалық аймақтарды белгілеңіз</li><li>Жетілдіру ұсыныстары тізімін жасаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-14-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Hick's Law нені айтады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-14-1-0-0">
+                  <input type="radio" name="q-14-1-0" value="0">Нысан үлкен болса оңай таңдалады
+                </label><label class="quiz-option" id="opt-14-1-0-1">
+                  <input type="radio" name="q-14-1-0" value="1">Таңдаулар аз болса шешім тезірек қабылданады
+                </label><label class="quiz-option" id="opt-14-1-0-2">
+                  <input type="radio" name="q-14-1-0" value="2">Бет жылдам жүктелсе тиімді
+                </label><label class="quiz-option" id="opt-14-1-0-3">
+                  <input type="radio" name="q-14-1-0" value="3">Түс контрасты маңызды
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Alt-мәтін (alt text) не үшін қолданылады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-14-1-1-0">
+                  <input type="radio" name="q-14-1-1" value="0">SEO үшін тек
+                </label><label class="quiz-option" id="opt-14-1-1-1">
+                  <input type="radio" name="q-14-1-1" value="1">Суреттерді экран оқырлары үшін сипаттау
+                </label><label class="quiz-option" id="opt-14-1-1-2">
+                  <input type="radio" name="q-14-1-1" value="2">Сурет атауын сақтау
+                </label><label class="quiz-option" id="opt-14-1-1-3">
+                  <input type="radio" name="q-14-1-1" value="3">Сурет сапасын арттыру
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Miller's Law бойынша бір мезгілде қанша элемент ұсынуды қолдайды?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-14-1-2-0">
+                  <input type="radio" name="q-14-1-2" value="0">1-2 элемент
+                </label><label class="quiz-option" id="opt-14-1-2-1">
+                  <input type="radio" name="q-14-1-2" value="1">7±2 элемент
+                </label><label class="quiz-option" id="opt-14-1-2-2">
+                  <input type="radio" name="q-14-1-2" value="2">15-20 элемент
+                </label><label class="quiz-option" id="opt-14-1-2-3">
+                  <input type="radio" name="q-14-1-2" value="3">Шектеусіз
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(14,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-14-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture13.html" class="lec-nav-btn">← Лекция 13</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">14 / 15 аяқталды</div>
+    </div>
+    <a href="lecture15.html" class="lec-nav-btn primary">Лекция 15 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 27, "title": "Контент аудит жасау", "desc": "Бір курстың немесе оқу сайтының контент аудитін жүргізіңіз.", "steps": ["Аудиттелетін курс немесе сайтты таңдаңыз", "Google Sheets-те инвентаризация кестесін жасаңыз", "RULER критерийлері бойынша (1-5 балл) бағалаңыз", "KUDC матрицасымен шешімдер қабылдаңыз", "Аудит нәтижесінде іс-қимыл жоспарын жазыңыз"], "quiz": [{"q": "KUDC матрицасы контент аудитінде нені анықтайды?", "opts": ["Контент авторын", "Материалмен не істейтінді: сақтау, жаңарту, жою, жасау", "Контент бағасын", "Оқушы санын"], "ans": 1}, {"q": "WCAG стандартының толық аты не?", "opts": ["Web Content Access Guidelines", "Web Content Accessibility Guidelines", "World Computer Access Guide", "Web Class Achievement Goals"], "ans": 1}, {"q": "UX-тің «Navigation» аспектісі нені тексереді?", "opts": ["Бетті жүктеу жылдамдығын", "Пайдаланушы қайда барарын тез таба алатынын", "Батырма өлшемін", "Дыбыс сапасын"], "ans": 1}]}, {"sem_num": 28, "title": "UX/UI талдау", "desc": "Бір білім беру платформасының UX/UI-ін жан-жақты талдаңыз.", "steps": ["Талданатын платформаны таңдаңыз (Moodle, Google Classroom, Coursera)", "UX аудит чек-листі жасаңыз (кемінде 15 критерий)", "WCAG 4 принципі бойынша қолжетімділікті тексеріңіз", "Скриншоттармен проблемалық аймақтарды белгілеңіз", "Жетілдіру ұсыныстары тізімін жасаңыз"], "quiz": [{"q": "Hick"s Law нені айтады?", "opts": ["Нысан үлкен болса оңай таңдалады", "Таңдаулар аз болса шешім тезірек қабылданады", "Бет жылдам жүктелсе тиімді", "Түс контрасты маңызды"], "ans": 1}, {"q": "Alt-мәтін (alt text) не үшін қолданылады?", "opts": ["SEO үшін тек", "Суреттерді экран оқырлары үшін сипаттау", "Сурет атауын сақтау", "Сурет сапасын арттыру"], "ans": 1}, {"q": "Miller"s Law бойынша бір мезгілде қанша элемент ұсынуды қолдайды?", "opts": ["1-2 элемент", "7±2 элемент", "15-20 элемент", "Шектеусіз"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

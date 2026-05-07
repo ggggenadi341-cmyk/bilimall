@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 12: Аналитика және оқу нәтижесін бағалау — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#8B1a1a;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:80%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 12 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 12</span>
+    </div>
+    <div class="lec-num-badge">📈 Лекция 12</div>
+    <h1 class="lec-title">Аналитика және оқу нәтижесін бағалау</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 55 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Жоғары деңгей</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Learning Analytics (Оқу аналитикасы) — оқу деректерін жинап, талдап, нәтижелерді жақсарту мақсатында пайдалану процесі. Цифрлық білім беру ортасы оқушылардың іс-әрекеттері туралы баға жетпес деректер береді.</p>
+<div class="info-box"><span class="info-box-icon">📊</span><div><strong>Деректер дегеніміз не?</strong> LMS жүйесінде оқушы «login жасады» деген де дерек. «Бейнені 2:34 минутта тоқтатты» да дерек. «Тестке 3 рет кірді» да дерек. Осы деректерді талдап, педагог оқыту сапасын арттырады.</div></div>
+<h3>Деректер типтері — Learning Analytics-те не жиналады</h3>
+<p><strong>Тіркелу деректері (Enrollment data):</strong> Оқушы аты, жасы, орналасқан жері, курс тарихы, алдыңғы білімі. Бұл деректер оқушылардың профилін жасауға мүмкіндік береді.</p>
+<p><strong>Белсенділік деректері (Engagement data):</strong> Модульдерге кіру жиілігі, сабақта өткізген уақыт, бейне тоқтату/кері айналдыру нүктелері, форум жазбалары. Оқушы «онлайн болды» ма, жоқ па — LMS бұны жазып отырады.</p>
+<p><strong>Нәтиже деректері (Performance data):</strong> Тест балдары, тапсырма орындау пайызы, сертификат алу деңгейі. Бұл ең маңызды дерек — оқушы не үйренді?</p>
+<p><strong>Мінез-құлық деректері (Behavioral data):</strong> Форумда хабарлама жазу саны, топтық жұмысқа қатысу, кері байланыс беру. Оқушының «азаматтық» белсенділігін өлшейді.</p>
+<h3>Маңызды метрикалар — не өлшеу керек?</h3>
+<p><strong>Completion rate (Аяқтау пайызы):</strong> Курсты аяқтаған оқушы пайызы. Онлайн курстарда орташа <strong>5-15%</strong> — бұл «MOOC феномені» деп аталады. Тіркелген оқушылардың 85-95%-ы курсты аяқтамайды. Аяқтау пайызын арттыру — LMS жетілдірушілерінің басты мәселесі.</p>
+<p><strong>Time on Task:</strong> Оқушы тапсырмаға қанша уақыт жұмсайды. Тым аз уақыт — тапсырма тым оңай немесе оқушы мән бермейді; тым көп — тапсырма тым күрделі. «Optimal cognitive load» табу маңызды.</p>
+<p><strong>Drop-off rate:</strong> Бейнедегі немесе модульдегі «кету нүктесі» — оқушылар қай жерде тоқтап кетеді. Мысалы, бейнедегі 3:20 минутта барлық оқушының 40%-ы кетсе — ол жерде мазмұнда мәселе бар деген сигнал.</p>
+<p><strong>Engagement Score:</strong> Белсенділіктің жалпы деңгейі — login саны, хабарлама, форум қатысуы жиынтығы. «At risk» оқушыларды анықтауда пайдаланылады.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">📋 Completion rate — аяқтау %</div>
+  <div class="concept-chip">⏱️ Time on Task — жұмсалған уақыт</div>
+  <div class="concept-chip">📉 Drop-off rate — кету нүктесі</div>
+  <div class="concept-chip">🔥 Engagement Score — белсенділік</div>
+</div>
+<h3>Learning Analytics инструменттері</h3>
+<p><strong>Moodle</strong> — толыққанды аналитика панелі бар. Студент Activity Report, Course Report, Completion Report форматтарында деректер береді. <strong>Google Analytics</strong> — веб-платформа трафигін өлшейді. <strong>Tableau, Power BI</strong> — деректерді визуализациялауға арналған кәсіби бағдарламалар. <strong>Mixpanel</strong> — қолданушы мінез-құлқын бақылауға арналған SaaS.</p>
+<h3>DIKW пирамидасы — деректерден даналыққа</h3>
+<p>Деректерді жай жинау — жеткіліксіз. «DIKW пирамидасы» бойынша: <strong>Data</strong> (Деректер, «login болды») → <strong>Information</strong> (Ақпарат, «апта сайын 3 рет кіреді») → <strong>Knowledge</strong> (Білім, «белсенді оқушылар тестте 20% жоғары нәтиже береді») → <strong>Wisdom</strong> (Даналық, «белсенді оқытуды кеңейту керек»). Деректерді <em>шешім қабылдауға</em> пайдаланыңыз.</p>
+<div class="warning-box"><span class="info-box-icon">⚖️</span><div><strong>Этикалық аспектілер:</strong> Informed consent — оқушы өзі туралы деректер жиналатынын білуі керек. Алгоритмдік бейімділік (algorithmic bias) — AI болжамдары жүйелі теңсіздікке алып келуі мүмкін. Деректерді оқушыны «айыптауға» емес, «қолдауға» пайдаланыңыз.</div></div>
+
+<h3>Predictive Analytics — болжамды аналитика</h3>
+<p>Заманауи LMS жүйелері predictive analytics мүмкіндіктерімен жарақталған. «At-risk» оқушыларды анықтау — педагогке ерте ескерту береді. Мысалы, Purdue университетінің «Course Signals» жүйесі — оқушы белсенділігін талдап, «сарғыш шам» (yellow light) жануы тиіс оқушыларды анықтайды. Педагог бұл ескертуді алысымен, жеке хат жібереді немесе кездесу ұйымдастырады.</p>
+<p>Болжамды аналитиканың алгоритмдері: логистикалық регрессия, шешім ағаштары (decision trees), жасанды нейрондық желілер. Бұл алгоритмдер оқушының өткен белсенділік деректеріне сүйене отырып, болашақ нәтижені болжайды. Дегенмен этикалық аспектілерді ескеру маңызды: болжам — оқушыны «таңбалау» (labeling) үшін емес, «қолдау» үшін.</p>
+<h3>Деректерге негізделген педагогика</h3>
+<p><strong>Data-Driven Pedagogy (DDP)</strong> — деректерге сүйеніп оқыту шешімдерін қабылдау. Дәстүрлі педагогика интуицияға сүйенсе, DDP — дәлелге. Сабақ форматын өзгерту, жеке оқыту жолын жасау, топтарды қайта ұйымдастыру — деректер негізінде жасалатын шешімдер. Дегенмен деректер — педагогтің шешім қабылдауына <em>көмекші</em>, оны <em>алмастырушы</em> емес.</p>
+
+<h3>Оқу нәтижесін бағалаудағы халықаралық стандарттар</h3>
+<p>Білім беру сапасын бағалаудың халықаралық стандарттары: <strong>PISA (Programme for International Student Assessment)</strong> — ЭЫДҰ-ның 15 жасар оқушылардың оқу сауаттылығын, математика мен жаратылыстанумен салыстырмалы бағалауы. Қазақстан PISA-ға қатысады. <strong>TIMSS (Trends in International Mathematics and Science Study)</strong> — 4-8 сыныптардағы математика мен жаратылыстану бойынша халықаралық бағалау. <strong>PIRLS</strong> — оқу сауаттылығын бағалайтын халықаралық зерттеу.</p>
+<p>Осы халықаралық стандарттар цифрлық білім беру контентін жасауда да ескерілуі тиіс. PISA 2025 жылдан бастап цифрлық сауаттылық пен креативтілікті де өлшейді. Педагог жасаған тапсырмалар оқушыны тек жергілікті емтиханға ғана емес, халықаралық бағалауларға да дайындауы тиіс.</p>
+
+<h3>Learning Analytics-тің педагогикалық негізі</h3>
+<p>Learning Analytics (LA) — George Siemens пен Simon Buckingham Shum жетекшілігімен 2011 жылы LAK (Learning Analytics & Knowledge) конференциясында ресми ғылыми сала ретінде қалыптасты. LA-ның педагогикалық негізі — деректерге негізделген педагогика (evidence-based teaching). Педагог интуицияға емес, нақты деректерге сүйенеді.</p>
+<p>LA-ның маңызды ажырату — Educational Data Mining (EDM) — деректерді машинамен талдайды; LA — адам педагогы деректерді түсіндіреді, шешім қабылдайды. LA-дың этикалық өлшемдері: деректерді жинаудың ашықтандырылуы; «surveillance» (бақылау) мен «support» (қолдау) арасындағы шек; оқушының жеке деректерін сақтау.</p>
+<div class="info-box"><span class="info-box-icon">📊</span><div><strong>Learning Analytics мысалы:</strong> Moodle-де оқушы бейнесабақты 2:37 нүктесінде тоқтатып, кері айналдырып 3 рет қарайды. Бұл дерек педагогке «осы жерде түсіндіру жеткіліксіз» деген сигнал береді.</div></div>
+<h3>Маңызды метрикалар — не өлшеу керек?</h3>
+<p><strong>Completion rate (Аяқтау пайызы):</strong> Курсты аяқтаған оқушы пайызы. Онлайн курстарда орташа 5-15% — бұл «MOOC феномені». Аяқтау пайызын арттыру стратегиялары: жеке хаттар, прогресс хабарламалары, topluluq forumu, сертификат уәдесі.</p>
+<p><strong>Time-on-task:</strong> Оқушы тапсырмаға нақты уақыт жұмсағаны. LMS-те минута дәлдігімен жазылады. Жоғары time-on-task ≠ жоғары оқу нәтижесі. Оқушы тапсырмада ұзақ «тұрып қалса» — мәселе бар.</p>
+<p><strong>Engagement score:</strong> Кірулер, форум жазбалары, тапсырмаларды уақытылы тапсыру, видео қарау — осы белгілерді жинақтайтын кешенді өлшеуіш. Жоғары engagement ≠ жоғары нәтиже, бірақ жақсы корреляция бар.</p>
+<p><strong>Drop-off points:</strong> Курстың немесе бейненің қай нүктесінде оқушылар шықтын? YouTube Analytics-те «Audience retention» графигі осы ақпаратты береді. Drop-off жоғары болса — сол нүктеде мазмұнды жетілдіру қажет.</p>
+<h3>Data Visualization — деректерді визуализациялау</h3>
+<p>Деректерді дұрыс визуализациялау — LA-ның педагогикалық пайдасын арттырады. Педагогтер үшін маңызды визуализация түрлері: <strong>Heat map</strong> — белсенділікті уақыт бойынша; <strong>Progress funnel</strong> — модульдерден «өтетін» оқушылар саны; <strong>Grade distribution</strong> — балл таралымы; <strong>Time-on-task timeline</strong> — уақыт бойынша белсенділік.</p>
+<p>Визуализация инструменттері: <strong>Google Data Studio (Looker Studio)</strong> — тегін, Google Sheets-пен интеграция; <strong>Tableau Public</strong> — кәсіби деңгей, тегін нұсқасы бар; <strong>Power BI</strong> — Microsoft экожүйесінде; <strong>D3.js</strong> — бағдарламашылар үшін. Moodle-да: <strong>Zoola Analytics</strong>, <strong>Intelliboard</strong> — LMS аналитика плагиндері.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🗺️ Heat Map — белсенділік</div>
+  <div class="concept-chip">📉 Funnel — конверсия</div>
+  <div class="concept-chip">📊 Distribution — таралым</div>
+  <div class="concept-chip">📈 Timeline — уақыт</div>
+</div>
+<h3>Predictive Analytics — ерте ескерту жүйелері</h3>
+<p><strong>Predictive Analytics (Болжамды аналитика)</strong> — жинақталған деректер негізінде оқушының болашақ нәтижесін болжау. «Бұл оқушы курсты тастап кетуі ықтимал» — мұндай ескерту педагогке ерте кезде қолдау шараларын қолдануға мүмкіндік береді.</p>
+<p>Ерте ескерту жүйесінің (Early Warning System) факторлары: алғашқы 2 аптадағы активтілік деңгейі; алғашқы тест нәтижесі; тіркелу мен бірінші кіру арасындағы уақыт; форумда хабарлама жазу немесе жазбау. Purdue University-дің «Course Signals» жүйесі — LA ерте ескерту жүйесінің классикалық мысалы. Оқушының шолы: жасыл (қауіп жоқ), сары (назар аудар), қызыл (дереу қолдау жасал). Бұл жүйе АҚШ университеттерінде 20%-ға retention (оқуды жалғастыру) деңгейін арттырды.</p>
+<h3>Оқу нәтижесін бақылаудың практикалық жүйесі</h3>
+<p>Педагог үшін LA-ны күнделікті жұмыста пайдаланудың практикалық схемасы: <strong>Апта басында</strong> — өткен аптада белсенді болмаған оқушыларды анықтап, жеке хабарлама жіберу. <strong>Тест жіберілгеннен кейін</strong> — қай сұрақтар жаппай қате болды? Осы тақырыпты қайта түсіндіру. <strong>Модуль аяқталғаннан кейін</strong> — аяқтамаған оқушылар пайызы 30%-дан жоғары болса — мазмұнды немесе уақытты қайта бағалау. <strong>Курс соңында</strong> — completion rate, satisfaction score, performance — жиынтық баяндама жасап, келесі итерацияға жоспар жасау.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">23</div>
+            <h3 class="seminar-title">Семинар 23: Бағалау матрицасын құру</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Оқу нәтижелерін бағалауға арналған толық матрица жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Бағаланатын курс немесе тақырыпты таңдаңыз</li><li>Маңызды метрикалар тізімін жасаңыз (6-10 метрика)</li><li>Матриканы кесте форматында жасаңыз: метрика, өлшеу тәсілі, мақсатты мән</li><li>Формативті және суммативті бағалауды балансталдыра жоспарлаңыз</li><li>Google Sheets-те матриканы визуалдаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-12-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Learning Analytics дегеніміз не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-12-0-0-0">
+                  <input type="radio" name="q-12-0-0" value="0">Тек тест нәтижелерін сақтау
+                </label><label class="quiz-option" id="opt-12-0-0-1">
+                  <input type="radio" name="q-12-0-0" value="1">Оқу деректерін жинап, нәтижелерді жақсарту мақсатында пайдалану
+                </label><label class="quiz-option" id="opt-12-0-0-2">
+                  <input type="radio" name="q-12-0-0" value="2">Оқушыларды бақылау жүйесі тек
+                </label><label class="quiz-option" id="opt-12-0-0-3">
+                  <input type="radio" name="q-12-0-0" value="3">Деректер базасы
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. «Drop-off rate» нені өлшейді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-12-0-1-0">
+                  <input type="radio" name="q-12-0-1" value="0">Тіркелу санын
+                </label><label class="quiz-option" id="opt-12-0-1-1">
+                  <input type="radio" name="q-12-0-1" value="1">Оқушылар қай жерде тоқтап кететінін
+                </label><label class="quiz-option" id="opt-12-0-1-2">
+                  <input type="radio" name="q-12-0-1" value="2">Балл орташасын
+                </label><label class="quiz-option" id="opt-12-0-1-3">
+                  <input type="radio" name="q-12-0-1" value="3">Аяқтау пайызын
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. MOOC-тардағы орташа аяқтау пайызы (completion rate) қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-12-0-2-0">
+                  <input type="radio" name="q-12-0-2" value="0">70-80%
+                </label><label class="quiz-option" id="opt-12-0-2-1">
+                  <input type="radio" name="q-12-0-2" value="1">50-60%
+                </label><label class="quiz-option" id="opt-12-0-2-2">
+                  <input type="radio" name="q-12-0-2" value="2">5-15%
+                </label><label class="quiz-option" id="opt-12-0-2-3">
+                  <input type="radio" name="q-12-0-2" value="3">95%
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(12,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-12-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">24</div>
+            <h3 class="seminar-title">Семинар 24: Оқушы прогресін талдау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Жинақталған деректер негізінде оқушы прогресінің аналитикасын жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Google Classroom, Moodle немесе Google Forms-тағы тест нәтижелерін жинаңыз</li><li>Google Sheets-те деректер кестесін жасаңыз</li><li>Диаграмма арқылы прогресті визуализациялаңыз</li><li>«At risk» оқушыларды (60%-дан төмен) анықтаңыз</li><li>Деректерге негізделген жетілдіру ұсыныстарын жазыңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-12-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. «Time on Task» метрикасы нені өлшейді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-12-1-0-0">
+                  <input type="radio" name="q-12-1-0" value="0">Тест ұзақтығын
+                </label><label class="quiz-option" id="opt-12-1-0-1">
+                  <input type="radio" name="q-12-1-0" value="1">Оқушының тапсырмаға жұмсаған уақытын
+                </label><label class="quiz-option" id="opt-12-1-0-2">
+                  <input type="radio" name="q-12-1-0" value="2">Сабақ ұзақтығын
+                </label><label class="quiz-option" id="opt-12-1-0-3">
+                  <input type="radio" name="q-12-1-0" value="3">Педагогтің уақытын
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. DIKW пирамидасының дұрыс реті қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-12-1-1-0">
+                  <input type="radio" name="q-12-1-1" value="0">Data→Knowledge→Information→Wisdom
+                </label><label class="quiz-option" id="opt-12-1-1-1">
+                  <input type="radio" name="q-12-1-1" value="1">Data→Information→Knowledge→Wisdom
+                </label><label class="quiz-option" id="opt-12-1-1-2">
+                  <input type="radio" name="q-12-1-1" value="2">Information→Data→Knowledge→Wisdom
+                </label><label class="quiz-option" id="opt-12-1-1-3">
+                  <input type="radio" name="q-12-1-1" value="3">Wisdom→Knowledge→Information→Data
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Informed consent деректер жинауда нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-12-1-2-0">
+                  <input type="radio" name="q-12-1-2" value="0">Деректер тек IT мамандарға қолжетімді
+                </label><label class="quiz-option" id="opt-12-1-2-1">
+                  <input type="radio" name="q-12-1-2" value="1">Оқушы өзі туралы деректер жиналатынын білуі
+                </label><label class="quiz-option" id="opt-12-1-2-2">
+                  <input type="radio" name="q-12-1-2" value="2">Деректер үшін ақы төлеу
+                </label><label class="quiz-option" id="opt-12-1-2-3">
+                  <input type="radio" name="q-12-1-2" value="3">Деректерді анонимдеу
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(12,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-12-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture11.html" class="lec-nav-btn">← Лекция 11</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">12 / 15 аяқталды</div>
+    </div>
+    <a href="lecture13.html" class="lec-nav-btn primary">Лекция 13 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 23, "title": "Бағалау матрицасын құру", "desc": "Оқу нәтижелерін бағалауға арналған толық матрица жасаңыз.", "steps": ["Бағаланатын курс немесе тақырыпты таңдаңыз", "Маңызды метрикалар тізімін жасаңыз (6-10 метрика)", "Матриканы кесте форматында жасаңыз: метрика, өлшеу тәсілі, мақсатты мән", "Формативті және суммативті бағалауды балансталдыра жоспарлаңыз", "Google Sheets-те матриканы визуалдаңыз"], "quiz": [{"q": "Learning Analytics дегеніміз не?", "opts": ["Тек тест нәтижелерін сақтау", "Оқу деректерін жинап, нәтижелерді жақсарту мақсатында пайдалану", "Оқушыларды бақылау жүйесі тек", "Деректер базасы"], "ans": 1}, {"q": "«Drop-off rate» нені өлшейді?", "opts": ["Тіркелу санын", "Оқушылар қай жерде тоқтап кететінін", "Балл орташасын", "Аяқтау пайызын"], "ans": 1}, {"q": "MOOC-тардағы орташа аяқтау пайызы (completion rate) қандай?", "opts": ["70-80%", "50-60%", "5-15%", "95%"], "ans": 2}]}, {"sem_num": 24, "title": "Оқушы прогресін талдау", "desc": "Жинақталған деректер негізінде оқушы прогресінің аналитикасын жасаңыз.", "steps": ["Google Classroom, Moodle немесе Google Forms-тағы тест нәтижелерін жинаңыз", "Google Sheets-те деректер кестесін жасаңыз", "Диаграмма арқылы прогресті визуализациялаңыз", "«At risk» оқушыларды (60%-дан төмен) анықтаңыз", "Деректерге негізделген жетілдіру ұсыныстарын жазыңыз"], "quiz": [{"q": "«Time on Task» метрикасы нені өлшейді?", "opts": ["Тест ұзақтығын", "Оқушының тапсырмаға жұмсаған уақытын", "Сабақ ұзақтығын", "Педагогтің уақытын"], "ans": 1}, {"q": "DIKW пирамидасының дұрыс реті қандай?", "opts": ["Data→Knowledge→Information→Wisdom", "Data→Information→Knowledge→Wisdom", "Information→Data→Knowledge→Wisdom", "Wisdom→Knowledge→Information→Data"], "ans": 1}, {"q": "Informed consent деректер жинауда нені білдіреді?", "opts": ["Деректер тек IT мамандарға қолжетімді", "Оқушы өзі туралы деректер жиналатынын білуі", "Деректер үшін ақы төлеу", "Деректерді анонимдеу"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

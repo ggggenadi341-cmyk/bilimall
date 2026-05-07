@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 1: Цифрлық білім беру ресурстарына кіріспе — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF6F1; --cream-dark: #F0E8DC; --milk: #FDF9F5;
+  --brown-deep: #3D2B1F; --brown-mid: #6B4226; --brown-warm: #8B5E3C;
+  --brown-light: #C4956A; --brown-pale: #DEB896; --brown-dust: #E8D5C0;
+  --gold: #B8860B; --text-dark: #2C1810; --text-mid: #5C3D2E; --text-soft: #8B6651;
+  --white: #FFFFFF; --shadow: rgba(61,43,31,0.12);
+  --tag-color: #4a7c59;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+
+/* PROGRESS */
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+
+/* NAV */
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}
+.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}
+.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}
+.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+
+/* HERO */
+.lec-hero{
+  background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);
+  padding:100px 2rem 4rem; position:relative; overflow:hidden;
+}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.lec-hero-orb-1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:orbF 8s ease-in-out infinite}
+.lec-hero-orb-2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:orbF 10s ease-in-out infinite reverse}
+@keyframes orbF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}
+.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);
+  color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;
+  font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  margin-bottom:1.2rem;
+  animation:fadeUp 0.6s 0.3s forwards;opacity:0;transform:translateY(10px);
+}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+.lec-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,5vw,3.2rem);font-weight:900;
+  color:var(--cream);line-height:1.15;margin-bottom:1.2rem;
+  animation:fadeUp 0.6s 0.5s forwards;opacity:0;transform:translateY(15px);
+}
+.lec-meta-row{
+  display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;
+  animation:fadeUp 0.6s 0.7s forwards;opacity:0;transform:translateY(15px);
+}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{
+  background:var(--tag-color);color:var(--white);
+  padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600;
+}
+
+/* TABLE OF CONTENTS */
+.toc-sidebar{
+  position:fixed;right:2rem;top:50%;transform:translateY(-50%);
+  display:flex;flex-direction:column;gap:0.5rem;z-index:50;
+}
+.toc-dot{
+  width:10px;height:10px;border-radius:50%;background:var(--brown-dust);
+  cursor:pointer;transition:all 0.3s;border:2px solid transparent;
+}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+
+/* MAIN CONTENT */
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}
+.lec-body h3{
+  font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);
+  margin:2.5rem 0 1rem;padding-bottom:0.5rem;
+  border-bottom:2px solid var(--brown-dust);
+}
+.lec-body strong{color:var(--brown-deep)}
+.lec-body em{color:var(--brown-warm)}
+.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}
+.lec-body ul li{margin-bottom:0.6rem}
+
+/* INFO BOXES */
+.info-box{
+  background:linear-gradient(135deg,var(--cream),var(--cream-dark));
+  border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);
+  border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}
+.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{
+  background:linear-gradient(135deg,#fff9f0,#fff3e0);
+  border:1px solid #f0c980;border-left:4px solid var(--gold);
+  border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;
+  display:flex;gap:1rem;align-items:flex-start;
+}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+
+/* KEY CONCEPTS */
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{
+  background:var(--cream-dark);border:1px solid var(--brown-dust);
+  border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;
+  font-size:0.85rem;color:var(--brown-deep);font-weight:500;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+
+/* SECTION DIVIDER */
+.section-divider{
+  border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0;
+}
+
+/* SEMINARS */
+.seminars-section{
+  background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem;
+}
+.seminars-title{
+  font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;
+  color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem;
+}
+.seminar-card{
+  background:var(--white);border:1px solid var(--brown-dust);
+  border-radius:16px;padding:2rem;margin-bottom:1.5rem;
+  box-shadow:0 2px 8px var(--shadow);
+  transition:transform 0.3s,box-shadow 0.3s;
+}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{
+  width:48px;height:48px;border-radius:12px;flex-shrink:0;
+  background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white);
+}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}
+.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}
+.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}
+.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+
+/* QUIZ */
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}
+.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{
+  display:flex;align-items:center;gap:0.8rem;background:var(--white);
+  border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;
+  cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid);
+}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}
+.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{
+  background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;
+  border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;
+  transition:background 0.2s,transform 0.2s;margin-top:0.8rem;
+}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none;animation:fadeUp 0.3s forwards}
+.quiz-result.show{display:block}
+.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}
+.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+
+/* NAVIGATION BOTTOM */
+.lec-nav{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  max-width:900px;margin:3rem auto 0;padding:2rem;
+  background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;
+  box-shadow:0 2px 12px var(--shadow);
+}
+.lec-nav-btn{
+  display:flex;align-items:center;gap:0.7rem;
+  background:var(--cream-dark);border:1px solid var(--brown-dust);
+  padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;
+  color:var(--brown-deep);font-weight:600;font-size:0.9rem;
+  transition:all 0.2s;
+}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}
+.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:7%}
+
+/* FOOTER */
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}
+.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* BACK TO TOP */
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}
+#backToTop:hover{background:var(--brown-mid)}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .toc-sidebar{display:none}
+  .lec-nav{flex-direction:column;gap:0.8rem}
+}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 1 / 15</span>
+  </div>
+</nav>
+
+<!-- SIDEBAR TOC -->
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" data-section="0" title="Лекция мазмұны" onclick="scrollToSection(0)"></div>
+  <div class="toc-dot" data-section="1" title="Семинар 1" onclick="scrollToSection(1)"></div>
+  <div class="toc-dot" data-section="2" title="Семинар 2" onclick="scrollToSection(2)"></div>
+</div>
+
+<!-- HERO -->
+<header class="lec-hero">
+  <div class="lec-hero-orb lec-hero-orb-1"></div>
+  <div class="lec-hero-orb lec-hero-orb-2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a>
+      <span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a>
+      <span>›</span>
+      <span>Лекция 1</span>
+    </div>
+    <div class="lec-num-badge">📖 Лекция 1</div>
+    <h1 class="lec-title">Цифрлық білім беру ресурстарына кіріспе</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 45 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Негіздер</span>
+    </div>
+  </div>
+</header>
+
+<!-- MAIN -->
+<main class="lec-main" id="section-0">
+
+  <!-- LECTURE BODY -->
+  <article class="lec-body fade-up">
+    
+      <p>Цифрлық білім беру ресурстары (ЦБР немесе ЦББР) — бүгінгі заманауи педагогиканың ажырамас бөлігі болып табылады. Олар дәстүрлі оқу үдерісін түбегейлі өзгерте отырып, білім алушыларға уақыт пен кеңістік шектеулерінсіз сапалы білім алуға мүмкіндік береді. Цифрлық ресурстар деп оқыту мен оқу процесінде пайдаланылатын, электрондық немесе цифрлық форматта ұсынылған барлық материалдарды айтамыз.</p>
+      <div class="info-box"><span class="info-box-icon">💡</span><div><strong>Негізгі анықтама:</strong> Цифрлық білім беру ресурсы — электрондық форматта сақталатын, интернет арқылы қолжетімді болатын, білім беру мақсатында жасалған кез келген мазмұн немесе объект.</div></div>
+      <h3>ЦББР-дің негізгі түрлері</h3>
+      <p><strong>1. Электрондық оқулықтар (e-textbooks)</strong> — дәстүрлі оқулықтардың цифрлық нұсқасы. Мәтін, сурет, аудио, бейне материалдарды біріктіреді. PDF, EPUB форматтарында болуы мүмкін.</p>
+      <p><strong>2. Бейнесабақтар (video lectures)</strong> — педагогтің экранда немесе камера алдында түсірген сабақтары. YouTube, Vimeo платформаларында орналастырылуы мүмкін.</p>
+      <p><strong>3. Подкасттар (podcasts)</strong> — аудио форматтағы сабақтар. Тыңдаушыларға жол жүру кезінде де оқу мүмкіндігін береді.</p>
+      <p><strong>4. Интерактивті тапсырмалар</strong> — Kahoot, Quizizz, Nearpod сияқты платформаларда жасалған тапсырмалар. Оқушылардың белсенділігін арттырады.</p>
+      <p><strong>5. Онлайн тестілер мен викториналар</strong> — Google Forms, Microsoft Forms арқылы жасалған тексеру тапсырмалары.</p>
+      <p><strong>6. Инфографикалар</strong> — мәліметтерді визуалды түрде ұсынатын кескіндемелер. Canva, Piktochart арқылы жасалады.</p>
+      <p><strong>7. Симуляциялар мен виртуалды зертханалар</strong> — физика, химия, биология сабақтарында нақты тәжірибені орынды алмастыра алады.</p>
+      <p><strong>8. LMS (Learning Management System)</strong> — оқу үдерісін басқаруға арналған платформалар: Moodle, Canvas, Blackboard, Google Classroom.</p>
+      <h3>ЦББР-дің артықшылықтары</h3>
+      <div class="concepts-grid">
+        <div class="concept-chip">✅ Икемділік — кез келген уақытта</div>
+        <div class="concept-chip">📈 Масштабтылық — мыңдаған оқушы</div>
+        <div class="concept-chip">🔄 Жаңартылу жеңілдігі</div>
+        <div class="concept-chip">🎬 Мультимедиалылық</div>
+        <div class="concept-chip">📊 Аналитика мүмкіндігі</div>
+        <div class="concept-chip">💰 Үнемділік</div>
+      </div>
+      <h3>ЦББР-дің кемшіліктері мен шектеулері</h3>
+      <p>Цифрлық ресурстар жасаудың өзіндік қиындықтары бар. Техникалық инфрақұрылымның болуы міндетті: интернет байланысы, компьютер немесе смартфон қажет. Кейбір аудандарда интернет қолжетімсіз болуы мүмкін — бұл <strong>«цифрлық алшақтық» (digital divide)</strong> мәселесін туындатады.</p>
+      <div class="warning-box"><span class="info-box-icon">⚠️</span><div><strong>Маңызды:</strong> Цифрлық ресурстар жасау уақыт пен ресурс талап етеді. Сапалы мазмұн жасау үшін педагог технологиялық дағдыларды игеруі керек.</div></div>
+      <h3>Қазақстандағы ЦББР дамуы</h3>
+      <p>Қазақстанда цифрлық білім беру ресурстарын дамыту 2015 жылдан бастап «Цифрлық Қазақстан» бағдарламасы аясында жеделдеді. Министрлік деңгейінде <em>«Mektep.edu.kz»</em> порталы, <em>«Bilimland»</em> платформасы іске қосылды. COVID-19 пандемиясы (2020) бұл процесті одан әрі тездетіп, оқытушылардың цифрлық сауаттылығын арттыру қажеттілігін айқын көрсетті.</p>
+      <p>Бүгінде мектеп, колледж және жоғары оқу орындарында гибридті оқыту форматы кеңінен қолданылуда. Педагогтердің цифрлық ресурстар жасау дағдылары — заман талабы болып отыр.</p>
+    
+  
+<h3>Цифрлық білім берудің тарихи дамуы</h3>
+<p>Цифрлық білім берудің тамыры 1960-жылдарға кетеді. <strong>PLATO жүйесі (Programmed Logic for Automatic Teaching Operations)</strong> — Иллинойс университетінде 1960 жылы жасалған алғашқы компьютерлік оқыту жүйесі. Онда тест тапсырулар, форумдар, онлайн ойындар болды — бұл болашақтағы LMS идеясының алғашқы прототипі еді.</p>
+<p>1980-жылдары дербес компьютерлердің таралуымен <strong>CD-ROM негізіндегі оқыту</strong> (Computer-Based Training, CBT) дами бастады. Encyclopaedia Britannica-ның CD нұсқасы, дыбысты және суреттермен байытылған оқу материалдары сол дәуірдің жаңашылдығы болды. 1990-жылдары интернеттің жаппай таралуымен <strong>e-Learning 1.0</strong> кезеңі басталды — шолғыш арқылы оқыту мүмкін болды.</p>
+<p>2000-жылдары YouTube (2005), Wikipedia (2001), Google Classroom сияқты платформалардың пайда болуымен <strong>e-Learning 2.0</strong> — Web 2.0 заманы келді. Пайдаланушылар енді тек «тұтынушы» ғана емес, мазмұн «жасаушысы» да бола бастады. 2012 жылы MOOC (Massive Open Online Courses) бум кезеңі басталды — Coursera, edX, Udacity платформаларының іске қосылуы жаппай ашық білімге жаңа дәуір ашты.</p>
+<h3>ЦББР жіктемесі — 5 негізгі тип</h3>
+<p><strong>1. Ашық білімдік ресурстар (OER):</strong> Creative Commons лицензиясымен еркін пайдалануға болатын материалдар. Khan Academy, MIT OpenCourseWare, Wikipedia — ең танымал OER платформалары. UNESCO OER стандарттарын жасап, ұлттық білім беру жүйелеріне ендіруді ұсынды.</p>
+<p><strong>2. MOOC (Массалық ашық онлайн курстар):</strong> Мыңдаған немесе миллиондаған оқушыны бір уақытта оқытуға мүмкіндік береді. Coursera, edX, Udemy, FutureLearn — негізгі платформалар. 2022 жылы Coursera-да 100 миллионнан астам оқушы тіркелген.</p>
+<p><strong>3. Ойын негізіндегі оқыту (Game-Based Learning):</strong> Minecraft Education Edition, Duolingo, Prodigy Math — оқу мазмұнын ойын арқылы жеткізу. Нейровиологиялық зерттеулер ойын барысында мида дофамин белсенді бөлінетінін — бұл оқуды «жігерлендіретінін» дәлелдейді.</p>
+<p><strong>4. Виртуалды лаборатория:</strong> PhET Simulations (Colorado университеті), Labster, Pivot Interactives — нақты лаборатория жабдықтарын сатып алмай-ақ тәжірибе жасауға мүмкіндік береді. Химия, физика, биология, астрономия — өте тиімді.</p>
+<p><strong>5. Адаптивті оқыту жүйелері:</strong> Оқушының жауаптарын талдап, жеке оқу жолын (learning path) автоматты түрде қалыптастырады. DreamBox Learning, Knewton Alta, Smart Sparrow — осы бағыттың үздік мысалдары.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">📖 OER — ашық ресурстар</div>
+  <div class="concept-chip">🎓 MOOC — жаппай курстар</div>
+  <div class="concept-chip">🎮 GBL — ойын оқыту</div>
+  <div class="concept-chip">🔬 Виртуалды лаб</div>
+  <div class="concept-chip">🧠 Адаптивті жүйе</div>
+  <div class="concept-chip">📱 Мобильді оқыту</div>
+</div>
+<h3>Цифрлық сауаттылық — педагогтің негізгі құзыреті</h3>
+<p>ЮНЕСКО-ның анықтамасы бойынша <strong>цифрлық сауаттылық</strong> — цифрлық технологияларды мақсатты, шығармашылықпен, сыни тұрғыдан пайдалану қабілеті. Педагогтің цифрлық сауаттылығы DigComp 2.2 (Еуропалық Одақ, 2022) шеңберінде 5 аймаққа бөлінеді: ақпараттық сауаттылық, коммуникация, мазмұн жасау, қауіпсіздік, мәселелерді шешу.</p>
+<p><strong>DigCompEdu (Digital Competence Framework for Educators)</strong> — педагогтерге арнайы 22 цифрлық құзыреттен тұратын шеңбер. «Кәсіби іс-тәжірибеде цифрлық технологиялар» → «Цифрлық ресурстар» → «Оқытуды ұйымдастыру» → «Бағалау» → «Оқушыны қуатту» → «Оқушының цифрлық сауаттылығы» — 6 аймақ. Педагогтер DigCompEdu өзбағалауын алу арқылы дамуды жоспарлай алады.</p>
+<h3>Цифрлық трансформация — жүйелі тәсіл</h3>
+<p>Цифрлық трансформация — бар жұмыс процестерін цифрлық технологиялармен «цифрландыру» (digitization) ғана емес, ол жаңа педагогикалық және ұйымдастырушылық модельдерді жасау (transformation) процесі. Moodle орнату — цифрландыру; оқушылардың деректерін талдап оқыту стратегиясын жетілдіру — трансформация.</p>
+<p>Білім беру ұйымдарында цифрлық трансформацияның кедергілері: педагогтердің тұрақты бейімделмеуі (resistance to change); инфрақұрылымның жетіспеуі (интернет, жабдық); цифрлық оқшаулық (digital divide) — барлық оқушыда смартфон немесе ноутбук жоқ; педагогтерді оқытудың жүйелі болмауы. Бұл кедергілерді жеңу үшін жоғарыдан төменге (top-down) жетекшілік пен төменнен жоғарыға (bottom-up) инновация бірге жүруі тиіс.</p>
+
+
+<h3>Цифрлық білім берудің Қазақстандағы жағдайы</h3>
+<p>Қазақстанда цифрлық білім беру ресурстарын дамыту — ұлттық басымдық. «Білімді Ел» концепциясы (2022-2025) шеңберінде мектеп пен жоғары оқу орындарын цифрландыру жеделдетілуде. NIS (Назарбаев Зияткерлік мектептері) — Kundelik электрондық журналы мен Moodle платформасын ерте ендірген алғашқы жүйе. Қазіргі таңда 7 000-нан астам мектепте интернет байланысы бар, 70%-ы белсенді қолданады.</p>
+<p>Bolashak бағдарламасы грантанттары оқытқан цифрлық педагогика тәжірибесі отандық университеттерге оралуда. Алматы мен Астана қалаларының жоғары оқу орындары EdTech стартаптарымен серіктесіп, инновациялық цифрлық оқыту модельдерін сынақтан өткізуде. Цифрлық педагог — Қазақстанның болашақ экономикасы үшін стратегиялық кәсіп.</p>
+
+</article>
+
+  <hr class="section-divider">
+
+  <!-- SEMINARS -->
+  <section class="seminars-section fade-up" id="seminars-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    <div id="section-1">
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">1</div>
+            <h3 class="seminar-title">Семинар 1: ЦББР түрлерін талдау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Зерттеу жоспары негізінде цифрлық білім беру ресурстарының негізгі түрлерін жіктеп, олардың артықшылықтары мен кемшіліктерін талдаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Кемінде 5 түрлі ЦББР-ды таңдаңыз (бейне, тест, инфографика, подкаст, симуляция)</li><li>Әр түр үшін кесте жасаңыз: пайдалану аясы, артықшылықтары, кемшіліктері</li><li>Нақты мысалдар (платформа атаулары, URL-дер) келтіріңіз</li><li>Ең тиімді ЦББР түрін дәлелдеп таңдаңыз және таңдауыңызды негіздеңіз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-1-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. ЦББР аббревиатурасы нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-1-0-0-0">
+                  <input type="radio" name="q-1-0-0" value="0">Цифрлық бағдарлама барлық ресурс
+                </label><label class="quiz-option" id="opt-1-0-0-1">
+                  <input type="radio" name="q-1-0-0" value="1">Цифрлық білім беру ресурстары
+                </label><label class="quiz-option" id="opt-1-0-0-2">
+                  <input type="radio" name="q-1-0-0" value="2">Цифрлық байланыс беру рәсімі
+                </label><label class="quiz-option" id="opt-1-0-0-3">
+                  <input type="radio" name="q-1-0-0" value="3">Цифрлық базалық білім ресурстары
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. LMS деген не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-1-0-1-0">
+                  <input type="radio" name="q-1-0-1" value="0">Лекция мазмұны стандарты
+                </label><label class="quiz-option" id="opt-1-0-1-1">
+                  <input type="radio" name="q-1-0-1" value="1">Оқу үдерісін басқару жүйесі
+                </label><label class="quiz-option" id="opt-1-0-1-2">
+                  <input type="radio" name="q-1-0-1" value="2">Лингвистикалық мультимедиа сервисі
+                </label><label class="quiz-option" id="opt-1-0-1-3">
+                  <input type="radio" name="q-1-0-1" value="3">Лицензиялы медиа стандарты
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Цифрлық алшақтық (digital divide) нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-1-0-2-0">
+                  <input type="radio" name="q-1-0-2" value="0">Интернет жылдамдығының айырмашылығы
+                </label><label class="quiz-option" id="opt-1-0-2-1">
+                  <input type="radio" name="q-1-0-2" value="1">Технологияға қолжетімділіктегі теңсіздік
+                </label><label class="quiz-option" id="opt-1-0-2-2">
+                  <input type="radio" name="q-1-0-2" value="2">Платформалар арасындағы бәсекелестік
+                </label><label class="quiz-option" id="opt-1-0-2-3">
+                  <input type="radio" name="q-1-0-2" value="3">Цифрлық мазмұн форматтарының алшақтығы
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(1,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-1-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">2</div>
+            <h3 class="seminar-title">Семинар 2: Заманауи цифрлық платформаларды салыстыру</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Білім беру мақсатында қолданылатын 4 заманауи цифрлық платформаны таңдап, оларды толық салыстыру жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Moodle, Google Classroom, Notion, Coursera платформаларын зерттеңіз</li><li>Бағалау критерийлерін анықтаңыз: функционал, бағасы, тіл қолдауы, мобильділігі</li><li>Салыстырмалы кесте (матрица) жасаңыз</li><li>Қандай контекстте қай платформа тиімді екенін негіздеңіз</li><li>Нәтижені таныстырма (презентация) форматында дайындаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-1-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Google Classroom қандай мақсатқа арналған?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-1-1-0-0">
+                  <input type="radio" name="q-1-1-0" value="0">Тек бейнесабақ жазу
+                </label><label class="quiz-option" id="opt-1-1-0-1">
+                  <input type="radio" name="q-1-1-0" value="1">Сынып менеджменті және тапсырма беру
+                </label><label class="quiz-option" id="opt-1-1-0-2">
+                  <input type="radio" name="q-1-1-0" value="2">Инфографика жасау
+                </label><label class="quiz-option" id="opt-1-1-0-3">
+                  <input type="radio" name="q-1-1-0" value="3">Подкаст жариялау
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Moodle қандай типтегі платформа?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-1-1-1-0">
+                  <input type="radio" name="q-1-1-1" value="0">Коммерциялық бейне платформа
+                </label><label class="quiz-option" id="opt-1-1-1-1">
+                  <input type="radio" name="q-1-1-1" value="1">Ашық бастапқы кодты LMS
+                </label><label class="quiz-option" id="opt-1-1-1-2">
+                  <input type="radio" name="q-1-1-1" value="2">Тек жоғары мектепке арналған жүйе
+                </label><label class="quiz-option" id="opt-1-1-1-3">
+                  <input type="radio" name="q-1-1-1" value="3">Мобильді ойын платформасы
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Coursera платформасының ерекшелігі неде?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-1-1-2-0">
+                  <input type="radio" name="q-1-1-2" value="0">Тек мектеп оқушыларына арналған
+                </label><label class="quiz-option" id="opt-1-1-2-1">
+                  <input type="radio" name="q-1-1-2" value="1">Жоғары оқу орындарымен серіктестікте курс ұсынады
+                </label><label class="quiz-option" id="opt-1-1-2-2">
+                  <input type="radio" name="q-1-1-2" value="2">Тек бағдарламалауды оқытады
+                </label><label class="quiz-option" id="opt-1-1-2-3">
+                  <input type="radio" name="q-1-1-2" value="3">Тегін сертификат береді
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(1,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-1-1"></div>
+          </div>
+        </div></div>
+  </section>
+
+  <!-- BOTTOM NAV -->
+  <nav class="lec-nav fade-up">
+    <a href="index.html" class="lec-nav-btn">← Басты бет</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">1 / 15 аяқталды</div>
+    </div>
+    <a href="lecture2.html" class="lec-nav-btn primary">Лекция 2 →</a>
+  </nav>
+</main>
+
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// READ PROGRESS
+window.addEventListener('scroll',()=>{
+  const scrolled=window.scrollY, total=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(scrolled/total*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',scrolled>300);
+  // TOC
+  const dots=document.querySelectorAll('.toc-dot');
+  dots.forEach(d=>d.classList.remove('active'));
+  if(scrolled<300) dots[0]?.classList.add('active');
+  else if(scrolled<document.getElementById('seminars-section')?.offsetTop-200) dots[0]?.classList.add('active');
+  else dots[1]?.classList.add('active');
+});
+
+function scrollToSection(i){
+  if(i===0) window.scrollTo({top:0,behavior:'smooth'});
+  else document.getElementById('seminars-section')?.scrollIntoView({behavior:'smooth'});
+}
+
+// QUIZ CHECK
+const quizData = [{"title": "ЦББР түрлерін талдау", "desc": "Зерттеу жоспары негізінде цифрлық білім беру ресурстарының негізгі түрлерін жіктеп, олардың артықшылықтары мен кемшіліктерін талдаңыз.", "steps": ["Кемінде 5 түрлі ЦББР-ды таңдаңыз (бейне, тест, инфографика, подкаст, симуляция)", "Әр түр үшін кесте жасаңыз: пайдалану аясы, артықшылықтары, кемшіліктері", "Нақты мысалдар (платформа атаулары, URL-дер) келтіріңіз", "Ең тиімді ЦББР түрін дәлелдеп таңдаңыз және таңдауыңызды негіздеңіз"], "quiz": [{"q": "ЦББР аббревиатурасы нені білдіреді?", "opts": ["Цифрлық бағдарлама барлық ресурс", "Цифрлық білім беру ресурстары", "Цифрлық байланыс беру рәсімі", "Цифрлық базалық білім ресурстары"], "ans": 1}, {"q": "LMS деген не?", "opts": ["Лекция мазмұны стандарты", "Оқу үдерісін басқару жүйесі", "Лингвистикалық мультимедиа сервисі", "Лицензиялы медиа стандарты"], "ans": 1}, {"q": "Цифрлық алшақтық (digital divide) нені білдіреді?", "opts": ["Интернет жылдамдығының айырмашылығы", "Технологияға қолжетімділіктегі теңсіздік", "Платформалар арасындағы бәсекелестік", "Цифрлық мазмұн форматтарының алшақтығы"], "ans": 1}], "sem_num": 1}, {"title": "Заманауи цифрлық платформаларды салыстыру", "desc": "Білім беру мақсатында қолданылатын 4 заманауи цифрлық платформаны таңдап, оларды толық салыстыру жасаңыз.", "steps": ["Moodle, Google Classroom, Notion, Coursera платформаларын зерттеңіз", "Бағалау критерийлерін анықтаңыз: функционал, бағасы, тіл қолдауы, мобильділігі", "Салыстырмалы кесте (матрица) жасаңыз", "Қандай контекстте қай платформа тиімді екенін негіздеңіз", "Нәтижені таныстырма (презентация) форматында дайындаңыз"], "quiz": [{"q": "Google Classroom қандай мақсатқа арналған?", "opts": ["Тек бейнесабақ жазу", "Сынып менеджменті және тапсырма беру", "Инфографика жасау", "Подкаст жариялау"], "ans": 1}, {"q": "Moodle қандай типтегі платформа?", "opts": ["Коммерциялық бейне платформа", "Ашық бастапқы кодты LMS", "Тек жоғары мектепке арналған жүйе", "Мобильді ойын платформасы"], "ans": 1}, {"q": "Coursera платформасының ерекшелігі неде?", "opts": ["Тек мектеп оқушыларына арналған", "Жоғары оқу орындарымен серіктестікте курс ұсынады", "Тек бағдарламалауды оқытады", "Тегін сертификат береді"], "ans": 1}], "sem_num": 2}];
+function checkQuiz(lecIdx, semIdx) {
+  const task = quizData[semIdx];
+  let correct=0;
+  task.quiz.forEach((q,qi)=>{
+    const selected=document.querySelector(`input[name="q-${lecIdx}-${semIdx}-${qi}"]:checked`);
+    const allOpts=document.querySelectorAll(`[id^="opt-${lecIdx}-${semIdx}-${qi}-"]`);
+    allOpts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(selected){
+      const val=parseInt(selected.value);
+      document.getElementById(`opt-${lecIdx}-${semIdx}-${qi}-${val}`).classList.add(val===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${lecIdx}-${semIdx}-${qi}-${q.ans}`).classList.add('correct');
+      if(val===q.ans) correct++;
+    } else {
+      document.getElementById(`opt-${lecIdx}-${semIdx}-${qi}-${q.ans}`).classList.add('correct');
+    }
+  });
+  const resultEl=document.getElementById(`result-${lecIdx}-${semIdx}`);
+  const total=task.quiz.length, pct=Math.round(correct/total*100);
+  resultEl.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  resultEl.textContent=pct>=67?`✅ Нәтиже: ${correct}/${total} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${correct}/${total} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+
+// SCROLL ANIMATIONS
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

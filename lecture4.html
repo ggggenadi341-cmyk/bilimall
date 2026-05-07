@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 4: Мультимедиалық контент жасау — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#6B4226;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:27%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 4 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 4</span>
+    </div>
+    <div class="lec-num-badge">🎨 Лекция 4</div>
+    <h1 class="lec-title">Мультимедиалық контент жасау</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 50 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Құралдар</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Мультимедиалық контент — мәтін, сурет, аудио, бейне, анимация сияқты бірнеше медиа форматын біріктіретін цифрлық мазмұн. Білім беруде мультимедиалық контент оқушылардың зейінін ұстап тұрып, мәліметті тереңірек меңгеруге мүмкіндік береді.</p>
+<div class="info-box"><span class="info-box-icon">🧠</span><div><strong>Неліктен мультимедиа тиімді?</strong> Зерттеулер бойынша адамдар тек мәтін оқығаннан 3 есе жылдамырақ, сурет + мәтінді бірге қабылдайды. Бейне + аудио арналарын бір мезгілде пайдалану оқу нәтижесін 60%-ға арттырады.</div></div>
+<h3>Мультимедиалық оқытудың теориялық негізі</h3>
+<p>Ричард Майердің «Мультимедиалық оқыту теориясы» (Multimedia Learning Theory) бойынша адам миы ақпаратты <strong>екі арна</strong> арқылы өңдейді: аудиторлық (сөздер, дыбыс) және визуалдық (суреттер, диаграммалар). Оқыту тиімдірек болу үшін осы екі арнаны бір мезгілде қолдану керек.</p>
+<p>Майердің <strong>12 принципінің</strong> ішіндегі маңыздылары:</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🗑️ Когерентті — артық мәліметті алып тастау</div>
+  <div class="concept-chip">🔦 Сигнализация — маңыздыны бөліп көрсету</div>
+  <div class="concept-chip">📍 Жақындық — мәтін мен суретті жақын орналастыру</div>
+  <div class="concept-chip">⏱️ Уақыттылық — анимация мен сөзді синхрондау</div>
+  <div class="concept-chip">👤 Персонализация — бейресми тіл қолдану</div>
+  <div class="concept-chip">📏 Артықтылық — бір уақытта тым көп канал болмасын</div>
+</div>
+<h3>Мультимедиалық контент түрлері</h3>
+<p><strong>Инфографика</strong> — деректерді, ақпаратты немесе идеяларды визуалды түрде ұсыну. Оқушылардың ақпаратты жылдам сіңіруіне және есте сақтауына септеседі. Зерттеулер инфографиканы адамдар мәтінге қарағанда 3 есе жылдам өңдейтінін дәлелдейді. Canva, Piktochart, Venngage платформаларында оңай жасалады.</p>
+<p><strong>Презентациялар</strong> — PowerPoint, Google Slides, Canva Presentation. Слайд-шоу форматы лекция материалын визуализациялауға мүмкіндік береді. Жақсы слайдта минималды мәтін, максималды визуал болуы тиіс.</p>
+<p><strong>Интерактивті H5P контент</strong> — анимациялар, сілтемелер, тесттер, Drag&Drop тапсырмалары. Moodle, WordPress сияқты платформаларда жұмыс жасайды. H5P — «HTML5 Package» аббревиатурасы, тегін және ашық бастапқы кодты.</p>
+<p><strong>Анимация және GIF</strong> — қозғалыс арқылы үдерістерді, алгоритмдерді, механизмдерді түсіндіру. PowToon, Vyond, Animaker арқылы жасалады. GIF форматы 2-5 секундтық қысқа анимациялар үшін өте тиімді.</p>
+<h3>Canva — цифрлық дизайн платформасы</h3>
+<p>Canva — графикалық дизайн білімінсіз-ақ кәсіби визуалды мазмұн жасауға мүмкіндік беретін онлайн платформа. 2013 жылы австралиялық кәсіпкер <em>Мелани Перкинс</em> негізін қалаған бұл платформада 100 миллионнан астам пайдаланушы бар.</p>
+<p>Canva-да білім берушілер үшін жасауға болатын материалдар: сабақ жоспарлары, флэш-карточкалар, инфографикалар, таныстырмалар, жарнамалар, оқу материалдары, постерлер, сертификаттар, хаттар, баннерлер. <strong>Canva for Education</strong> — педагогтер мен студенттерге толығымен тегін нұсқа ұсынады.</p>
+<h3>Дизайн принциптері: CRAP</h3>
+<p>Білім беру материалдарын жасауда CRAP принциптерін сақтау маңызды — бұл 4 дизайн ережесінің аббревиатурасы:</p>
+<p><strong>C — Contrast (Қарсылық):</strong> Маңызды элементтерді фонынан айқын ажырату. Мәтін мен фон арасындағы жарықтық айырмасы жеткілікті болуы керек. WCAG стандарты бойынша контраст коэффициенті кемінде 4.5:1 болуы тиіс. Ақ мәтін қара фонда, қара мәтін ақ фонда — классикалық жоғары контраст.</p>
+<p><strong>R — Repetition (Қайталау):</strong> Визуалды элементтерді — цвет, қаріп, пішін — бүкіл материал бойынша бірдей қолдану. Бренд консистенттілігі деп те аталады. Оқушы материалды бірден тани алуы үшін бір стильді ұстану маңызды.</p>
+<p><strong>A — Alignment (Туралану):</strong> Барлық элементтерді ойластырылған тәртіпте орналастыру. Кездейсоқ орналасу — кәсіпқойсыздық белгісі. Солдан туралану (left-aligned) мәтін оқуды жеңілдетеді, орталық туралану тек тақырыптарда жарайды.</p>
+<p><strong>P — Proximity (Жақындық):</strong> Байланысты элементтерді бір-біріне жақын орналастыру. Логикалық топтастыру оқушыға мазмұнды тезірек түсінуге көмектеседі. Байланыссыз элементтер арасында бос орын (white space) болуы тиіс.</p>
+<div class="warning-box"><span class="info-box-icon">🎨</span><div><strong>Ең жиі кездесетін қателіктер:</strong> Бір слайдта 7-ден артық сөз; 5-тен артық түс; оқылмайтын қаріп (минимум 24pt); интернеттен алынған суреттердің авторлық құқығын тексермеу. Creative Commons лицензиясы бар суреттерді қолданыңыз!</div></div>
+<h3>Инфографика жасаудың технологиясы</h3>
+<p>Сапалы инфографика жасаудың 5 кезеңі бар. Біріншіден, <strong>мақсатты анықтаңыз</strong> — инфографика нені жеткізеді: деректерді салыстыру, үдерісті көрсету, статистика ұсыну? Екіншіден, <strong>деректерді жинаңыз</strong> — тек дәлелденген, сенімді ақпарат қолданыңыз. Үшіншіден, <strong>иерархия жасаңыз</strong> — тақырып → негізгі идея → детальдар тізбегі. Төртіншіден, <strong>дизайн таңдаңыз</strong> — вертикалды немесе горизонталды, таймлайн немесе диаграмма. Бесіншіден, <strong>тексеріп шығыңыз</strong> — оқушы 30 секундта негізгі идеяны түсіне ала ма?</p>
+
+<h3>Түс теориясы және типографика</h3>
+<p>Белім беру материалдарында түс психологиясы маңызды рөл атқарады. <strong>Қызыл</strong> — назар аудартады, ескертудің белгісі. <strong>Жасыл</strong> — оң нәтиже, прогресс. <strong>Сары/алтын</strong> — ескерту, маңызды ақпарат. <strong>Синий</strong> — сенімділік, технология. <strong>Қоңыр/крем</strong> — жылулық, академиялық атмосфера.</p>
+<p>Типографика ережелері: <strong>Контраст</strong> — тақырып үшін serif (Playfair Display, Georgia), мәтін үшін sans-serif (DM Sans, Open Sans). Сан шектеулер: бір материалда 2-3 қаріп, 8px-ден кем емес, негізгі мәтін 14-16px. <strong>Жол аралығы (line-height)</strong> — 1.5-1.8 оқылуды жеңілдетеді.</p>
+<h3>Дизайн инструменттерінің толық экожүйесі</h3>
+<p>Canva-дан басқа педагогтер пайдалана алатын инструменттер: <strong>Adobe Express</strong> (тегін нұсқа бар, кәсіби дизайн); <strong>Figma</strong> (UI/UX дизайны, тегін, командалық жұмыс); <strong>Google Slides</strong> (оңай, Google Classroom-мен интеграция); <strong>Genially</strong> (интерактивті таныстырмалар, анимациялы инфографикалар); <strong>Beautiful.ai</strong> (AI негізіндегі слайд жасаушы).</p>
+<p>Кескіндерді іздеу үшін тегін ресурстар: <strong>Unsplash</strong>, <strong>Pexels</strong>, <strong>Pixabay</strong> — CC0 лицензиясымен тегін фотографиялар. <strong>Flaticon</strong>, <strong>Freepik</strong> — иконкалар мен векторлар. <strong>unDraw</strong> — педагогтер үшін арнайы иллюстрациялар. Авторлық құқық жоқ, атрибуция талап етілмейтін суреттерді қолдану маңызды.</p>
+
+<h3>Мазмұн жасаудағы авторлық стиль</h3>
+<p>Тиімді білім беру материалы тек ақпаратты жеткізіп қана қоймайды — белгілі бір стильде, тонда, дауыста айтылады. Педагогтің «авторлық дауысы» (author's voice) — оқушыны тартатын, сенімділік орнататын маңызды элемент. Формальды академиялық стиль керек пе, әлде жылы, адами стиль ме — мақсат аудиторияға байланысты. Зерттеулер бойынша бейресми, сөйлеу тіліне жақын стиль онлайн оқытуда 20% тиімдірек.</p>
+<p>Мазмұн жасауда «Зеленоглазая мурена» принципін қолданыңыз — таңқаларлық факт, провокациялық сұрақ немесе эмоционалды тарту арқылы оқушының назарын бірден алыңыз. Контентте storytelling (оқиға баяндау) элементтері: кейіпкер, проблема, шешім — мазмұнды есте қаларлықтай етеді. Нейробилім дәлелдейді: эмоционалды мазмұнды мозк жақсы есте сақтайды.</p>
+
+<h3>Мультимедиалық оқыту психологиясы — тереңдете</h3>
+<p>Ричард Майердің мультимедиалық оқыту теориясы (Cognitive Theory of Multimedia Learning) үш негізге сүйенеді: <strong>Қосарланған кодтау теориясы</strong> (Allan Paivio, 1986) — аудиторлық және визуалды ақпарат бөлек өңделеді; <strong>Шектеулі сыйымдылық теориясы</strong> — жұмыс жады шектеулі; <strong>Белсенді өңдеу теориясы</strong> — адам белсенді түрде мағыналы оқу кезінде таңдайды, ұйымдастырады, біріктіреді.</p>
+<p>Майердің 12 принципі — барлығы зерттеулермен дәлелденген, тікелей дизайн шешімдеріне аударылады. <strong>Coherence</strong> (Когерентті): Анимация + музыка немесе артық графика — диструктор. Тек мазмұнға қажет нәрсені қосыңыз. <strong>Personalization</strong>: «Сіз», «сен» деп сөйлеу — формальды «оқушылар» деп сөйлеуге қарағанда 50%-ға тиімдірек (зерттеулер). <strong>Pre-training</strong>: Оқушы негізгі терминдерді алдын ала үйренсе, негізгі мазмұнды жылдамырақ меңгереді.</p>
+<div class="info-box"><span class="info-box-icon">🎓</span><div><strong>Segmenting принципі:</strong> Ұзын бейнені бөліктерге бөліп, оқушы өзі «Жалғастыру» батырмасын бассын. Мәжбүрлі демалыс когнитивтік жүктемені азайтады — зерттеулер 26%-ға тиімдірек оқытуды дәлелдейді.</div></div>
+<h3>Adobe Express пен Canva — толық салыстыру</h3>
+<p>Canva мен Adobe Express екеуі де педагогтер үшін тиімді, бірақ ерекшеліктері бар. <strong>Canva:</strong> 100+ миллион пайдаланушы; тегін нұсқа өте функционалды; AI дизайн мүмкіндіктері (Magic Write, Magic Resize); Canva for Education — тегін Premium; шаблондар саны — 1 000 000+; ынтымақтастық — нақты уақытта. <strong>Adobe Express:</strong> Adobe Creative Cloud экожүйесімен кіріктірілген; Photoshop, Illustrator файлдарын ашуға болады; Firefly AI — генеративті кескін; тегін нұсқа шектеулірек. Педагог үшін Canva жеткілікті; кәсіби дизайнер болса — Adobe Express артықшылықты.</p>
+<p>Дизайн ережесі: «5 секунд тестісі» — материалды 5 секунд қарап, не болғанын айтсын. Түсінікті болмаса — дизайн жетіспейді. «Жоқ» принципі — жақсы дизайн «не қосуды» емес, «не алып тастауды» біледі. Apple's minimalism — педагогикалық дизайнда да жарамды.</p>
+<h3>Инфографика түрлері мен мақсаттары</h3>
+<p>Инфографиканың 9 негізгі типі бар, педагогтер барлығын білуі тиіс: <strong>Statistical</strong> — деректерді, пайыздарды визуализациялайды; <strong>Informational</strong> — анықтама, нұсқаулық; <strong>Timeline</strong> — тарихи оқиғалар, тақырып дамуы; <strong>Process</strong> — кезең-кезең нұсқаулық; <strong>Geographic</strong> — карта негізінде деректер; <strong>Comparison</strong> — екі немесе одан да көп нәрсені салыстыру; <strong>Hierarchical</strong> — ұйым схемасы, жіктеме; <strong>List</strong> — кеңестер, факторлар тізімі; <strong>Resume</strong> — жеке портфолио инфографикасы.</p>
+<p>Педагогтер ең жиі қолданатыны: <strong>Process</strong> (кезең сипаттауда), <strong>Comparison</strong> (ұғымдарды салыстыруда), <strong>Timeline</strong> (тарихи мазмұнда). Canva-да осы үш тип үшін арнайы шаблондар бар. Инфографиканы Print (қағаз үшін 300 dpi PNG/PDF) және Digital (экран үшін 72 dpi) форматта жеке жасаңыз.</p>
+<h3>Мазмұн стратегиясы — Content Strategy</h3>
+<p>Жақсы мазмұн «жасалып, ұмытылып кетпеуі» тиіс — ол жүйелі түрде жоспарланады, жасалады, тарайды, жаңартылады. <strong>Content Calendar (Мазмұн күнтізбесі)</strong> — курс мазмұнын алдын ала жоспарлау. Notion, Trello, Google Sheets-та жүргізіледі. Тақырып, формат (видео, мәтін, quiz), дайын болу күні, жариялану күні, жауапты педагог бағандары.</p>
+<p>«Evergreen content» (Мәңгі жасыл мазмұн) — уақыт өте сарқылмайтын, жаңартуды аз талап ететін мазмұн. «ADDIE моделін түсіндіру» — evergreen. «2023 жылдың EdTech трендтері» — timed (мерзімді). Evergreen мазмұнға инвестиция жасау — ұзақ мерзімде тиімдірек. Мазмұнды жаңарту жоспары: жыл сайын аудит, статистика жаңарту, ескірген мысалдарды алмастыру.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">7</div>
+            <h3 class="seminar-title">Семинар 7: Canva арқылы оқу материалы әзірлеу</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Canva платформасын пайдаланып, өз пәніңіз бойынша толық оқу материалы жинағын жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Canva.com-да тегін аккаунт ашыңыз немесе Canva for Education нұсқасын пайдаланыңыз</li><li>Кемінде 5 сабақ слайдынан тұратын таныстырма жасаңыз</li><li>CRAP принциптерін сақтаңыз: түстер, қаріптер, орналасу</li><li>Кемінде 2 инфографика немесе флэш-карточка жасаңыз</li><li>Жасалған материалдарды PDF форматында экспорттаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-4-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. CRAP принципінің «R» әрпі нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-4-0-0-0">
+                  <input type="radio" name="q-4-0-0" value="0">Реалистік (Realistic)
+                </label><label class="quiz-option" id="opt-4-0-0-1">
+                  <input type="radio" name="q-4-0-0" value="1">Қайталау (Repetition)
+                </label><label class="quiz-option" id="opt-4-0-0-2">
+                  <input type="radio" name="q-4-0-0" value="2">Реакция (Reaction)
+                </label><label class="quiz-option" id="opt-4-0-0-3">
+                  <input type="radio" name="q-4-0-0" value="3">Ресурс (Resource)
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Майердің мультимедиа теориясы бойынша оқыту тиімділігі қашан артады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-4-0-1-0">
+                  <input type="radio" name="q-4-0-1" value="0">Тек мәтін пайдаланғанда
+                </label><label class="quiz-option" id="opt-4-0-1-1">
+                  <input type="radio" name="q-4-0-1" value="1">Аудиторлық және визуалдық арналарды бірге қолданғанда
+                </label><label class="quiz-option" id="opt-4-0-1-2">
+                  <input type="radio" name="q-4-0-1" value="2">Тек бейне пайдаланғанда
+                </label><label class="quiz-option" id="opt-4-0-1-3">
+                  <input type="radio" name="q-4-0-1" value="3">Тек аудио пайдаланғанда
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Canva for Education кімдерге тегін?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-4-0-2-0">
+                  <input type="radio" name="q-4-0-2" value="0">Тек студенттерге
+                </label><label class="quiz-option" id="opt-4-0-2-1">
+                  <input type="radio" name="q-4-0-2" value="1">Педагогтер мен студенттерге
+                </label><label class="quiz-option" id="opt-4-0-2-2">
+                  <input type="radio" name="q-4-0-2" value="2">Тек мектеп директорларына
+                </label><label class="quiz-option" id="opt-4-0-2-3">
+                  <input type="radio" name="q-4-0-2" value="3">Тек Canva серіктестеріне
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(4,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-4-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">8</div>
+            <h3 class="seminar-title">Семинар 8: Инфографика жасау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Оқу мазмұнын визуализациялайтын толыққанды инфографика жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Тақырып таңдаңыз (мысалы: «ЦББР түрлері» немесе «Bloom таксономиясы»)</li><li>Деректерді жинаңыз: негізгі санақтар, кезеңдер, фактілер</li><li>Canva немесе Piktochart-та инфографика шаблонын таңдаңыз</li><li>Ақпаратты иерархиялық: тақырып → негізгі идеялар → детальдар</li><li>Дайын инфографиканы PNG форматында сақтаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-4-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Инфографиканың негізгі артықшылығы қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-4-1-0-0">
+                  <input type="radio" name="q-4-1-0" value="0">Тек безендіру мақсатында қолданылады
+                </label><label class="quiz-option" id="opt-4-1-0-1">
+                  <input type="radio" name="q-4-1-0" value="1">Ақпаратты жылдам және визуалды жеткізеді
+                </label><label class="quiz-option" id="opt-4-1-0-2">
+                  <input type="radio" name="q-4-1-0" value="2">Мәтіннен ұзақ оқылады
+                </label><label class="quiz-option" id="opt-4-1-0-3">
+                  <input type="radio" name="q-4-1-0" value="3">Тек санақтар үшін жарамды
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Бір оқу материалында қанша негізгі түс қолдану ұсынылады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-4-1-1-0">
+                  <input type="radio" name="q-4-1-1" value="0">7-10 түс
+                </label><label class="quiz-option" id="opt-4-1-1-1">
+                  <input type="radio" name="q-4-1-1" value="1">1-2 түс тек
+                </label><label class="quiz-option" id="opt-4-1-1-2">
+                  <input type="radio" name="q-4-1-1" value="2">3-4 түс
+                </label><label class="quiz-option" id="opt-4-1-1-3">
+                  <input type="radio" name="q-4-1-1" value="3">Шектеусіз
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Слайдтағы мәтін мөлшеріне қатысты қандай ереже бар?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-4-1-2-0">
+                  <input type="radio" name="q-4-1-2" value="0">Неғұрлым мәтін, соғұрлым жақсы
+                </label><label class="quiz-option" id="opt-4-1-2-1">
+                  <input type="radio" name="q-4-1-2" value="1">Бір слайдта 7 сөзден аспауы ұсынылады
+                </label><label class="quiz-option" id="opt-4-1-2-2">
+                  <input type="radio" name="q-4-1-2" value="2">Кемінде 500 сөз болуы керек
+                </label><label class="quiz-option" id="opt-4-1-2-3">
+                  <input type="radio" name="q-4-1-2" value="3">Мәтін мүлде болмауы керек
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(4,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-4-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture3.html" class="lec-nav-btn">← Лекция 3</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">4 / 15 аяқталды</div>
+    </div>
+    <a href="lecture5.html" class="lec-nav-btn primary">Лекция 5 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 7, "title": "Canva арқылы оқу материалы әзірлеу", "desc": "Canva платформасын пайдаланып, өз пәніңіз бойынша толық оқу материалы жинағын жасаңыз.", "steps": ["Canva.com-да тегін аккаунт ашыңыз немесе Canva for Education нұсқасын пайдаланыңыз", "Кемінде 5 сабақ слайдынан тұратын таныстырма жасаңыз", "CRAP принциптерін сақтаңыз: түстер, қаріптер, орналасу", "Кемінде 2 инфографика немесе флэш-карточка жасаңыз", "Жасалған материалдарды PDF форматында экспорттаңыз"], "quiz": [{"q": "CRAP принципінің «R» әрпі нені білдіреді?", "opts": ["Реалистік (Realistic)", "Қайталау (Repetition)", "Реакция (Reaction)", "Ресурс (Resource)"], "ans": 1}, {"q": "Майердің мультимедиа теориясы бойынша оқыту тиімділігі қашан артады?", "opts": ["Тек мәтін пайдаланғанда", "Аудиторлық және визуалдық арналарды бірге қолданғанда", "Тек бейне пайдаланғанда", "Тек аудио пайдаланғанда"], "ans": 1}, {"q": "Canva for Education кімдерге тегін?", "opts": ["Тек студенттерге", "Педагогтер мен студенттерге", "Тек мектеп директорларына", "Тек Canva серіктестеріне"], "ans": 1}]}, {"sem_num": 8, "title": "Инфографика жасау", "desc": "Оқу мазмұнын визуализациялайтын толыққанды инфографика жасаңыз.", "steps": ["Тақырып таңдаңыз (мысалы: «ЦББР түрлері» немесе «Bloom таксономиясы»)", "Деректерді жинаңыз: негізгі санақтар, кезеңдер, фактілер", "Canva немесе Piktochart-та инфографика шаблонын таңдаңыз", "Ақпаратты иерархиялық: тақырып → негізгі идеялар → детальдар", "Дайын инфографиканы PNG форматында сақтаңыз"], "quiz": [{"q": "Инфографиканың негізгі артықшылығы қандай?", "opts": ["Тек безендіру мақсатында қолданылады", "Ақпаратты жылдам және визуалды жеткізеді", "Мәтіннен ұзақ оқылады", "Тек санақтар үшін жарамды"], "ans": 1}, {"q": "Бір оқу материалында қанша негізгі түс қолдану ұсынылады?", "opts": ["7-10 түс", "1-2 түс тек", "3-4 түс", "Шектеусіз"], "ans": 2}, {"q": "Слайдтағы мәтін мөлшеріне қатысты қандай ереже бар?", "opts": ["Неғұрлым мәтін, соғұрлым жақсы", "Бір слайдта 7 сөзден аспауы ұсынылады", "Кемінде 500 сөз болуы керек", "Мәтін мүлде болмауы керек"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

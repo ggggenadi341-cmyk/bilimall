@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 5: Видео және аудио контент құрастыру — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#6B4226;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:33%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 5 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 5</span>
+    </div>
+    <div class="lec-num-badge">🎬 Лекция 5</div>
+    <h1 class="lec-title">Видео және аудио контент құрастыру</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 60 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Құралдар</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Видео және аудио контент — қазіргі онлайн оқытудың ең тиімді форматтарының бірі. YouTube-тегі оқу контентіне деген сұраныс жыл сайын 30%-ға өсуде. Подкасттар индустриясы да ерекше қарқынмен дамып келеді: 2024 жылы дүние жүзінде 4 миллионнан астам белсенді подкаст тіркелген.</p>
+<div class="info-box"><span class="info-box-icon">📹</span><div><strong>Неліктен видео тиімді?</strong> Зерттеулер бойынша адамдар видео мазмұнды мәтінге қарағанда 95%-ға жақсырақ есте сақтайды. Оқушылар күрделі тұжырымдамаларды видео арқылы 4 есе тезірек түсінеді.</div></div>
+<h3>Видео контенттің түрлері</h3>
+<p><strong>Лекция бейнежазбасы (Talking Head)</strong> — педагог камера алдында сөйлейді. Ең қарапайым, бірақ жанды байланысты сақтайтын формат. Студиялық жарықтандыру мен жақсы микрофон міндетті. Оқушы педагогтің бет-жүзін, ым-ишарасын көреді — бұл сенімді байланыс орнатады.</p>
+<p><strong>Скринкаст (Screencast)</strong> — компьютер экранын жазу. Бағдарламалық жасақтама оқытуда, нұсқаулықтарда өте тиімді. OBS Studio (тегін, кәсіби), Loom (ыңғайлы, бұлттық), Camtasia (кәсіби, ақылы) құралдары қолданылады.</p>
+<p><strong>Анимациялы бейне</strong> — анимация арқылы абстрактылы ұғымдарды көрсету. Whiteboard animation (тақта анимациясы) ерекше танымал: Doodly, Vyond, VideoScribe платформалары. Педагогикалық тұрғыдан өте тиімді — оқушы «суретті салу» процесін бақылайды.</p>
+<p><strong>Скрин + оқытушы (Picture in Picture)</strong> — экран жазбасына педагогтің бейнесі қосылады. Оқушы экрандағы мазмұнды да, педагогті де бір мезгілде көреді. Zoom, OBS Studio арқылы жасалады.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🎥 Talking Head — жанды байланыс</div>
+  <div class="concept-chip">🖥️ Screencast — экран жазба</div>
+  <div class="concept-chip">✏️ Whiteboard — анимация</div>
+  <div class="concept-chip">📱 PiP — аралас формат</div>
+</div>
+<h3>Видео сценарий жазу технологиясы</h3>
+<p>Сапалы бейнесабақ — бұл жай камера алдында сөйлеу емес. Алдымен мықты сценарий жазу керек. Сценарийсіз жасалған бейне шашыраңқы болады. <strong>Hook — Мақсат — Мазмұн — Қорытынды — CTA</strong> схемасы ең тиімді.</p>
+<p><strong>Hook (Ілмек — алғашқы 30 секунд):</strong> Оқушының зейінін бірден тарту. «Сіз білесіз бе, Bloom таксономиясын білген педагог 40% аз уақытта 2 есе тиімді сабақ жасайды?» — мұндай сұрақ немесе факт оқушыны сабаққа «ілеп» алады.</p>
+<p><strong>Мақсат белгілеу:</strong> «Бұл сабақта сіз үш нәрсені үйренесіз...» Оқушы нені алатынын алдын ала білсе, зейінін бағыттай алады.</p>
+<p><strong>Негізгі мазмұн:</strong> 3-5 блокқа бөлу ұсынылады. Әр блок бір ойды немесе дағдыны қамтиды. Блоктар арасында қысқа «checkpoint» сұрақтары қойыңыз.</p>
+<p><strong>Қорытынды:</strong> Ақпаратты жинақтау — «Сегодня мы узнали» емес, «Сіз үйрендіңіз: 1) ... 2) ... 3) ...» деп нақты тізімдеу.</p>
+<p><strong>CTA (Call to Action — Шақыру):</strong> «Енді тапсырманы орындаңыз», «Келесі бейнеге өтіңіз», «Сауалнамаға жауап беріңіз».</p>
+<div class="warning-box"><span class="info-box-icon">⏱️</span><div><strong>Видео ұзақтығы:</strong> Зерттеулер бойынша онлайн оқуда ең тиімді ұзақтық — 6-9 минут. 12 минуттан ұзын болса, оқушы назарын жоғалтады. Микрооқытуда 2-3 минуттық бейнелер де кеңінен қолданылады.</div></div>
+<h3>Техникалық талаптар — жарықтандыру, дыбыс, фон</h3>
+<p><strong>Жарықтандыру:</strong> Табиғи жарықтан немесе ring light (жарық сақина) пайдаланыңыз. Терезеден сол жақтан түсетін жарық ең жақсы нұсқа. «3 нүктелі жарықтандыру» (Key light + Fill light + Back light) — кәсіби студияда қолданылатын стандарт.</p>
+<p><strong>Дыбыс:</strong> Петличный немесе кардиоидтық микрофон міндетті. Нашар дыбыс — оқушыны тез шаршататын фактор. Зерттеулер бойынша оқушылар нашар дыбысты нашар бейнеден гөрі көбірек шыдамайды. Бюджеттік нұсқа: Boya BY-M1 (петличный, ~15$).</p>
+<p><strong>Фон:</strong> Таза, шашыраңқы заттарсыз немесе виртуалды фон (Zoom, OBS Background). Кітаптар қатары, тақта — академиялық атмосфера жасайды. Ala-сала фон — кәсіпқойсыздық белгісі.</p>
+<h3>Подкаст форматы — білім беруде пайдалану</h3>
+<p>Подкаст — аудио форматтағы серия. Білім беруде подкаст жанрлары: интервью форматы (эксперттермен сұхбат), монолог-лекция (педагог тақырыпты түсіндіреді), дебат/пікірталас (екі көзқарасты салыстыру), тарихи сюжеттер (педагогика тарихын оқиға арқылы баяндау).</p>
+<p>Дыбысты өңдеу бағдарламалары: <strong>Audacity</strong> (тегін, кәсіби деңгей), Adobe Audition (коммерциялық), GarageBand (Mac-та тегін). Шуылды кетіру (noise reduction), компрессия (дауыс деңгейін теңестіру) — маңызды өңдеу кезеңдері.</p>
+
+<h3>Бейне монтаж және пост-продакшн</h3>
+<p>Жазылған бейнені өңдеу — сапалы педагогикалық бейне жасаудың ажырамас бөлігі. Бастапқы деңгей инструменттері: <strong>CapCut</strong> (тегін, мобильді + десктоп, субтитрлер автоматты); <strong>iMovie</strong> (Mac пайдаланушылар үшін тегін); <strong>DaVinci Resolve</strong> (кәсіби деңгей, тегін нұсқа). Монтаждың негізгі кезеңдері: footage жинау → Timeline-ға орналастыру → кесу (trim) → өту эффектілері → аудио түзету → субтитр → экспорт.</p>
+<p><strong>Субтитр (Closed Captions)</strong> — педагогикалық бейнеде міндетті. Естімеу кемістігі бар оқушылар үшін де, шу ортасында немесе дыбыссыз қараған оқушылар үшін де маңызды. Зерттеулер бойынша субтитр бар бейнені оқушылар 15% ұзақ және 28% тиімдірек қарайды. YouTube-та автоматты субтитр функциясы бар, бірақ өңдеу ұсынылады.</p>
+<h3>Бейне хостинг платформалары</h3>
+<p><strong>YouTube</strong> — ең кең таралған платформа. SEO мүмкіндіктері, трансляция, Community tab, Analytics. Тегін. Бірақ жарнамалар оқушыны алаңдатуы мүмкін. <strong>Vimeo</strong> — кәсіби бейне хостинг, жарнамасыз. Тегін нұсқаda сақтау шектелген. <strong>Loom</strong> — скринкаст пен бейне хабарлама жіберуге арнайы, шағын оқу топтарына тиімді. <strong>Google Drive</strong> — бейнені мектеп немесе университет корпоративтік есептік жазбаға жүктеуге болады, бөлісу оңай.</p>
+
+<h3>Конференция мен вебинар өткізу технологиясы</h3>
+<p>Синхронды онлайн оқытуда — вебинар немесе бейнеконференция — педагогтің рөлі екі есе күрделі: мазмұнды жеткізу де, аудиторияны белсенді ұстау да міндет. Тиімді вебинар өткізудің ережелері: сессияны 60 минуттан ұзартпаңыз; алғашқы 5 минутта оқушыларды «жылыту» (warm-up) жасаңыз; 10-15 минут сайын интерактивті элемент қосыңыз (сауалнама, сұрақ, breakout room); чатты белсенді пайдаланыңыз — оқушы қарауыштаймайды, жазады.</p>
+<p>Zoom-дағы тиімді инструменттер: <strong>Breakout Rooms</strong> — шағын топтарға бөліп талқылату, 3-5 минутқа; <strong>Whiteboard</strong> — ортақ тақтада жазу; <strong>Polling</strong> — сауалнама; <strong>Reactions</strong> — 👍, ✋, ❤️ эмоциялар. Google Meet-те: <strong>Jamboard</strong> (FigJam), <strong>Breakout rooms</strong>, <strong>Q&A</strong> функциялары ұқсас.</p>
+
+<h3>Видео педагогиканың нейробиологиялық негізі</h3>
+<p>Неліктен видео оқытуда тиімдірек? Нейробиологиялық зерттеулер бірнеше механизмді анықтады. <strong>Mirror neurons (Айна нейрондары)</strong> — адам басқа адамды бір нәрсе жасап жатқанын «бақылағанда», оның миындағы сол нейрондар белсенді болады. Педагог бейнеде алгоритм орындап жатса, оқушы «виртуалды түрде» қолданып жатады. <strong>Episodic memory (Эпизодтық жад)</strong> — оқиға, бейне, эмоция деректермен байланысты жад ұзақ уақыт сақталады. Видео — мәтінге қарағанда эмоционалды, эпизодтық жадты белсендіреді.</p>
+<p>Американдық Forethought зерттеулері (2018): бейне оқытудан кейін 72 сааттан кейін 95% ақпаратты сақтауға болады; мәтін оқытудан кейін — тек 10%. Бұл айырмашылықтың негізі — «dual coding» (қосарланған кодтау): бейне визуалды + аудиторлық арнаны бір мезгілде іске қосады.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🎥 Talking Head — жанды</div>
+  <div class="concept-chip">🖥️ Screencast — экран</div>
+  <div class="concept-chip">✏️ Whiteboard анимация</div>
+  <div class="concept-chip">🎬 Explainer Video</div>
+  <div class="concept-chip">📱 Mobile Video</div>
+  <div class="concept-chip">🎙️ Podcast</div>
+</div>
+<h3>YouTube каналын педагогикалық мақсатта жүргізу</h3>
+<p>YouTube — дүние жүзінде ең үлкен екінші іздеу жүйесі (Google-дан кейін). Педагог YouTube каналы — оқушыларға бесіктегі үздіксіз оқыту ресурсы. YouTube SEO-ны меңгеру — видеоларыңыздың органикалық жетуін арттырады.</p>
+<p><strong>YouTube SEO негізгі факторлары:</strong> Тақырып (Title) — кілт сөздерді алдыға қойыңыз, 60 символдан аспасын; Сипаттама (Description) — алғашқы 2-3 жол маңызды, keyword-дар қосыңыз, timestamp-тар жасаңыз; Тегтер (Tags) — 15-20 тег, нақты + кең; Thumbnail — 1280x720px, анық текст + эмоционалды жүз; End Screen & Cards — kelесі видеоға немесе ресурсқа бағыттаңыз. 48 сааттағы YouTube engagement (watch time, likes, shares, comments) — алгоритмге оң сигнал жібереді.</p>
+<h3>Подкаст жасаудың техникалық нұсқаулығы</h3>
+<p>Сапалы подкаст жасаудың минималды жабдық жинағы: <strong>Микрофон</strong> — Blue Yeti ($130, USB, кәсіби), Audio-Technica ATR2100x ($100), Boya BY-M1 ($15, петличный, смартфонға); <strong>Дыбыс интерфейсі</strong> — Focusrite Scarlett Solo ($120), XLR-USB аудатсайн; <strong>DAW (Digital Audio Workstation)</strong> — Audacity (тегін), GarageBand (Mac, тегін); <strong>Pop filter</strong> — «П», «Б» дыбыстарын жұмсартады; <strong>Акустика</strong> — кітаптар мен жастықтармен қоршалған бұрыш — бюджетті студия.</p>
+<p>Подкасты қай жерде хосттайды? <strong>Anchor (Spotify for Podcasters)</strong> — тегін, Spotify-ға автоматты жүктеу; <strong>Buzzsprout</strong> — пайдаланушыға ыңғайлы, аналитика; <strong>Podbean</strong> — тегін нұсқасы бар. RSS арқылы Apple Podcasts, Google Podcasts, Spotify-ға да жетеді. Podcast SEO: эпизод тақырыбы, сипаттама, транскрипция (SEO + қолжетімділік).</p>
+<h3>Видео өңдеудің кәсіби техникалары</h3>
+<p>Кез келген видео редакторда «Cut on action» принципі қолданылады — кейіпкер қозғалыс жасаған кезде кесу (cut) жасаса, кесу байқалмайды. J-cut (аудио алдымен кіреді) және L-cut (бейне алдымен аяқталады) — кәсіби видео монтаждың негізгі техникалары.</p>
+<p>Білімдік бейнеде сөйлеуді оңтайлы жасаудың ережелері: <strong>Пауза</strong> — тезирек сөйлемеңіз, маңызды нүктелер алдында 1-2 секунд тоқтаңыз; <strong>Энергия</strong> — камера алдындағы дауыс деңгейіңізді 20% арттырыңыз — экранда «қалыпты» деп қабылданады; <strong>Аяқ-қол</strong> — жестикуляция сенімді педагог образын жасайды; <strong>Қателер</strong> — тонды алмастырмай жалғастырыңыз — монтажда кесіледі. «Perfect is the enemy of good» — тым жетілуге тырыспаңыз, болған бейненізді жариялаңыз.</p>
+<h3>Дыбыс сапасын арттыру — техникалық кеңестер</h3>
+<p>Нашар дыбыс — оқушыны шаршататын №1 фактор. Дыбыс инженериясы негіздерін педагог білуі тиіс. <strong>Gain staging</strong> — микрофон деңгейін дұрыс баптау. Audacity-да Input level -12dB-ге дейін болсын. <strong>Noise reduction (Шу кетіру)</strong> — тек шу бар бос фрагмент жазып, оны profile ретінде пайдалану. <strong>Normalization</strong> — аудионы бірдей деңгейге теңестіру. <strong>EQ (Эквалайзер)</strong> — жиіліктерді теңестіру: 100Hz астын азайту (boom), 5kHz арттыру (анықтық). <strong>Compression</strong> — дауыс деңгейі тым жоғары-төмен болса, тегістеу. Hindenburg Journalist, Adobe Audition — подкаст редакторлары. Adobe Podcast (web.adobe.com/audition) — AI негізінде шу кетіру — тегін, жанұялық нұсқаулар орнатусыз.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">9</div>
+            <h3 class="seminar-title">Семинар 9: Видео сабақ сценарийін жазу</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Бір тақырып бойынша толық видео сабақтың сценарийін жазып, видеожазба жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Тақырыпты таңдаңыз (2-5 минуттық видео)</li><li>Hook, негізгі бөлім (3 блок), қорытынды, CTA бар сценарий жазыңыз</li><li>Сценарийді дауыстап оқып, уақытын өлшеңіз (1 минут ≈ 130-150 сөз)</li><li>OBS, Loom немесе смартфонмен скринкаст немесе бейне жазыңыз</li><li>Дайын бейне немесе сценарий мәтінін тапсырыңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-5-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Онлайн оқытуда ең тиімді видео ұзақтығы қанша?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-5-0-0-0">
+                  <input type="radio" name="q-5-0-0" value="0">30-40 минут
+                </label><label class="quiz-option" id="opt-5-0-0-1">
+                  <input type="radio" name="q-5-0-0" value="1">6-9 минут
+                </label><label class="quiz-option" id="opt-5-0-0-2">
+                  <input type="radio" name="q-5-0-0" value="2">1-2 минут
+                </label><label class="quiz-option" id="opt-5-0-0-3">
+                  <input type="radio" name="q-5-0-0" value="3">15-20 минут
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Скринкаст дегеніміз не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-5-0-1-0">
+                  <input type="radio" name="q-5-0-1" value="0">Экранды сурет ретінде сақтау
+                </label><label class="quiz-option" id="opt-5-0-1-1">
+                  <input type="radio" name="q-5-0-1" value="1">Компьютер экранын видео ретінде жазу
+                </label><label class="quiz-option" id="opt-5-0-1-2">
+                  <input type="radio" name="q-5-0-1" value="2">Тек аудио жазба
+                </label><label class="quiz-option" id="opt-5-0-1-3">
+                  <input type="radio" name="q-5-0-1" value="3">3D анимация
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Видео сценарийдің бірінші бөлімі не деп аталады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-5-0-2-0">
+                  <input type="radio" name="q-5-0-2" value="0">Мақсат белгілеу
+                </label><label class="quiz-option" id="opt-5-0-2-1">
+                  <input type="radio" name="q-5-0-2" value="1">Қорытынды
+                </label><label class="quiz-option" id="opt-5-0-2-2">
+                  <input type="radio" name="q-5-0-2" value="2">Hook (кіріспе, зейін тарту)
+                </label><label class="quiz-option" id="opt-5-0-2-3">
+                  <input type="radio" name="q-5-0-2" value="3">CTA
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(5,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-5-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">10</div>
+            <h3 class="seminar-title">Семинар 10: Подкаст жоспарын жасау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Білім беру тақырыбына арналған подкаст эпизодының толық жоспарын жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Подкаст форматын таңдаңыз (монолог, интервью, дебат)</li><li>Эпизод тақырыбы мен мақсатын анықтаңыз</li><li>Эпизод құрылымын жасаңыз: кіріспе, негізгі контент, қорытынды</li><li>Сұрақтар тізімін немесе монолог мәтінін жазыңыз</li><li>Жарнама/промо мәтінін де жазыңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-5-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Тегін подкаст платформасы қайсы?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-5-1-0-0">
+                  <input type="radio" name="q-5-1-0" value="0">Adobe Audition
+                </label><label class="quiz-option" id="opt-5-1-0-1">
+                  <input type="radio" name="q-5-1-0" value="1">Anchor (Spotify for Podcasters)
+                </label><label class="quiz-option" id="opt-5-1-0-2">
+                  <input type="radio" name="q-5-1-0" value="2">Pro Tools
+                </label><label class="quiz-option" id="opt-5-1-0-3">
+                  <input type="radio" name="q-5-1-0" value="3">Hindenburg
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Подкастта дыбыс сапасын жақсарту үшін не қолданылады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-5-1-1-0">
+                  <input type="radio" name="q-5-1-1" value="0">Тек жоғары баға микрофон
+                </label><label class="quiz-option" id="opt-5-1-1-1">
+                  <input type="radio" name="q-5-1-1" value="1">Шуылды кетіру (noise reduction) өңдеуі
+                </label><label class="quiz-option" id="opt-5-1-1-2">
+                  <input type="radio" name="q-5-1-1" value="2">Тек бос бөлме
+                </label><label class="quiz-option" id="opt-5-1-1-3">
+                  <input type="radio" name="q-5-1-1" value="3">Дыбыссыз жазу мүмкін емес
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Білім беру подкастының тиімді ұзақтығы қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-5-1-2-0">
+                  <input type="radio" name="q-5-1-2" value="0">3-5 минут
+                </label><label class="quiz-option" id="opt-5-1-2-1">
+                  <input type="radio" name="q-5-1-2" value="1">20-40 минут
+                </label><label class="quiz-option" id="opt-5-1-2-2">
+                  <input type="radio" name="q-5-1-2" value="2">2-3 сағат
+                </label><label class="quiz-option" id="opt-5-1-2-3">
+                  <input type="radio" name="q-5-1-2" value="3">1 минуттан аз
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(5,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-5-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture4.html" class="lec-nav-btn">← Лекция 4</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">5 / 15 аяқталды</div>
+    </div>
+    <a href="lecture6.html" class="lec-nav-btn primary">Лекция 6 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 9, "title": "Видео сабақ сценарийін жазу", "desc": "Бір тақырып бойынша толық видео сабақтың сценарийін жазып, видеожазба жасаңыз.", "steps": ["Тақырыпты таңдаңыз (2-5 минуттық видео)", "Hook, негізгі бөлім (3 блок), қорытынды, CTA бар сценарий жазыңыз", "Сценарийді дауыстап оқып, уақытын өлшеңіз (1 минут ≈ 130-150 сөз)", "OBS, Loom немесе смартфонмен скринкаст немесе бейне жазыңыз", "Дайын бейне немесе сценарий мәтінін тапсырыңыз"], "quiz": [{"q": "Онлайн оқытуда ең тиімді видео ұзақтығы қанша?", "opts": ["30-40 минут", "6-9 минут", "1-2 минут", "15-20 минут"], "ans": 1}, {"q": "Скринкаст дегеніміз не?", "opts": ["Экранды сурет ретінде сақтау", "Компьютер экранын видео ретінде жазу", "Тек аудио жазба", "3D анимация"], "ans": 1}, {"q": "Видео сценарийдің бірінші бөлімі не деп аталады?", "opts": ["Мақсат белгілеу", "Қорытынды", "Hook (кіріспе, зейін тарту)", "CTA"], "ans": 2}]}, {"sem_num": 10, "title": "Подкаст жоспарын жасау", "desc": "Білім беру тақырыбына арналған подкаст эпизодының толық жоспарын жасаңыз.", "steps": ["Подкаст форматын таңдаңыз (монолог, интервью, дебат)", "Эпизод тақырыбы мен мақсатын анықтаңыз", "Эпизод құрылымын жасаңыз: кіріспе, негізгі контент, қорытынды", "Сұрақтар тізімін немесе монолог мәтінін жазыңыз", "Жарнама/промо мәтінін де жазыңыз"], "quiz": [{"q": "Тегін подкаст платформасы қайсы?", "opts": ["Adobe Audition", "Anchor (Spotify for Podcasters)", "Pro Tools", "Hindenburg"], "ans": 1}, {"q": "Подкастта дыбыс сапасын жақсарту үшін не қолданылады?", "opts": ["Тек жоғары баға микрофон", "Шуылды кетіру (noise reduction) өңдеуі", "Тек бос бөлме", "Дыбыссыз жазу мүмкін емес"], "ans": 1}, {"q": "Білім беру подкастының тиімді ұзақтығы қандай?", "opts": ["3-5 минут", "20-40 минут", "2-3 сағат", "1 минуттан аз"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 10: Мобильді және микрооқыту — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#8B1a1a;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:67%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 10 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 10</span>
+    </div>
+    <div class="lec-num-badge">📱 Лекция 10</div>
+    <h1 class="lec-title">Мобильді және микрооқыту</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 50 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Жоғары деңгей</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Мобильді оқыту (m-learning) мен микрооқыту (microlearning) — заманауи білім берудің ең динамикалық бағыттарының бірі. Смартфондар оқушылардың үнемі қолында, ал адамдардың назар аудару ұзақтығы (attention span) қысқарып келеді — бұл жағдайлар жаңа оқыту форматтарын қажет етеді.</p>
+<div class="info-box"><span class="info-box-icon">📱</span><div><strong>Мобильді статистика:</strong> 2025 жылға қарай дүние жүзіндегі смартфон пайдаланушылар саны 6 миллиардтан асты. Қазақстандықтардың 78%-ы смартфон пайдаланады. Оқу уақытының 40%-ы мобильді құрылғыдан жүргізіледі.</div></div>
+<h3>Мобильді оқытудың артықшылықтары</h3>
+<p>Мобильді оқытудың негізгі артықшылықтары: уақытта икемділік — «микро-момент» оқыту, яғни күту кезінде, жолда, кезеңдер арасында оқу мүмкіндігі; кеңістікте бостандық — кез келген жерден кіру; дереу нәтиже — тест жауабы бірден белгілі; push-хабарламалар арқылы еске салу — Duolingo-ның «streak» жүйесі осының үздік мысалы.</p>
+<p>Мобильді оқытудың шектеулері де бар: кіші экран — күрделі мазмұн үшін жеткіліксіз; шоғырлану қиын — хабарламалар, ойындар назарды бұрады; батарея мен интернет — кез келген жерде қолжетімді емес.</p>
+<h3>Микрооқыту (Microlearning) — 3-10 минуттық форматтар</h3>
+<p>Микрооқыту — ақпаратты шағын, бағытталған «кесектерде» жеткізу тәсілі. Бір микросабақ <strong>нақты бір оқу мақсатына</strong> бағытталады және 3-10 минутта аяқталады. Микрооқытудың форматтары:</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🎬 2-3 минуттық видео клип</div>
+  <div class="concept-chip">🃏 Карточка (flashcard)</div>
+  <div class="concept-chip">❓ Бір сұрақты тест</div>
+  <div class="concept-chip">📊 Инфографика</div>
+  <div class="concept-chip">🎧 Қысқа подкаст (5 минут)</div>
+  <div class="concept-chip">🎮 Мини-симуляция</div>
+</div>
+<p>Микрооқыту психологиясы: ақпаратты шағын бөліктерде алу ұзақ мерзімді есте сақтауды жақсартады. <strong>Spaced Repetition + Chunking</strong> комбинациясы — «аралықты қайталау» принципі. Anki, Duolingo осы принципке сүйенеді. Зерттеулер микрооқытудың дәстүрлі оқытуға қарағанда 20% тиімдірек екенін дәлелдейді.</p>
+<h3>Мобильді оқыту платформалары</h3>
+<p><strong>Duolingo</strong> — тіл оқытудың бастапқы мобильді микрооқыту мысалы. Күнде 5-15 минут жеткілікті. Streak жүйесі, лига, жетістіктер — геймификацияның үздік үлгісі. 500 миллионнан астам жүктеу.</p>
+<p><strong>EdApp (SafetyCulture)</strong> — корпоративтік микрооқытуға арналған платформа. 80+ шаблон, геймификация, AI контент жасаушы. Тегін нұсқасы бар.</p>
+<p><strong>TED-Ed</strong> — 5-10 минуттық білімдік видео клиптер. Педагог дайын TED-Ed видеоларын сынып жұмысына бейімдей алады — сұрақтар, тапсырмалар қоса алады.</p>
+<p><strong>Blinkist</strong> — кітаптардың 15 минуттық микроформаттағы нұсқалары. Оқу мәдениетін дамытуға тиімді инструмент.</p>
+<h3>Мобильді форматқа контент бейімдеу</h3>
+<p>«<strong>Mobile-first</strong>» дизайн тәсілі алдымен кіші экранға жасап, содан кейін үлкенге бейімдеуді ұсынады. Мобильді контент ережелері:</p>
+<div class="concepts-grid">
+  <div class="concept-chip">📝 Мәтін қаріпі — кемінде 16px</div>
+  <div class="concept-chip">👆 Батырма өлшемі — 44×44px</div>
+  <div class="concept-chip">🖼️ Суреттер — responsive формат</div>
+  <div class="concept-chip">📺 Видео — 9:16 формат (Stories)</div>
+</div>
+<div class="warning-box"><span class="info-box-icon">💡</span><div><strong>Микросабақ схемасы:</strong> Мақсат (1 ғана) → Контент (маңызды ғана) → Практика (1 тапсырма) → Тексеру (1 сұрақ) → Байланыс (келесіге сілтеме). Барлығы 5-7 минутта аяқталуы тиіс.</div></div>
+
+<h3>Just-in-Time Learning — дәл қажет кезде</h3>
+<p><strong>Just-in-Time Learning (JIT)</strong> — оқушы нақты қажеттілік туындаған кезде, дәл сол сәтте оқиды. YouTube-та «How to...» бейнесін іздеп қарау — JIT-тің күнделікті мысалы. Педагог JIT принципін пайдаланса — сабақ пен нақты өмір арасындағы алшақтықты азайтады. Жұмыс барысында оқыту (Performance Support) — корпоративтік оқытуда ең тиімді тәсіл ретінде танылған.</p>
+<p>JIT контент жасаудың стратегиясы: оқушы «қай жерде», «қай уақытта» контентті пайдаланатынын анықтаңыз; ол нені шешуге тырысады? — осы сұраққа жауап болатын контент жасаңыз; форматты контекстке сай таңдаңыз: алаңда болса — аудио, компьютерде болса — бейне, жолда болса — мәтін.</p>
+<h3>Мобильді оқыту платформасын бағалау критерийлері</h3>
+<p>Мобильді оқыту платформасы таңдауда ескеретін 6 критерий: <strong>1. Офлайн мүмкіндік</strong> — интернетсіз жұмыс жасай ма? Ауылда немесе жолда маңызды. <strong>2. Мобильді интерфейс сапасы</strong> — нативті мобильді қосымша бар ма, тек responsive веб-сайт па? <strong>3. Push-хабарлама</strong> — оқушыға еске салу, жаңа мазмұн туралы хабарлама. <strong>4. Мазмұн орнату (download)</strong> — бейнені жүктеп алып офлайн қарай алу. <strong>5. Геймификация элементтері</strong> — streak, badge, leaderboard. <strong>6. Аналитика</strong> — мобильді пайдаланушы деректерін бақылау.</p>
+
+<h3>Wearable Technology және білім беру болашағы</h3>
+<p>Киетін технологиялар (Wearable Technology) білім беруде жаңа мүмкіндіктер ашуда. Apple Watch, Fitbit — студенттің физикалық белсенділігі мен ұйқы режимін бақылауға мүмкіндік береді. Зерттеулер жақсы ұйқы мен физикалық белсенділіктің академиялық нәтижемен тікелей байланысты екенін дәлелдейді. AR (Augmented Reality) — Microsoft HoloLens, Google Glass: реалды ортаға цифрлық мазмұн қабаттастыру. Анатомияны, архитектураны, химиялық реакцияларды AR арқылы оқыту — оқушыға иммерсивті тәжірибе береді.</p>
+<p>VR (Virtual Reality) — Oculus Quest, PlayStation VR: толық иммерсивті виртуалды орта. Медициналық студенттер операция жасайды, тарих оқушылары Рим империясына «барады», инженерлер зауытты виртуалды жобалайды. VR-дың кемшілігі — жоғары баға және «VR аурушаңдығы» (motion sickness). Бірақ технология дами отырып, мектептерге жетеді.</p>
+
+<h3>Микрооқытудың психологиялық негізі</h3>
+<p>Микрооқытудың ғылыми негізі — когнитивтік жүктеме теориясы (Cognitive Load Theory). Джон Свеллер жасаған бұл теория бойынша адамның жұмыс жады (working memory) бір уақытта 5-9 «ақпарат бірлігін» ғана өңдей алады. Ақпарат шамадан тыс болса — когнитивтік жүктеме пайда болып, оқу тиімділігі кемиді. Микрооқыту осы мәселені шешеді — ақпарат шағын бөліктерге (chunks) бөлінеді.</p>
+<p><strong>Spaced Repetition (Аралықты қайталау)</strong> — Herman Ebbinghaus-тың «ұмыту қисығы» (forgetting curve) зерттеулеріне негізделген. Ақпаратты бір рет қабылдағаннан кейін 20 минутта 40%, бір күнде 60%, бір аптада 75%-ын ұмытамыз. Бірақ аралықты қайталау ұзақ мерзімді жадты күшейтеді. Anki — spaced repetition алгоритміне негізделген flashcard қосымшасы.</p>
+<div class="info-box"><span class="info-box-icon">🧠</span><div><strong>Chunking принципі:</strong> Телефон нөмірін 10 бөлек санмен емес, топтастырып есте сақтаймыз: +7-777-123-45-67. Микрооқытуда осы принцип қолданылады — ақпарат «chunk-tarға» бөлінеді.</div></div>
+<h3>Мобильді оқыту платформалары — толық шолу</h3>
+<p><strong>Duolingo</strong> — тілдерді оқытудың үздік геймификациялық платформасы. 40+ тіл, тегін нұсқа бар, 500 миллионнан астам пайдаланушы. Streak жүйесі, лигалар, ұпайлар — мотивацияны жоғары ұстайды. Duolingo-ның педагогикалық зерттеу бөлімі (DEAL — Duolingo English Assessment Lab) сапалы зерттеулер жариялайды.</p>
+<p><strong>EdApp (SafetyCulture)</strong> — корпоративтік микрооқыту платформасы. Тегін нұсқасы бар. AI контент жасаушы, 50+ интерактивті шаблон, push-хабарламалар. Кәсіпорындарда жаңа қызметкерлерді оқытуда кеңінен қолданылады.</p>
+<p><strong>TalentLMS</strong> — шағын және орта бизнес үшін мобильді-бірінші LMS. Микросабақтар, кері байланыс, геймификация. 5 пайдаланушыға дейін тегін. <strong>Thinkific</strong> — кәсіпкерлер үшін онлайн курс платформасы, мобильді қосымша бар. <strong>Microverse</strong> — бағдарламалауды микрооқыту форматында үйрету.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🦉 Duolingo — тіл оқыту</div>
+  <div class="concept-chip">📱 EdApp — корпоративтік</div>
+  <div class="concept-chip">🚀 TalentLMS — SMB</div>
+  <div class="concept-chip">🧩 Anki — flashcard</div>
+</div>
+<h3>Мобильді контент жасаудың ерекшеліктері</h3>
+<p>Мобильді контент жасаған кезде <strong>«Mobile First»</strong> принципі маңызды — алдымен кіші экран үшін жасап, кейін үлкен экранға бейімдеу. Мобильді экранда мәтін 16px-ден кем болмауы, батырмалар кемінде 44x44px болуы, жолдар аралығы кем дегенде 1.5 болуы керек.</p>
+<p>Мобильді оқыту контентінің алтын ережелері: 1) Бір сабақ — бір мақсат; 2) 3-7 минуттан аспайтын ұзақтық; 3) Интернетсіз (offline) жұмыс мүмкіндігі; 4) Touch-friendly интерфейс (саусақ үшін ыңғайлы); 5) Тік (portrait) бағдар — горизонтальды оқушы смартфонды аудармайды; 6) Автоматты ойнату болмасын — деректер трафикін сақтау.</p>
+<h3>Жылдам мазмұн жасаудың (Rapid e-Learning) технологиясы</h3>
+<p><strong>Rapid e-Learning</strong> — минималды ресурспен жылдам, функционалды онлайн курс жасау тәсілі. Articulate Storyline, Adobe Captivate, iSpring Suite — осы бағыттың кеңінен қолданылатын инструменттері. Rapid e-Learning-тің артықшылықтары: PowerPoint-тен тікелей импорт; шаблон негізінде жылдам жасау; SCORM экспорты; тест пен интерактивтілік қосу.</p>
+<p><strong>Articulate Rise</strong> — микрооқыту контентіне арнайы бейімделген веб-негізді редактор. «Lessons» форматы — карточкалар, баяндаулар, тест, видео блоктары. Rise-та жасалған контент автоматты мобильді-бейімдеулі болады. Кемшілігі — ақылы (жыл сайын $1 399).</p>
+<p>Тегін баламалар: <strong>H5P</strong> — WordPress, Moodle, Drupal ішіндегі интерактивті контент жасаушы. 40+ интерактивті тип: бейне + сұрақтар, флашкарточкалар, Drag&Drop, Interactive Book. <strong>Genially</strong> — интерактивті таныстырмалар мен микросабақтар. Тегін нұсқасы бар.</p>
+<h3>Мобильді оқытудың болашағы: AR және VR</h3>
+<p><strong>AR (Augmented Reality — Толықтырылған шындық)</strong> нақты дүниеге цифрлық элементтер қосады. Білім беруде AR: анатомияны 3D-де оқыту (Human Anatomy Atlas қосымшасы); тарихи оқиғаларды «тірілту»; геометрияны 3D-де визуалдау; химиялық реакцияларды AR-да модельдеу. Google арзан Cardboard ($5-10) арқылы VR оқытуды кеңейтті.</p>
+<p><strong>VR (Virtual Reality — Виртуалды шындық)</strong> — оқушыны толығымен иммерсивті ортаға «кіргізеді». Хирургтарды операция симуляциясымен оқыту, пилоттарды ұшуды симуляциямен оқыту — бұл VR-дың ертеден келе жатқан қолданбасы. Zaption, Nearpod VR, Google Expeditions — білімдік VR платформалары. VR шлемдерінің бағасы төмендеп келеді — Meta Quest 3 $500, бірақ мектепте жаппай ендіру әлі қымбат.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">19</div>
+            <h3 class="seminar-title">Семинар 19: Микросабақ әзірлеу</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Нақты тақырыпта толық микросабақ жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>5-7 минутқа есептелген микросабақ тақырыбын таңдаңыз</li><li>БІР нақты оқу мақсатын жазыңыз</li><li>Контент форматын таңдаңыз: бейне, карточка немесе инфографика</li><li>Бір практикалық тапсырма мен бір тест сұрақ жасаңыз</li><li>Микросабақ навигациясын жоспарлаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-10-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Микрооқытудың бір сабағы қанша уақытқа есептеледі?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-10-0-0-0">
+                  <input type="radio" name="q-10-0-0" value="0">30-60 минут
+                </label><label class="quiz-option" id="opt-10-0-0-1">
+                  <input type="radio" name="q-10-0-0" value="1">2-4 сағат
+                </label><label class="quiz-option" id="opt-10-0-0-2">
+                  <input type="radio" name="q-10-0-0" value="2">3-10 минут
+                </label><label class="quiz-option" id="opt-10-0-0-3">
+                  <input type="radio" name="q-10-0-0" value="3">1 сағат
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Мобильді контент жасауда сенсорлы батырманың минималды өлшемі қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-10-0-1-0">
+                  <input type="radio" name="q-10-0-1" value="0">10x10 px
+                </label><label class="quiz-option" id="opt-10-0-1-1">
+                  <input type="radio" name="q-10-0-1" value="1">44x44 px
+                </label><label class="quiz-option" id="opt-10-0-1-2">
+                  <input type="radio" name="q-10-0-1" value="2">100x100 px
+                </label><label class="quiz-option" id="opt-10-0-1-3">
+                  <input type="radio" name="q-10-0-1" value="3">22x22 px
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Anki және Duolingo қандай психологиялық принципті қолданады?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-10-0-2-0">
+                  <input type="radio" name="q-10-0-2" value="0">Блум таксономиясы
+                </label><label class="quiz-option" id="opt-10-0-2-1">
+                  <input type="radio" name="q-10-0-2" value="1">Spaced Repetition (Аралықты қайталау)
+                </label><label class="quiz-option" id="opt-10-0-2-2">
+                  <input type="radio" name="q-10-0-2" value="2">ADDIE моделі
+                </label><label class="quiz-option" id="opt-10-0-2-3">
+                  <input type="radio" name="q-10-0-2" value="3">Геймификация тек
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(10,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-10-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">20</div>
+            <h3 class="seminar-title">Семинар 20: Мобильді форматқа бейімдеу</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Бар оқу материалын мобильді форматқа бейімдеңіз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Бір лекцияны немесе тапсырманы таңдаңыз</li><li>Mobile-first принципімен контент аудитін жасаңыз</li><li>Мәтінді қысқартыңыз, суреттерді тиімдірек орналастырыңыз</li><li>Мобильді нұсқаның скриншотын немесе макетін ұсыныңыз</li><li>Google-дің Mobile-Friendly Test арқылы тексеріңіз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-10-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. «Mobile-first» дизайн тәсілі нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-10-1-0-0">
+                  <input type="radio" name="q-10-1-0" value="0">Тек мобильді нұсқа жасау
+                </label><label class="quiz-option" id="opt-10-1-0-1">
+                  <input type="radio" name="q-10-1-0" value="1">Алдымен кіші экранға жасап, содан кейін үлкенге бейімдеу
+                </label><label class="quiz-option" id="opt-10-1-0-2">
+                  <input type="radio" name="q-10-1-0" value="2">Компьютер нұсқасын бірінші жасау
+                </label><label class="quiz-option" id="opt-10-1-0-3">
+                  <input type="radio" name="q-10-1-0" value="3">Тек iOS үшін жасау
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Мобильді мәтін қаріпінің минималды өлшемі қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-10-1-1-0">
+                  <input type="radio" name="q-10-1-1" value="0">8px
+                </label><label class="quiz-option" id="opt-10-1-1-1">
+                  <input type="radio" name="q-10-1-1" value="1">12px
+                </label><label class="quiz-option" id="opt-10-1-1-2">
+                  <input type="radio" name="q-10-1-1" value="2">16px
+                </label><label class="quiz-option" id="opt-10-1-1-3">
+                  <input type="radio" name="q-10-1-1" value="3">24px
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Вертикалды бейне форматы (9:16) қандай платформалар үшін тиімді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-10-1-2-0">
+                  <input type="radio" name="q-10-1-2" value="0">YouTube ғана
+                </label><label class="quiz-option" id="opt-10-1-2-1">
+                  <input type="radio" name="q-10-1-2" value="1">Stories, TikTok, Instagram Reels
+                </label><label class="quiz-option" id="opt-10-1-2-2">
+                  <input type="radio" name="q-10-1-2" value="2">Тек подкаст
+                </label><label class="quiz-option" id="opt-10-1-2-3">
+                  <input type="radio" name="q-10-1-2" value="3">Тек компьютер экраны
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(10,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-10-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture9.html" class="lec-nav-btn">← Лекция 9</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">10 / 15 аяқталды</div>
+    </div>
+    <a href="lecture11.html" class="lec-nav-btn primary">Лекция 11 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 19, "title": "Микросабақ әзірлеу", "desc": "Нақты тақырыпта толық микросабақ жасаңыз.", "steps": ["5-7 минутқа есептелген микросабақ тақырыбын таңдаңыз", "БІР нақты оқу мақсатын жазыңыз", "Контент форматын таңдаңыз: бейне, карточка немесе инфографика", "Бір практикалық тапсырма мен бір тест сұрақ жасаңыз", "Микросабақ навигациясын жоспарлаңыз"], "quiz": [{"q": "Микрооқытудың бір сабағы қанша уақытқа есептеледі?", "opts": ["30-60 минут", "2-4 сағат", "3-10 минут", "1 сағат"], "ans": 2}, {"q": "Мобильді контент жасауда сенсорлы батырманың минималды өлшемі қандай?", "opts": ["10x10 px", "44x44 px", "100x100 px", "22x22 px"], "ans": 1}, {"q": "Anki және Duolingo қандай психологиялық принципті қолданады?", "opts": ["Блум таксономиясы", "Spaced Repetition (Аралықты қайталау)", "ADDIE моделі", "Геймификация тек"], "ans": 1}]}, {"sem_num": 20, "title": "Мобильді форматқа бейімдеу", "desc": "Бар оқу материалын мобильді форматқа бейімдеңіз.", "steps": ["Бір лекцияны немесе тапсырманы таңдаңыз", "Mobile-first принципімен контент аудитін жасаңыз", "Мәтінді қысқартыңыз, суреттерді тиімдірек орналастырыңыз", "Мобильді нұсқаның скриншотын немесе макетін ұсыныңыз", "Google-дің Mobile-Friendly Test арқылы тексеріңіз"], "quiz": [{"q": "«Mobile-first» дизайн тәсілі нені білдіреді?", "opts": ["Тек мобильді нұсқа жасау", "Алдымен кіші экранға жасап, содан кейін үлкенге бейімдеу", "Компьютер нұсқасын бірінші жасау", "Тек iOS үшін жасау"], "ans": 1}, {"q": "Мобильді мәтін қаріпінің минималды өлшемі қандай?", "opts": ["8px", "12px", "16px", "24px"], "ans": 2}, {"q": "Вертикалды бейне форматы (9:16) қандай платформалар үшін тиімді?", "opts": ["YouTube ғана", "Stories, TikTok, Instagram Reels", "Тек подкаст", "Тек компьютер экраны"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

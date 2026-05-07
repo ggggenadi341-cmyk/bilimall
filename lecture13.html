@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 13: Онлайн ынтымақтастық құралдары — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#8B1a1a;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:87%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 13 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 13</span>
+    </div>
+    <div class="lec-num-badge">🤝 Лекция 13</div>
+    <h1 class="lec-title">Онлайн ынтымақтастық құралдары</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 50 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Жоғары деңгей</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Онлайн ынтымақтастық (online collaboration) — цифрлық ортада бірнеше адамның бір уақытта немесе асинхронды түрде бірлесіп жұмыс жасауы. Заманауи педагогика оқушылардың тек жеке ғана емес, бірлесіп жұмыс жасай алуын да маңызды деп санайды.</p>
+<div class="info-box"><span class="info-box-icon">🤝</span><div><strong>Ынтымақтастық статистика:</strong> Зерттеулер топтық оқытудың индивидуалдыға қарағанда нәтижесі 30% жоғарырақ болатынын көрсетеді. Google-дің «Project Aristotle» зерттеуі: ең тиімді команда — қауіпсіздік сезімі жоғары команда.</div></div>
+<h3>Ынтымақтастық оқытудың теориялық негіздері</h3>
+<p>Лев Выготскийдің «<strong>Проксималды даму аймағы</strong>» (Zone of Proximal Development) теориясы бойынша оқушы жалғыз жасай алмайтын нәрсені топта жасай алады. Білімді «скаффолдинг» (қолдау) арқылы алу — ынтымақтас оқытудың психологиялық негізі.</p>
+<p>Конструктивизм теориясы да топтық жұмысты білім «құру» процесінің маңызды бөлігі ретінде таниды. Жан Пиаже: «Балалар тәжірибе арқылы білім «құрады».» Топтық жұмыс — бұл «тәжірибенің» ең бай ортасы.</p>
+<h3>Padlet — визуалды ынтымақтастық тақтасы</h3>
+<p>Padlet — онлайн тақта (bulletin board). Оқушылар мәтін, сурет, бейне, сілтемелер жариялай алады. Нақты уақытта бірге жұмыс жасауға болады. Педагогтар Padlet-ті мынадай форматтарда қолданады:</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🧠 Брейнсторминг — ой жинау</div>
+  <div class="concept-chip">💬 Q&A сессиясы</div>
+  <div class="concept-chip">🖼️ Экспозиция — жұмыстарды жариялау</div>
+  <div class="concept-chip">🗺️ Ой картасы жасау</div>
+  <div class="concept-chip">✅ Exit ticket — кері байланыс</div>
+  <div class="concept-chip">📰 Жаңалықтар тақтасы</div>
+</div>
+<p>Padlet форматтары: <strong>Wall</strong> (еркін орналасу), <strong>Grid</strong> (тор), <strong>Stream</strong> (ағын), <strong>Shelf</strong> (сөрелер), <strong>Map</strong> (карта), <strong>Timeline</strong> (уақыт сызығы). Тегін нұсқасында бір аккаунтқа 3 Padlet рұқсат етіледі.</p>
+<h3>Miro — цифрлық тақта (whiteboard)</h3>
+<p>Miro — ең функционалды онлайн whiteboard. Педагог Miro-да ойлану карталарын (mind map) жасай алады, жобалау (design thinking) жүргізе алады, пайдаланушы сценарийлерін (user journey) сызе алады. Miro-да <strong>250+ шаблон</strong> бар — оларды білім беруге бейімдеу оңай.</p>
+<p>Miro vs Padlet: Miro — кәсіби деңгейдегі, күрделі визуалдау үшін; Padlet — қарапайым, жылдам пайдалану үшін. Педагог мақсатына қарай таңдайды.</p>
+<h3>Google Workspace for Education — бірлесіп жұмыс жасаудың кешені</h3>
+<p><strong>Google Docs</strong> — бір мезгілде бірнеше адам редакциялай алатын мәтін редакторы. Өзгерістер тарихы (version history) — кім не өзгерткенін бақылайды. <strong>Google Slides</strong> — ортақ таныстырма жасауға арналған. <strong>Google Jamboard</strong> — қарапайым ортақ тақта (2024-та жабылды, FigJam алмастырды). <strong>Google Meet</strong> — бейнеконференция, синхронды ынтымақтастыққа арналған.</p>
+<h3>Асинхронды vs. Синхронды ынтымақтастық</h3>
+<p><strong>Синхронды ынтымақтастық</strong> — бір уақытта: Zoom, Google Meet, Microsoft Teams бейнеконференциялары. Артықшылығы: жанды байланыс, тез шешім. Кемшілігі: уақыт аймақтарын үйлестіру қиын, «экран шаршауы» (Zoom fatigue).</p>
+<p><strong>Асинхронды ынтымақтастық</strong> — әр адам өз уақытында: Padlet, Google Docs, форумдар, Loom бейне хабарламалар. Артықшылығы: уақытта икемді, тереңірек ойлауға мүмкіндік. Кемшілігі: жауаппен кешеуілдеу, координация қиын.</p>
+<div class="warning-box"><span class="info-box-icon">👥</span><div><strong>Тиімді онлайн топ ұйымдастыру:</strong> Топ мөлшері — 3-5 адам. Рөлдерді бөліңіз: фасилитатор, жазушы, уақыт бақылаушы, ұсынушы. Нақты тапсырма беріңіз — «талқыланды» емес, «нәтиже шығарыңыз». Peer assessment арқылы бағалаңыз.</div></div>
+
+<h3>Сенімді командалық жұмыс — Google «Project Aristotle»</h3>
+<p>Google-дің 2012-2016 жылдар аралығында 180 команданы зерттеген «Project Aristotle» жобасы тиімді команданың 5 факторын анықтады. Бірінші және ең маңыздысы — <strong>Психологиялық қауіпсіздік</strong> (Psychological Safety): командада қате жасаудан қорқпай идея айтуға болатын орта. Екінші — <strong>Сенімділік</strong>: команда мүшелері міндеттемелерін орындайды. Үшінші — <strong>Құрылым мен анықтылық</strong>: рөлдер нақты. Төртінші — <strong>Мазмұнды мән</strong>: жұмыс мәнді деп сезінеді. Бесінші — <strong>Нәтижелілік</strong>: жұмыс нақты мақсатқа апарады.</p>
+<p>Онлайн оқу тобын ұйымдастырғанда осы принциптерді ескеріңіз: «қате жасауға» ыңғайлы орта жасаңыз, рөлдерді нақтылаңыз, жұмыстың «неліктен» маңызды екенін айтыңыз.</p>
+<h3>Асинхронды коммуникация дағдылары</h3>
+<p>Онлайн командалық жұмыста асинхронды коммуникация дағдылары маңызды. Тиімді асинхронды хабарламаның принциптері: нақты болыңыз — «ертең жібересіз» емес, «17.00-ға дейін» деп жазыңыз; бір хабарламада бір сұрақ қойыңыз; Loom немесе Notion-да контекстті бейне-хабарлама жіберіңіз — мәтін ғана жеткіліксіз болған жерде. «Асинхронды алдымен» (async-first) мәдениеті — командадағы стрессті азайтады, фокусты сақтайды.</p>
+
+<h3>Онлайн оқу қауымдастығын басқару</h3>
+<p>Тиімді онлайн оқу қауымдастығы (Online Learning Community) стихиялы пайда болмайды — оны саналы жобалайды. Community менеджментінің 5 кезеңі (Wenger): Мүшелікке тарту → белсенді қатысу → оқытуға шоғырлану → үлес қосу → тарату. Форум, Discord, Telegram топтары, Facebook Group — онлайн оқу қауымдастықтарының жиі пайдаланылатын форматтары.</p>
+<p>Педагог ретінде онлайн қауымдастықты белсенді ұстаудың тактикалары: апта сайын ашық сұрақ жариялаңыз; үздік үлесті мадақтаңыз; ережелерді нақтылаңыз; тым пассив мүшелерге жеке хат жіберіңіз; жетістіктерді бөлісіңіз. «1% ережесі» — онлайн қауымдастықта 1% ғана белсенді мазмұн жасайды, 9% кейде үлес қосады, 90% тек оқиды. Бұл нормал — бәрін белсенді болуға мәжбүр етпеңіз.</p>
+
+<h3>Ынтымақтастық оқытудың тиімді форматтары</h3>
+<p>Онлайн ынтымақтастық оқытуда форматтың маңызы зор. <strong>Jigsaw (Мозаика)</strong> методы — топтағы әр мүше бөлек тақырыпты зерттеп, кейін тобына оқытады. Онлайн нұсқасы: Jamboard немесе Padlet-те слайдтар бойынша бөлу. <strong>Think-Pair-Share</strong> — оқушы жеке ойланады → серіктесімен бөліседі → бүкіл топқа жариялайды. Онлайн: чатта жазу → breakout room → жалпы кездесу. <strong>Gallery Walk</strong> — жұмыстарды виртуалды «қабырғаға» іліп, бір-бірінің жұмысын қарайды. Padlet, Jamboard арқылы жасалады.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🧩 Jigsaw — мозаика</div>
+  <div class="concept-chip">💬 Think-Pair-Share</div>
+  <div class="concept-chip">🖼️ Gallery Walk</div>
+  <div class="concept-chip">🔄 Peer Teaching</div>
+</div>
+<h3>Google Workspace — ынтымақтастыққа арналған экожүйе</h3>
+<p>Google Workspace for Education — Google Docs, Sheets, Slides, Drive, Meet, Chat, Classroom компоненттерінің бірігуі. Топтық жұмыста Google Docs-тың маңызы зор: нақты уақытта бірге жазу; өзгертулер тарихы (Version History); түсініктемелер (Comments) мен ұсыныстар (Suggestions); @-аяту функциясы — нақты адамды тарту.</p>
+<p>Google Docs-пен жұмыс форматтары: <strong>Collaborative note-taking</strong> — лекция барысында барлығы бірге жазады; <strong>Peer review</strong> — «Suggested edits» режимінде бір-бірінің жазбасын редакциялайды; <strong>Group report</strong> — бөлімдерді бөліп жазады, бір жерде біріктіреді; <strong>Research compilation</strong> — ортақ дерек жинақ жасайды. Dropbox Paper, Notion, Confluence — Google Docs-тың баламалары.</p>
+<h3>Miro — цифрлық тақта (whiteboard)</h3>
+<p>Miro — нақты уақытта онлайн ынтымақтастыққа арналған цифрлық тақта. Sticky notes (стикерлер), mind map, flowchart, kanban board, диаграммалар — бәрі бір жерде. Тегін нұсқасы 3 «board»-қа дейін рұқсат береді.</p>
+<p>Miro-ның білімдік қолданбалары: <strong>Brainstorming</strong> — идея генерациясы, sticky notes желдеткіші; <strong>Mind mapping</strong> — тақырыпты бейнелеу; <strong>Ретроспектива</strong> — «Не жақсы? Не жаман? Не жақсартамыз?»; <strong>Customer Journey Map</strong> — педагогика пәнінде оқушы тәжірибесін картаға түсіру; <strong>Kanban board</strong> — жоба менеджменті. FigJam (Figma-ның тегін тақтасы), Microsoft Whiteboard, Jamboard (Google) — Miro-ның баламалары.</p>
+<div class="warning-box"><span class="info-box-icon">🤝</span><div><strong>Social Loafing (Әлеуметтік жалқаулық):</strong> Топтық жұмыста кейбір оқушылар азырақ еңбек сіңіреді — «өзгелер жасайды» деп. Бұны жоюдың тәсілдері: жеке есеп (individual accountability), рөлді нақтылау, peer assessment, алдын ала топ ережелері жасау.</div></div>
+<h3>Асинхронды ынтымақтастық — форум мен вики</h3>
+<p>Синхронды ынтымақтастық (бір уақытта) барлығына ыңғайлы емес — уақыт белдеулері, мамандық кестелері. Асинхронды ынтымақтастық — әркім өз уақытында жазады.</p>
+<p><strong>Дискуссия форумы</strong> (Moodle Forum, Discourse, Reddit-тәрізді) — оқушылар тақырыпты талқылайды, сұрақ қояды, жауап береді. Тиімді форум ережелері: минималды 200 сөздік жазба; 2 басқа оқушының жазбасына жауап беру; дереккөздерге сілтеме. Форум — тек «тапсырма» ретінде емес, нақты пікірталас ретінде жүргізу маңызды.</p>
+<p><strong>Collaborative wiki</strong> — ортақ білім базасын жасау. Moodle-дің Wiki модулі, Notion Teamspace, GitHub Wiki. Жоспарлауда бас wiki парақшасы, бөлімдер, редакциялау ережелерін алдын ала белгілеу маңызды.</p>
+<h3>Жобалап оқыту (Project-Based Learning) онлайн форматта</h3>
+<p>PBL (Project-Based Learning) — оқушылар нақты, маңызды проблеманы шешетін ұзақ мерзімді жоба арқылы оқиды. Онлайн PBL-де цифрлық ынтымақтастық инструменттері критикалық рөл атқарады. Buck Institute for Education (PBLWorks) 7 PBL дизайн элементін анықтады: оқушыларға арналған мәселе (challenge), тереңдетілген зерттеу, аутентикалық мәнмәтін, студенттің дауысы мен таңдауы, рефлексия, сынып пен бақылау, қоғамдық өнім/презентация.</p>
+<p>Онлайн PBL үшін инструменттер: <strong>Trello</strong> немесе <strong>Asana</strong> — жоба менеджменті; <strong>Miro</strong> — идея картасы, дизайн; <strong>Google Drive</strong> — файл бөлісу; <strong>Loom</strong> — бейнехабарламалар; <strong>Slack немесе Discord</strong> — командалық коммуникация. PBL аяқталғанда оқушылардың финалдық жұмысы «нақты аудиторияға» ұсынылуы тиіс — мектеп, ата-аналар, жергілікті ұйым.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">25</div>
+            <h3 class="seminar-title">Семинар 25: Padlet/Miro пайдалану</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Padlet немесе Miro платформасын пайдаланып, интерактивті ынтымақтастық тапсырмасын жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Padlet.com немесе Miro.com-да аккаунт ашыңыз</li><li>Курс тақырыбына сай тақта жасаңыз</li><li>Кемінде 10 элемент қосыңыз</li><li>Достарыңызбен немесе топта ортақ редакциялаңыз</li><li>Тақтаны жарияланған нұсқасын ұсыныңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-13-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Синхронды ынтымақтастықтың артықшылығы не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-13-0-0-0">
+                  <input type="radio" name="q-13-0-0" value="0">Уақыт икемділігі
+                </label><label class="quiz-option" id="opt-13-0-0-1">
+                  <input type="radio" name="q-13-0-0" value="1">Жанды байланыс және тез шешім
+                </label><label class="quiz-option" id="opt-13-0-0-2">
+                  <input type="radio" name="q-13-0-0" value="2">Деректер сақтау
+                </label><label class="quiz-option" id="opt-13-0-0-3">
+                  <input type="radio" name="q-13-0-0" value="3">Тек мәтін форматы
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Выготскийдің «Проксималды даму аймағы» теориясы нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-13-0-1-0">
+                  <input type="radio" name="q-13-0-1" value="0">Оқушы жалғыз барлығын жасай алады
+                </label><label class="quiz-option" id="opt-13-0-1-1">
+                  <input type="radio" name="q-13-0-1" value="1">Оқушы жалғыз жасай алмайтын нәрсені топта жасай алады
+                </label><label class="quiz-option" id="opt-13-0-1-2">
+                  <input type="radio" name="q-13-0-1" value="2">Топ жұмысы тиімсіз
+                </label><label class="quiz-option" id="opt-13-0-1-3">
+                  <input type="radio" name="q-13-0-1" value="3">Тек жоғары деңгей оқушыларға арналған
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Miro платформасының негізгі форматы не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-13-0-2-0">
+                  <input type="radio" name="q-13-0-2" value="0">Бейне платформасы
+                </label><label class="quiz-option" id="opt-13-0-2-1">
+                  <input type="radio" name="q-13-0-2" value="1">Цифрлық онлайн тақта (whiteboard)
+                </label><label class="quiz-option" id="opt-13-0-2-2">
+                  <input type="radio" name="q-13-0-2" value="2">LMS жүйесі
+                </label><label class="quiz-option" id="opt-13-0-2-3">
+                  <input type="radio" name="q-13-0-2" value="3">Тест жасау платформасы
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(13,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-13-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">26</div>
+            <h3 class="seminar-title">Семинар 26: Топтық онлайн жоба</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Топпен (3-5 адам) онлайн ынтымақтастық жобасын жоспарлап, нәтиже ұсыныңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Топ құрыңыз, рөлдерді бөліңіз</li><li>Жоба тақырыбын демократиялық дауыс беру арқылы таңдаңыз</li><li>Google Docs-та жоба жоспарын бірлесіп жасаңыз</li><li>Miro немесе Padlet-те жоба нәтижелерін визуализациялаңыз</li><li>Peer assessment парағын толтырып, бір-бірлеріңізді бағалаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-13-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Онлайн топтық жұмыс үшін оңтайлы топ мөлшері қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-13-1-0-0">
+                  <input type="radio" name="q-13-1-0" value="0">1-2 адам
+                </label><label class="quiz-option" id="opt-13-1-0-1">
+                  <input type="radio" name="q-13-1-0" value="1">3-5 адам
+                </label><label class="quiz-option" id="opt-13-1-0-2">
+                  <input type="radio" name="q-13-1-0" value="2">10-15 адам
+                </label><label class="quiz-option" id="opt-13-1-0-3">
+                  <input type="radio" name="q-13-1-0" value="3">20+ адам
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Асинхронды ынтымақтастықтың артықшылығы не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-13-1-1-0">
+                  <input type="radio" name="q-13-1-1" value="0">Тез шешім
+                </label><label class="quiz-option" id="opt-13-1-1-1">
+                  <input type="radio" name="q-13-1-1" value="1">Уақыт икемділігі және терең ойлауға уақыт
+                </label><label class="quiz-option" id="opt-13-1-1-2">
+                  <input type="radio" name="q-13-1-1" value="2">Жанды байланыс
+                </label><label class="quiz-option" id="opt-13-1-1-3">
+                  <input type="radio" name="q-13-1-1" value="3">Синхронды жұмыс
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Топтық жұмыста peer assessment не береді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-13-1-2-0">
+                  <input type="radio" name="q-13-1-2" value="0">Тек педагог уақытын азайтады
+                </label><label class="quiz-option" id="opt-13-1-2-1">
+                  <input type="radio" name="q-13-1-2" value="1">Сыни ойлауды дамытады және жауапкершілікті арттырады
+                </label><label class="quiz-option" id="opt-13-1-2-2">
+                  <input type="radio" name="q-13-1-2" value="2">Тек ойын форматы
+                </label><label class="quiz-option" id="opt-13-1-2-3">
+                  <input type="radio" name="q-13-1-2" value="3">Автоматты баллдар
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(13,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-13-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture12.html" class="lec-nav-btn">← Лекция 12</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">13 / 15 аяқталды</div>
+    </div>
+    <a href="lecture14.html" class="lec-nav-btn primary">Лекция 14 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 25, "title": "Padlet/Miro пайдалану", "desc": "Padlet немесе Miro платформасын пайдаланып, интерактивті ынтымақтастық тапсырмасын жасаңыз.", "steps": ["Padlet.com немесе Miro.com-да аккаунт ашыңыз", "Курс тақырыбына сай тақта жасаңыз", "Кемінде 10 элемент қосыңыз", "Достарыңызбен немесе топта ортақ редакциялаңыз", "Тақтаны жарияланған нұсқасын ұсыныңыз"], "quiz": [{"q": "Синхронды ынтымақтастықтың артықшылығы не?", "opts": ["Уақыт икемділігі", "Жанды байланыс және тез шешім", "Деректер сақтау", "Тек мәтін форматы"], "ans": 1}, {"q": "Выготскийдің «Проксималды даму аймағы» теориясы нені білдіреді?", "opts": ["Оқушы жалғыз барлығын жасай алады", "Оқушы жалғыз жасай алмайтын нәрсені топта жасай алады", "Топ жұмысы тиімсіз", "Тек жоғары деңгей оқушыларға арналған"], "ans": 1}, {"q": "Miro платформасының негізгі форматы не?", "opts": ["Бейне платформасы", "Цифрлық онлайн тақта (whiteboard)", "LMS жүйесі", "Тест жасау платформасы"], "ans": 1}]}, {"sem_num": 26, "title": "Топтық онлайн жоба", "desc": "Топпен (3-5 адам) онлайн ынтымақтастық жобасын жоспарлап, нәтиже ұсыныңыз.", "steps": ["Топ құрыңыз, рөлдерді бөліңіз", "Жоба тақырыбын демократиялық дауыс беру арқылы таңдаңыз", "Google Docs-та жоба жоспарын бірлесіп жасаңыз", "Miro немесе Padlet-те жоба нәтижелерін визуализациялаңыз", "Peer assessment парағын толтырып, бір-бірлеріңізді бағалаңыз"], "quiz": [{"q": "Онлайн топтық жұмыс үшін оңтайлы топ мөлшері қандай?", "opts": ["1-2 адам", "3-5 адам", "10-15 адам", "20+ адам"], "ans": 1}, {"q": "Асинхронды ынтымақтастықтың артықшылығы не?", "opts": ["Тез шешім", "Уақыт икемділігі және терең ойлауға уақыт", "Жанды байланыс", "Синхронды жұмыс"], "ans": 1}, {"q": "Топтық жұмыста peer assessment не береді?", "opts": ["Тек педагог уақытын азайтады", "Сыни ойлауды дамытады және жауапкершілікті арттырады", "Тек ойын форматы", "Автоматты баллдар"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

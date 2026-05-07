@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Лекция 8: LMS платформалары және курс құрылымы — BilimALL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FAF6F1;--cream-dark:#F0E8DC;--milk:#FDF9F5;--brown-deep:#3D2B1F;--brown-mid:#6B4226;--brown-warm:#8B5E3C;--brown-light:#C4956A;--brown-pale:#DEB896;--brown-dust:#E8D5C0;--gold:#B8860B;--text-dark:#2C1810;--text-mid:#5C3D2E;--text-soft:#8B6651;--white:#FFFFFF;--shadow:rgba(61,43,31,0.12);--tag-color:#6B4226;}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--milk);color:var(--text-dark);overflow-x:hidden}
+#readProgress{position:fixed;top:0;left:0;height:4px;width:0%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));z-index:200;transition:width 0.1s}
+nav{position:fixed;top:4px;left:0;right:0;z-index:100;background:rgba(253,249,245,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--brown-dust);padding:0 2rem;height:64px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 20px var(--shadow)}
+.nav-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;color:var(--brown-deep);text-decoration:none}.nav-brand span{color:var(--brown-warm)}
+.nav-right{display:flex;align-items:center;gap:1.5rem}.nav-back{font-size:0.85rem;color:var(--text-soft);text-decoration:none;display:flex;align-items:center;gap:0.4rem;transition:color 0.2s}.nav-back:hover{color:var(--brown-warm)}
+.lec-progress-info{font-size:0.82rem;color:var(--text-soft);background:var(--cream-dark);padding:0.3rem 0.8rem;border-radius:50px;border:1px solid var(--brown-dust)}
+.lec-hero{background:linear-gradient(135deg,var(--brown-deep) 0%,var(--brown-mid) 70%,var(--brown-warm) 100%);padding:100px 2rem 4rem;position:relative;overflow:hidden}
+.lec-hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4956A' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.lec-hero-orb{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:0.12}
+.hero-o1{width:400px;height:400px;background:var(--brown-pale);top:-150px;right:-80px;animation:oF 8s ease-in-out infinite}
+.hero-o2{width:300px;height:300px;background:var(--gold);bottom:-100px;left:-60px;animation:oF 10s ease-in-out infinite reverse}
+@keyframes oF{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+.lec-hero-inner{max-width:900px;margin:0 auto;position:relative}
+.lec-breadcrumb{display:flex;align-items:center;gap:0.5rem;font-size:0.8rem;color:rgba(240,232,220,0.6);margin-bottom:1.5rem}
+.lec-breadcrumb a{color:rgba(240,232,220,0.6);text-decoration:none;transition:color 0.2s}.lec-breadcrumb a:hover{color:var(--brown-pale)}
+.lec-num-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(196,149,106,0.2);border:1px solid rgba(196,149,106,0.4);color:var(--brown-pale);padding:0.4rem 1rem;border-radius:50px;font-size:0.8rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:1.2rem;animation:fU 0.6s 0.3s forwards;opacity:0;transform:translateY(10px)}
+@keyframes fU{to{opacity:1;transform:translateY(0)}}
+.lec-title{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;color:var(--cream);line-height:1.15;margin-bottom:1.2rem;animation:fU 0.6s 0.5s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-row{display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;animation:fU 0.6s 0.7s forwards;opacity:0;transform:translateY(15px)}
+.lec-meta-item{display:flex;align-items:center;gap:0.4rem;font-size:0.85rem;color:rgba(240,232,220,0.75)}
+.lec-tag{background:var(--tag-color);color:var(--white);padding:0.25rem 0.8rem;border-radius:50px;font-size:0.75rem;font-weight:600}
+.toc-sidebar{position:fixed;right:2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0.5rem;z-index:50}
+.toc-dot{width:10px;height:10px;border-radius:50%;background:var(--brown-dust);cursor:pointer;transition:all 0.3s;border:2px solid transparent}
+.toc-dot.active{background:var(--brown-warm);border-color:var(--brown-pale);transform:scale(1.3)}
+.toc-dot:hover{background:var(--brown-light)}
+.lec-main{max-width:900px;margin:0 auto;padding:3rem 2rem}
+.lec-body{font-family:'Libre Baskerville',serif;font-size:1rem;line-height:1.9;color:var(--text-mid)}
+.lec-body p{margin-bottom:1.4rem}.lec-body h3{font-family:'Playfair Display',serif;font-size:1.4rem;color:var(--brown-deep);margin:2.5rem 0 1rem;padding-bottom:0.5rem;border-bottom:2px solid var(--brown-dust)}
+.lec-body strong{color:var(--brown-deep)}.lec-body em{color:var(--brown-warm)}.lec-body ul{padding-left:1.5rem;margin-bottom:1.4rem}.lec-body ul li{margin-bottom:0.6rem}
+.info-box{background:linear-gradient(135deg,var(--cream),var(--cream-dark));border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.info-box-icon{font-size:1.4rem;flex-shrink:0;margin-top:0.1rem}.info-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.warning-box{background:linear-gradient(135deg,#fff9f0,#fff3e0);border:1px solid #f0c980;border-left:4px solid var(--gold);border-radius:12px;padding:1.2rem 1.5rem;margin:1.5rem 0;display:flex;gap:1rem;align-items:flex-start}
+.warning-box div{font-size:0.92rem;line-height:1.7;color:var(--text-mid)}
+.concepts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.8rem;margin:1.5rem 0}
+.concept-chip{background:var(--cream-dark);border:1px solid var(--brown-dust);border-left:4px solid var(--brown-warm);padding:0.75rem 1rem;border-radius:8px;font-size:0.85rem;color:var(--brown-deep);font-weight:500;transition:transform 0.2s,box-shadow 0.2s}
+.concept-chip:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.section-divider{border:none;border-top:2px dashed var(--brown-dust);margin:3rem 0}
+.seminars-section{background:var(--cream-dark);border-radius:20px;padding:2.5rem;margin-top:3rem}
+.seminars-title{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;color:var(--brown-mid);margin-bottom:2rem;display:flex;align-items:center;gap:0.6rem}
+.seminar-card{background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 2px 8px var(--shadow);transition:transform 0.3s,box-shadow 0.3s}
+.seminar-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--shadow)}
+.seminar-header{display:flex;align-items:center;gap:1.2rem;margin-bottom:1.5rem}
+.seminar-num{width:48px;height:48px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--brown-warm),var(--brown-light));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.seminar-title{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--brown-deep)}
+.task-section{margin-bottom:1.5rem}.task-label{font-size:0.75rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--brown-warm);margin-bottom:0.6rem;display:flex;align-items:center;gap:0.4rem}
+.task-content{font-size:0.93rem;line-height:1.7;color:var(--text-mid);margin-bottom:0.8rem}.task-steps-title{font-size:0.82rem;font-weight:600;color:var(--brown-mid);margin-bottom:0.5rem}
+.task-steps{padding-left:1.3rem;margin-bottom:0}.task-steps li{margin-bottom:0.5rem;font-size:0.9rem;color:var(--text-mid)}
+.quiz-section{background:linear-gradient(135deg,var(--cream-dark),var(--brown-dust));border-radius:12px;padding:1.5rem;margin-top:1.2rem}
+.quiz-title{font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--brown-deep);margin-bottom:1.2rem;display:flex;align-items:center;gap:0.5rem}
+.quiz-question{margin-bottom:1.2rem}.question-text{font-size:0.9rem;font-weight:600;color:var(--brown-deep);margin-bottom:0.7rem}
+.quiz-options{display:flex;flex-direction:column;gap:0.5rem}
+.quiz-option{display:flex;align-items:center;gap:0.8rem;background:var(--white);border:1.5px solid var(--brown-dust);border-radius:8px;padding:0.65rem 0.9rem;cursor:pointer;transition:all 0.2s;font-size:0.88rem;color:var(--text-mid)}
+.quiz-option:hover{border-color:var(--brown-warm);background:var(--cream)}
+.quiz-option.correct{border-color:#2d8a4e;background:#f0faf4;color:#1a5c33}.quiz-option.wrong{border-color:#c0392b;background:#fdf0ef;color:#8b1a1a}
+.quiz-option input[type="radio"]{accent-color:var(--brown-warm);width:16px;height:16px;flex-shrink:0}
+.quiz-submit-btn{background:var(--brown-deep);color:var(--cream);border:none;padding:0.75rem 2rem;border-radius:8px;font-size:0.9rem;font-weight:600;cursor:pointer;transition:background 0.2s,transform 0.2s;margin-top:0.8rem}
+.quiz-submit-btn:hover{background:var(--brown-mid);transform:translateY(-1px)}
+.quiz-result{margin-top:0.8rem;padding:0.9rem 1.1rem;border-radius:8px;font-size:0.9rem;font-weight:600;display:none}
+.quiz-result.show{display:block}.quiz-result.good{background:#f0faf4;color:#1a5c33;border:1px solid #2d8a4e}.quiz-result.bad{background:#fdf0ef;color:#8b1a1a;border:1px solid #c0392b}
+.lec-nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;max-width:900px;margin:3rem auto 0;padding:2rem;background:var(--white);border:1px solid var(--brown-dust);border-radius:16px;box-shadow:0 2px 12px var(--shadow)}
+.lec-nav-btn{display:flex;align-items:center;gap:0.7rem;background:var(--cream-dark);border:1px solid var(--brown-dust);padding:0.75rem 1.4rem;border-radius:10px;text-decoration:none;color:var(--brown-deep);font-weight:600;font-size:0.9rem;transition:all 0.2s}
+.lec-nav-btn:hover{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep);transform:translateY(-2px)}
+.lec-nav-btn.primary{background:var(--brown-deep);color:var(--cream);border-color:var(--brown-deep)}.lec-nav-btn.primary:hover{background:var(--brown-mid)}
+.lec-nav-center{font-size:0.82rem;color:var(--text-soft);text-align:center}
+.lec-progress-bar{height:6px;background:var(--cream-dark);border-radius:3px;overflow:hidden;width:120px;margin-top:0.4rem}
+.lec-progress-fill{height:100%;background:linear-gradient(90deg,var(--brown-warm),var(--gold));border-radius:3px;width:53%}
+footer{background:var(--brown-deep);color:var(--cream);padding:2rem;margin-top:4rem;text-align:center}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:900;margin-bottom:0.5rem}.footer-brand span{color:var(--brown-pale)}
+.footer-text{font-size:0.82rem;color:rgba(240,232,220,0.5)}
+.fade-up{opacity:0;transform:translateY(25px);transition:opacity 0.6s,transform 0.6s}.fade-up.visible{opacity:1;transform:translateY(0)}
+#backToTop{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--brown-deep);color:var(--cream);border:none;border-radius:50%;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 16px var(--shadow);opacity:0;transform:translateY(20px);transition:opacity 0.3s,transform 0.3s;z-index:99}
+#backToTop.show{opacity:1;transform:translateY(0)}.#backToTop:hover{background:var(--brown-mid)}
+@media(max-width:768px){.toc-sidebar{display:none}.lec-nav{flex-direction:column;gap:0.8rem}}
+</style>
+</head>
+<body>
+<div id="readProgress"></div>
+<nav>
+  <a href="index.html" class="nav-brand">Bilim<span>ALL</span></a>
+  <div class="nav-right">
+    <a href="index.html" class="nav-back">← Барлық лекциялар</a>
+    <span class="lec-progress-info">Лекция 8 / 15</span>
+  </div>
+</nav>
+<div class="toc-sidebar" id="tocSidebar">
+  <div class="toc-dot active" onclick="window.scrollTo({top:0,behavior:'smooth'})"></div>
+  <div class="toc-dot" onclick="document.getElementById('sem-section').scrollIntoView({behavior:'smooth'})"></div>
+</div>
+<header class="lec-hero">
+  <div class="lec-hero-orb hero-o1"></div>
+  <div class="lec-hero-orb hero-o2"></div>
+  <div class="lec-hero-inner">
+    <div class="lec-breadcrumb">
+      <a href="index.html">BilimALL</a><span>›</span>
+      <a href="index.html#courses">Барлық лекциялар</a><span>›</span>
+      <span>Лекция 8</span>
+    </div>
+    <div class="lec-num-badge">🏫 Лекция 8</div>
+    <h1 class="lec-title">LMS платформалары және курс құрылымы</h1>
+    <div class="lec-meta-row">
+      <span class="lec-meta-item">⏱️ 60 мин</span>
+      <span class="lec-meta-item">✏️ 2 семинар</span>
+      <span class="lec-meta-item">🧩 6 тест сұрақ</span>
+      <span class="lec-tag">Құралдар</span>
+    </div>
+  </div>
+</header>
+<main class="lec-main">
+  <article class="lec-body fade-up">
+<p>Learning Management System (LMS) — оқу курстарын жасауға, тарату, басқаруға және бақылауға арналған бағдарламалық платформа. Заманауи LMS — бұл тек «файл орналастыратын жер» емес, оқушы тәжірибесін толық басқаратын күрделі экожүйе.</p>
+<div class="info-box"><span class="info-box-icon">🏛️</span><div><strong>LMS нарығы:</strong> 2024 жылы дүние жүзілік LMS нарығының көлемі $22 млрд-тан асты. Moodle, Canvas, Blackboard, Google Classroom, Teachable — ең танымал платформалар. Қазақстанда Bilimland, NIS платформалары жергілікті нарықта белсенді.</div></div>
+<h3>LMS-тің негізгі функциялары</h3>
+<p>Заманауи LMS-тің функционалы өте кең. Негізгі мүмкіндіктер: курс мазмұнын орналастыру мен ұйымдастыру; оқушыларды тіркеу мен менеджмент; тапсырмалар беру және тексеру; тест жасау мен автоматты тексеру; прогресті бақылау мен аналитика; коммуникация (форум, хат алмасу, чат); сертификат беру; интеграция (бейне, конференция, сыртқы қосымшалар).</p>
+<h3>Негізгі LMS платформаларын салыстыру</h3>
+<p><strong>Moodle</strong> — ашық бастапқы кодты LMS. Дүние жүзінде ең кеңінен қолданылатын платформа (250+ миллион пайдаланушы). Ол тегін, бірақ хостинг пен техникалық қолдау талап етеді. Иелену икемділігі жоғары — кез келген плагин, тема, функционал қосуға болады. Қазақстан университеттерінде кеңінен таралған.</p>
+<p><strong>Google Classroom</strong> — тегін, Google экожүйесімен (Docs, Forms, Meet, Drive) ықпалдасқан. Орнату өте оңай, интерфейс таза. Бірақ функционалы шектеулі — кешенді курс жасауға жетіспейді. Мектептер мен шағын курстарға өте тиімді.</p>
+<p><strong>Canvas</strong> — университет деңгейінде кеңінен қолданылатын коммерциялық LMS. Интерфейсі таза, мобильді қосымшасы сапалы. Instructure компаниясы жасаған. АҚШ-тың 30%-ы университеттері Canvas қолданады.</p>
+<p><strong>Teachable / Thinkific / Kajabi</strong> — онлайн курс жасаушы кәсіпкерлерге арналған платформалар. Курсты жасап, тікелей сату мүмкіндігі бар. «Course creator» экономикасының негізгі инструменттері.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">🔓 Moodle — ашық, икемді, тегін</div>
+  <div class="concept-chip">🎓 Google Classroom — қарапайым, тегін</div>
+  <div class="concept-chip">🏛️ Canvas — университет деңгейі</div>
+  <div class="concept-chip">💼 Teachable — курс сату</div>
+  <div class="concept-chip">📝 Notion — all-in-one жазба</div>
+</div>
+<h3>Notion — педагогикалық тұрғыдан пайдалану</h3>
+<p>Notion — тікелей LMS емес, бірақ онлайн курс базасы, wiki, жоспар жасауда кеңінен қолданылатын «all-in-one» платформа. Notion-ның «блок» жүйесіне негізделген ерекшелігі — кез келген мазмұнды (мәтін, кесте, Kanban, галерея, тізім) бір бетте ұйымдастыруға мүмкіндік береді.</p>
+<p><strong>Notion Templates</strong> — дайын курс шаблондарын пайдалануға болады. Notion-ды «Share to web» режимінде жариялауға болады — бұл тегін веб-сайт орнына жарайды. <strong>Notion AI</strong> — мазмұн жасауға, жинақтауға, форматтауға көмектеседі.</p>
+<h3>Курс модульдік құрылымы — жобалау принциптері</h3>
+<p>Модульдік оқыту — курсты логикалық, өзіндік мазмұны бар модульдерге бөлу. Әр модуль: кіріспе → оқу мақсаттары → лекция мазмұны → тапсырмалар → тест → қорытынды — осы элементтерді қамтиды.</p>
+<p><strong>Скаффолдинг (Scaffolding)</strong> — материалдарды күрделілігі бойынша ретімен орналастыру, оқушыны бірте-бірте жоғары деңгейге жетелеу. <strong>Chunking</strong> — ақпаратты кіші «кесектерге» бөлу. <strong>Spiral curriculum</strong> — тақырыптар қайталанып, бірте-бірте тереңдеп отырады.</p>
+<div class="warning-box"><span class="info-box-icon">📐</span><div><strong>Модуль ұзақтығы:</strong> 1-2 аптаға есептелген модуль оңтайлы. Тым қысқа — оқушы жалығады; тым ұзын — мотивация түседі. «Bite-sized learning» принципі: бір модульде 3-5 оқу нәтижесі болсын.</div></div>
+<h3>LMS таңдаудың практикалық критерийлері</h3>
+<p>LMS таңдауда ескеретін факторлар: мақсат аудитория мен масштаб (10 оқушы vs 1000 оқушы); бюджет (тегін vs коммерциялық); техникалық мүмкіндіктер (сервер, IT команда); интеграция қажеттілігі (Zoom, Google Meet, т.б.); мобильді қолдау (мобильді қосымша бар ма?); аналитика тереңдігі (прогрес, уақыт, нәтиже).</p>
+
+<h3>LMS енгізудің жол картасы</h3>
+<p>Мектеп немесе университетте LMS енгізу — стратегиялық шешім. Табысты енгізудің 5 кезеңі: <strong>1. Дайындық:</strong> Педагогтерді оқыту, инфрақұрылымды тексеру, пилоттық топ таңдау. <strong>2. Пилот:</strong> 1 семестр бойы шағын топпен сынау, кері байланыс жинау. <strong>3. Жаппай енгізу:</strong> Кезеңмен барлық оқытушылар мен оқушыларды қосу. <strong>4. Қолдау:</strong> Техникалық көмек жүйесі, FAQ, хелпдеск. <strong>5. Жетілдіру:</strong> Аналитика негізінде үздіксіз жақсарту.</p>
+<p>Ең жиі кездесетін LMS енгізу қателіктері: педагогтерді алдын ала оқытпау; «барлығына бірдей» тәсіл — пән мен мақсатқа қарай бейімдемеу; техникалық қолдаудың болмауы; мазмұн сапасына емес, тек платформаға назар аудару. «Жақсы LMS нашар мазмұнды жақсартпайды» — бұл аксиоманы естен шығармаңыз.</p>
+<h3>Microlearning + LMS интеграциясы</h3>
+<p>Заманауи LMS платформалары микрооқыту форматына бейімделіп келеді. Docebo, Cornerstone, LearnUpon — корпоративтік LMS-тер микромодуль, жол картасы (learning path), ұсыным жүйелері (recommendation engine) арқылы оқушы тәжірибесін персонализациялайды. Xapi (Tin Can API) стандарты — оқушының барлық оқу іс-әрекетін (бейне, мобильді қосымша, симуляция) LMS-ке жазуға мүмкіндік береді.</p>
+
+<h3>Контент синдикациясы және кросс-платформа стратегиясы</h3>
+<p>Бір курс мазмұнын бірнеше платформада таратуды <strong>контент синдикациясы</strong> дейді. Лекция бейнесін YouTube-қа, аудио нұсқасын подкаст платформасына, конспектін Notion-ға, инфографикасын Instagram-ға орналастыру — мультиканалды (multi-channel) тәсіл. Бұл оқушыларға ыңғайлы форматты таңдауға мүмкіндік береді.</p>
+<p>«Pillar Content» стратегиясы — бір ірі мазмұн (мысалы, 60 минуттық лекция) негізінде бірнеше шағын мазмұн жасалады: 5 минуттық YouTube клип, Instagram карусель (10 слайд), Twitter thread (10 твит), подкаст эпизоды, блог мақалалар. Педагог бір рет жасаған мазмұнынан максималды пайда алады.</p>
+
+<h3>SCORM стандарты — контент интероперабельділігі</h3>
+<p><strong>SCORM (Sharable Content Object Reference Model)</strong> — e-learning контентінің LMS-пен сөйлесу «тілі». 2001 жылы ADL (Advanced Distributed Learning) ұйымы жасаған стандарт. SCORM контенті кез келген SCORM-үйлесімді LMS-те жұмыс жасайды — Moodle, Canvas, Blackboard, SAP SuccessFactors.</p>
+<p>SCORM-дың маңыздылығы: бір рет жасалған курсты LMS-тен LMS-ке ауыстыруға болады; оқушының прогресі, тест нәтижелері LMS-ке автоматты жіберіледі; бұл жеткізушіге тәуелсіздік (vendor lock-in) мәселесін шешеді. SCORM 2004 — ең жаңа нұсқа, бірақ SCORM 1.2 әлі де кеңінен қолданылады. xAPI (Experience API, «Tin Can API») — SCORM-ның заманауи балама стандарты, мобильді және оффлайн оқытуды да қолдайды.</p>
+<div class="concepts-grid">
+  <div class="concept-chip">📦 SCORM 1.2 — кең таралған</div>
+  <div class="concept-chip">📦 SCORM 2004 — жетілдірілген</div>
+  <div class="concept-chip">🔗 xAPI — заманауи стандарт</div>
+  <div class="concept-chip">☁️ cmi5 — бұлттық нұсқа</div>
+</div>
+<h3>Moodle — толық нұсқаулық</h3>
+<p>Moodle — 2002 жылы австралиялық программист Мартин Дугиамас жасаған ашық бастапқы кодты LMS. Дүние жүзінде 250+ миллион пайдаланушы, 100 000+ белсенді сайт. Moodle-дің артықшылығы — толық кастомизация мүмкіндігі. 1 700-ден астам плагин қосуға болады.</p>
+<p>Moodle-де негізгі тапсырма түрлері: <strong>Assignment</strong> — файл тапсырмасы, мәтін жазу; <strong>Quiz</strong> — автоматты тексерілетін тест; <strong>Forum</strong> — пікірталас форумы; <strong>Lesson</strong> — шарттық бағыт бойынша сабақ; <strong>Workshop</strong> — тең бағалау модулі; <strong>SCORM package</strong> — дайын SCORM контент; <strong>H5P</strong> — интерактивті контент; <strong>Glossary</strong> — пән сөздігі; <strong>Wiki</strong> — ортақ мазмұн жасау.</p>
+<div class="warning-box"><span class="info-box-icon">🔧</span><div><strong>Moodle орнату:</strong> MoodleCloud.com — 50 оқушыға дейін тегін бұлттық нұсқа. Сервер керек болса — bitnami.com/stack/moodle арқылы оңай орнату мүмкін. Қазақстандық хостингте орналастырсаңыз, latency (кідіріс) азаяды.</div></div>
+<h3>Google Classroom — мектептер мен шағын курстар үшін</h3>
+<p>Google Classroom — 2014 жылы шыққан, G Suite Education-ның компоненті. Google аккаунты бар барлығы тегін пайдалана алады. Classroom-тың жеңілдігі оның ең үлкен артықшылығы — 5 минутта курс ашуға болады.</p>
+<p>Google Classroom мүмкіндіктері: курс жасау (сынып, Subject, Room); тапсырма беру (Assignment, Quiz Assignment, Question, Material, Post); Google Docs, Forms, Slides, Meet интеграциясы; Originality Reports — плагиат тексеру; Google Meet — бейнесабақ; Guardian summaries — ата-анаға апталық есеп. Google Classroom — Canvas немесе Moodle-дің толыққанды баламасы емес, бірақ орта мектеп пен университет семинарлары үшін өте жеткілікті.</p>
+<h3>LMS таңдаудағы критерийлер</h3>
+<p>Ұйым үшін LMS таңдаған кезде мына факторларды ескеру маңызды: <strong>Пайдаланушы саны</strong> — 50 оқушыға Classroom жеткілікті, 500+ болса Moodle немесе Canvas; <strong>Бюджет</strong> — тегін (Moodle, Classroom) немесе коммерциялық (Canvas, Blackboard); <strong>Техникалық ресурстар</strong> — IT маманы бар ма, хостинг бар ма; <strong>Интеграция</strong> — Zoom, Microsoft Teams, Stripe (төлем) — қажетті интеграциялар; <strong>Мобильді қосымша</strong> — оқушылар смартфоннан пайдаланады ма; <strong>Аналитика</strong> — егжейтегжейлі есептер маңызды ма.</p>
+<p>LMS инфрақұрылымын орнатудан кейін ең маңызды кезең — педагогтерді <strong>онбординг</strong> (onboarding) жасау. Жаңа технологияны қабылдамау (resistance to change) ең жиі кездесетін мәселе. Phased rollout (кезеңдік іске қосу), champions program (лидерлер желісі), 24/7 техникалық қолдау — жаңа LMS-ті ойдағыдай іске қосудың кілті.</p>
+<h3>LMS метрикалары мен аналитикасы</h3>
+<p>Заманауи LMS-тер оқушы туралы бай деректер жинайды. Moodle-дің стандарт есептері: Activity report (белсенділік), Completion tracking (аяқтау), Grade report (баллдар), Participation report (қатысу). Canvas Analytics — сынып, курс, оқушы деңгейінде егжейтегжейлі деректер.</p>
+<p>LMS деректерін оқытуды жақсартуда пайдалану: Оқушы белсенділігі кенеттен азайса — ерте ескерту (early alert) жіберу; Бейнені оқушылар бір нүктеде тоқтатса — мазмұнды қайта өңдеу; Тест нәтижесі төмен болса — қосымша материал ұсыну. Деректерге негізделген педагогика (Data-driven instruction) — LMS-тің ең маңызды педагогикалық артықшылығы.</p>
+
+</article>
+  <hr class="section-divider">
+  <section class="seminars-section fade-up" id="sem-section">
+    <div class="seminars-title">✏️ Семинар тапсырмалары</div>
+    
+        <div class="seminar-card fade-up" style="transition-delay:0.0s">
+          <div class="seminar-header">
+            <div class="seminar-num">15</div>
+            <h3 class="seminar-title">Семинар 15: Notion-да курс макетін жасау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Notion платформасында бір оқу модулінің толық макетін жасаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Notion.so-да аккаунт ашыңыз (тегін)</li><li>Жаңа Page ашып, курс атауын қойыңыз</li><li>Кемінде 3 модуль беттерін жасаңыз</li><li>Кесте форматында оқу прогресін бақылау блогын жасаңыз</li><li>Share to web арқылы курсты жариялап, сілтемені тапсырыңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-8-0">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. LMS дегеніміз не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-8-0-0-0">
+                  <input type="radio" name="q-8-0-0" value="0">Лицензиялық медиа сервис
+                </label><label class="quiz-option" id="opt-8-0-0-1">
+                  <input type="radio" name="q-8-0-0" value="1">Оқу үдерісін басқару жүйесі
+                </label><label class="quiz-option" id="opt-8-0-0-2">
+                  <input type="radio" name="q-8-0-0" value="2">Лингвистикалық мобильді система
+                </label><label class="quiz-option" id="opt-8-0-0-3">
+                  <input type="radio" name="q-8-0-0" value="3">Лекция медиа стандарты
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Moodle платформасының ерекшелігі не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-8-0-1-0">
+                  <input type="radio" name="q-8-0-1" value="0">Тек коммерциялық мектептерге
+                </label><label class="quiz-option" id="opt-8-0-1-1">
+                  <input type="radio" name="q-8-0-1" value="1">Ашық бастапқы коды бар тегін платформа
+                </label><label class="quiz-option" id="opt-8-0-1-2">
+                  <input type="radio" name="q-8-0-1" value="2">Тек мобильді формат
+                </label><label class="quiz-option" id="opt-8-0-1-3">
+                  <input type="radio" name="q-8-0-1" value="3">Тек тест жасауға арналған
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Модульдік оқытуда бір модульдің оңтайлы ұзақтығы қандай?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-8-0-2-0">
+                  <input type="radio" name="q-8-0-2" value="0">1 күн
+                </label><label class="quiz-option" id="opt-8-0-2-1">
+                  <input type="radio" name="q-8-0-2" value="1">1-2 апта
+                </label><label class="quiz-option" id="opt-8-0-2-2">
+                  <input type="radio" name="q-8-0-2" value="2">3-6 ай
+                </label><label class="quiz-option" id="opt-8-0-2-3">
+                  <input type="radio" name="q-8-0-2" value="3">1 жыл
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(8,0)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-8-0"></div>
+          </div>
+        </div>
+        <div class="seminar-card fade-up" style="transition-delay:0.1s">
+          <div class="seminar-header">
+            <div class="seminar-num">16</div>
+            <h3 class="seminar-title">Семинар 16: Модульдік құрылым жобалау</h3>
+          </div>
+          <div class="task-section">
+            <div class="task-label">📋 Тапсырма сипаттамасы</div>
+            <p class="task-content">Бір онлайн курстың толық модульдік құрылымын жобалаңыз.</p>
+            <div class="task-steps-title">Орындау қадамдары:</div>
+            <ol class="task-steps"><li>Курс тақырыбы мен мақсат аудиториясын анықтаңыз</li><li>5-8 модуль жоспарлаңыз</li><li>Скаффолдинг принципі бойынша реттеңіз (жеңілден қиынға)</li><li>Әр модульге оқу мақсаттары мен бағалау тапсырмаларын белгілеңіз</li><li>Курс картасын (course map) визуалды форматта жасаңыз</li></ol>
+          </div>
+          <div class="quiz-section" id="quiz-8-1">
+            <div class="quiz-title">🧩 Тест сұрақтары</div><div class="quiz-question">
+              <div class="question-text">1. Скаффолдинг принципі дегеніміз не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-8-1-0-0">
+                  <input type="radio" name="q-8-1-0" value="0">Ақпаратты кездейсоқ орналастыру
+                </label><label class="quiz-option" id="opt-8-1-0-1">
+                  <input type="radio" name="q-8-1-0" value="1">Материалдарды күрделілік бойынша ретімен орналастыру
+                </label><label class="quiz-option" id="opt-8-1-0-2">
+                  <input type="radio" name="q-8-1-0" value="2">Тек кіріспе материалдарды беру
+                </label><label class="quiz-option" id="opt-8-1-0-3">
+                  <input type="radio" name="q-8-1-0" value="3">Тек қиын материалдардан бастау
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">2. Chunking принципі нені білдіреді?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-8-1-1-0">
+                  <input type="radio" name="q-8-1-1" value="0">Барлық мазмұнды бір беттен беру
+                </label><label class="quiz-option" id="opt-8-1-1-1">
+                  <input type="radio" name="q-8-1-1" value="1">Ақпаратты кіші бөліктерге бөлу
+                </label><label class="quiz-option" id="opt-8-1-1-2">
+                  <input type="radio" name="q-8-1-1" value="2">Тек бейне форматта беру
+                </label><label class="quiz-option" id="opt-8-1-1-3">
+                  <input type="radio" name="q-8-1-1" value="3">Тест арқылы ғана беру
+                </label></div></div><div class="quiz-question">
+              <div class="question-text">3. Spiral curriculum деген не?</div>
+              <div class="quiz-options"><label class="quiz-option" id="opt-8-1-2-0">
+                  <input type="radio" name="q-8-1-2" value="0">Тақырыптарды бір рет қана оқыту
+                </label><label class="quiz-option" id="opt-8-1-2-1">
+                  <input type="radio" name="q-8-1-2" value="1">Тақырыптарды қайталап, тереңдете оқыту
+                </label><label class="quiz-option" id="opt-8-1-2-2">
+                  <input type="radio" name="q-8-1-2" value="2">Тек бастауыш мектепте қолданылатын тәсіл
+                </label><label class="quiz-option" id="opt-8-1-2-3">
+                  <input type="radio" name="q-8-1-2" value="3">Бір модульде барлығын аяқтау
+                </label></div></div><button class="quiz-submit-btn" onclick="checkQuiz(8,1)">✅ Тексеру</button>
+            <div class="quiz-result" id="result-8-1"></div>
+          </div>
+        </div>
+  </section>
+  <nav class="lec-nav fade-up">
+    <a href="lecture7.html" class="lec-nav-btn">← Лекция 7</a>
+    <div class="lec-nav-center">
+      <div>Курс прогресі</div>
+      <div class="lec-progress-bar"><div class="lec-progress-fill"></div></div>
+      <div style="margin-top:0.3rem;font-size:0.78rem">8 / 15 аяқталды</div>
+    </div>
+    <a href="lecture9.html" class="lec-nav-btn primary">Лекция 9 →</a>
+  </nav>
+</main>
+<footer>
+  <div class="footer-brand">Bilim<span>ALL</span></div>
+  <p class="footer-text">© 2024 BilimALL · Цифрлық білім беру платформасы · Қазақ тілінде</p>
+</footer>
+<button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<script>
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY,t=document.body.scrollHeight-window.innerHeight;
+  document.getElementById('readProgress').style.width=(s/t*100)+'%';
+  document.getElementById('backToTop').classList.toggle('show',s>300);
+  const dots=document.querySelectorAll('.toc-dot');
+  const semTop=document.getElementById('sem-section')?.offsetTop-200||9999;
+  dots.forEach(d=>d.classList.remove('active'));
+  (s<semTop?dots[0]:dots[1])?.classList.add('active');
+});
+const qData=[{"sem_num": 15, "title": "Notion-да курс макетін жасау", "desc": "Notion платформасында бір оқу модулінің толық макетін жасаңыз.", "steps": ["Notion.so-да аккаунт ашыңыз (тегін)", "Жаңа Page ашып, курс атауын қойыңыз", "Кемінде 3 модуль беттерін жасаңыз", "Кесте форматында оқу прогресін бақылау блогын жасаңыз", "Share to web арқылы курсты жариялап, сілтемені тапсырыңыз"], "quiz": [{"q": "LMS дегеніміз не?", "opts": ["Лицензиялық медиа сервис", "Оқу үдерісін басқару жүйесі", "Лингвистикалық мобильді система", "Лекция медиа стандарты"], "ans": 1}, {"q": "Moodle платформасының ерекшелігі не?", "opts": ["Тек коммерциялық мектептерге", "Ашық бастапқы коды бар тегін платформа", "Тек мобильді формат", "Тек тест жасауға арналған"], "ans": 1}, {"q": "Модульдік оқытуда бір модульдің оңтайлы ұзақтығы қандай?", "opts": ["1 күн", "1-2 апта", "3-6 ай", "1 жыл"], "ans": 1}]}, {"sem_num": 16, "title": "Модульдік құрылым жобалау", "desc": "Бір онлайн курстың толық модульдік құрылымын жобалаңыз.", "steps": ["Курс тақырыбы мен мақсат аудиториясын анықтаңыз", "5-8 модуль жоспарлаңыз", "Скаффолдинг принципі бойынша реттеңіз (жеңілден қиынға)", "Әр модульге оқу мақсаттары мен бағалау тапсырмаларын белгілеңіз", "Курс картасын (course map) визуалды форматта жасаңыз"], "quiz": [{"q": "Скаффолдинг принципі дегеніміз не?", "opts": ["Ақпаратты кездейсоқ орналастыру", "Материалдарды күрделілік бойынша ретімен орналастыру", "Тек кіріспе материалдарды беру", "Тек қиын материалдардан бастау"], "ans": 1}, {"q": "Chunking принципі нені білдіреді?", "opts": ["Барлық мазмұнды бір беттен беру", "Ақпаратты кіші бөліктерге бөлу", "Тек бейне форматта беру", "Тест арқылы ғана беру"], "ans": 1}, {"q": "Spiral curriculum деген не?", "opts": ["Тақырыптарды бір рет қана оқыту", "Тақырыптарды қайталап, тереңдете оқыту", "Тек бастауыш мектепте қолданылатын тәсіл", "Бір модульде барлығын аяқтау"], "ans": 1}]}];
+function checkQuiz(li,si){
+  const t=qData[si];let c=0;
+  t.quiz.forEach((q,qi)=>{
+    const sel=document.querySelector(`input[name="q-${li}-${si}-${qi}"]:checked`);
+    const opts=document.querySelectorAll(`[id^="opt-${li}-${si}-${qi}-"]`);
+    opts.forEach(o=>o.classList.remove('correct','wrong'));
+    if(sel){const v=parseInt(sel.value);
+      document.getElementById(`opt-${li}-${si}-${qi}-${v}`).classList.add(v===q.ans?'correct':'wrong');
+      document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+      if(v===q.ans)c++;
+    }else document.getElementById(`opt-${li}-${si}-${qi}-${q.ans}`).classList.add('correct');
+  });
+  const r=document.getElementById(`result-${li}-${si}`);
+  const tot=t.quiz.length,pct=Math.round(c/tot*100);
+  r.className=`quiz-result show ${pct>=67?'good':'bad'}`;
+  r.textContent=pct>=67?`✅ Нәтиже: ${c}/${tot} (${pct}%) — Жарайсыз!`:`❌ Нәтиже: ${c}/${tot} (${pct}%) — Лекцияны қайта оқып, тырысыңыз.`;
+}
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
